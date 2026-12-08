@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#070A12">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
 <title>포장이사·보관이사 전문 | GS이사 (대전·세종)</title>
 <meta name="description" content="대전·세종 포장이사·신축입주·100평 보관이사 전문 GS이사. 365일 무료 방문견적 1899-2488">
 <meta name="robots" content="index,follow">
@@ -384,9 +386,13 @@
     letter-spacing:-0.045em;
     text-shadow:0 10px 40px rgba(0,0,0,.35);
   }
+  /* 어떤 브라우저·다크모드에서도 묻히지 않는 단색 (그라데이션 글자 제거) */
   h1 .hl{
-    background:linear-gradient(100deg,#FF8FB8,#FF2E6E 55%,#FF6FA3);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
+    background:none;
+    color:#FF6FA3;
+    -webkit-text-fill-color:#FF6FA3;
+    -webkit-background-clip:border-box;background-clip:border-box;
+    text-shadow:0 2px 10px rgba(0,0,0,.55);
   }
   h1 .h1-brand{
     display:block;
@@ -396,10 +402,13 @@
     letter-spacing:-.03em;
     padding:.16em .04em .03em 0;
     margin-top:-.16em;
-    text-shadow:none;
-    background:linear-gradient(100deg,#FFFFFF 0%,#FFB4CE 18%,#FF3D7F 62%,#DE1359 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 7px 24px rgba(233,30,99,.42));
+    background:none;
+    color:#ffffff;
+    -webkit-text-fill-color:#ffffff;
+    -webkit-background-clip:border-box;background-clip:border-box;
+    text-shadow:0 2px 0 rgba(194,24,91,.42), 0 8px 26px rgba(233,30,99,.34);
+    max-width:100%;
+    overflow-wrap:break-word;
   }
   h1 .h1-line{
     display:block;
@@ -411,17 +420,20 @@
     letter-spacing:-.01em;
     color:#F3F6FF;
     word-break:keep-all;
+    overflow-wrap:break-word;
+    max-width:100%;
     text-shadow:0 6px 24px rgba(0,0,0,.45);
   }
-  h1 .h1-line .hl{text-shadow:none}
   .hero-sub{
-    margin:12px 0 0;color:#C3CCE2;font-size:14px;line-height:1.62;max-width:34em;
+    margin:12px 0 0;color:#C3CCE2;font-size:14px;line-height:1.62;
+    max-width:min(34em,100%);word-break:keep-all;overflow-wrap:break-word;
   }
   .hero-sub b{color:#fff;font-weight:700}
   .hero-trust{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
   .hero-trust span{
     display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#DCE4F5;
     background:rgba(255,255,255,.05);border:1px solid var(--line);padding:6px 10px;border-radius:999px;
+    max-width:100%;white-space:normal;
   }
   .hero-trust i{font-style:normal;color:var(--pink);font-size:11px}
 
@@ -1300,6 +1312,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #FF
   .region-sec{padding:20px 20px 18px}
   .region-links{grid-template-columns:repeat(4,1fr);gap:8px}
   .region-links a{font-size:12.5px}
+}
+
+/* ================= 모바일 가로 넘침·글씨 잘림 방지 (2026-12-08) ================= */
+html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
+.hero-grid,.hero-left,.hero-copy,.hero-cta,.hero-sub,.hero-trust,.hero-note,.hero-save,
+h1,h1 .h1-brand,h1 .h1-line,.topbar,.brand,.brand-txt{max-width:100%;min-width:0}
+.hero-trust,.hero-meta,.hero-cta{flex-wrap:wrap}
+.hero-note{overflow-wrap:break-word;word-break:keep-all}
+.hero-note b,.hero-save span{white-space:normal}
+.qnav-inner,.cta-inner{max-width:100%}
+
+@media (max-width:430px){
+  h1 .h1-brand{font-size:clamp(36px,10.4vw,50px);letter-spacing:-.035em}
+  h1 .h1-line{font-size:clamp(17px,5.2vw,23px);line-height:1.32}
+  h1 .h1-line .hl{display:block;margin-top:3px;margin-left:0}
+  .hero-sub{font-size:13.5px;line-height:1.6}
+  .hero-trust span{font-size:11px;padding:6px 9px}
+  .hero-note{font-size:10.5px;line-height:1.6}
+  .hero-save{font-size:12px;padding:0 14px}
+  .brand-name{font-size:16px}
+  .region-chip{font-size:10.5px;padding:6px 9px}
+}
+
+@media (max-width:359px){
+  .hero-trust span{font-size:10.5px}
+  .hero-note{font-size:10px}
 }
 
 </style>
