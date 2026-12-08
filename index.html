@@ -760,15 +760,14 @@
   .pager{position:relative;overflow:hidden;border-radius:var(--radius);min-width:0}
   .track{display:flex;transition:transform .42s cubic-bezier(.2,.8,.3,1);will-change:transform}
   .pcard{flex:0 0 100%;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .pcard-img{position:relative;height:150px;background:#0B1120;overflow:hidden}
-  .pcard-img img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-  .pcard-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,18,.05),rgba(7,10,18,.85))}
-  .pcard-photo .pcard-img{height:172px}
-  .pcard-ico{
-    position:relative;height:128px;display:flex;align-items:center;justify-content:center;
-    background:radial-gradient(ellipse at 50% 120%,rgba(255,77,141,.28),transparent 70%),linear-gradient(170deg,#111A2E,#0B1120);
-  }
-  .pcard-ico svg{width:74px;height:74px;stroke:#FF6FA3;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 6px 18px rgba(255,61,127,.35))}
+  .pcard-photo{position:relative;height:212px;background:#0B1120;overflow:hidden}
+  .pcard-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  .pcard-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,18,0) 42%,rgba(9,13,23,.45) 72%,rgba(9,13,23,.9) 100%)}
+  .pcard-chip{position:absolute;left:12px;top:12px;z-index:2;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(9,13,23,.55);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .pcard-chip svg{width:20px;height:20px;stroke:#FF8FB8;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .pcard-photo[data-focus="kitchen"] img{object-position:50% 60%}
+  .pcard-photo[data-focus="bed"] img{object-position:50% 62%}
+  .pcard-photo[data-focus="closet"] img{object-position:50% 48%}
   .pcard-body{padding:15px 16px 17px}
   .pcard-step{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--pink)}
   .pcard-title{font-family:'Do Hyeon','Pretendard',sans-serif;font-size:19px;margin:5px 0 6px;letter-spacing:-.02em}
@@ -845,7 +844,7 @@
     .calc{padding:22px}
     .calc-num{font-size:64px}
     .pcard{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
-    .pcard-ico,.pcard-photo .pcard-img,.pcard-img{height:100%;min-height:220px}
+    .pcard-photo{height:100%;min-height:252px}
     .pcard-body{padding:26px 24px;display:flex;flex-direction:column;justify-content:center}
     .wh{grid-template-columns:1.15fr .85fr;align-items:center}
     .wh-figs{grid-template-columns:1fr;padding:18px}
@@ -1624,8 +1623,9 @@ h1,h1 .h1-brand,h1 .h1-line,.topbar,.brand,.brand-txt{max-width:100%;min-width:0
     <div class="pager" id="pager">
       <div class="track" id="track">
         <article class="pcard">
-          <div class="pcard-ico">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="34" cy="33" r="13"/><circle cx="34" cy="33" r="6.5"/><path d="M16 14v12M22 14v12M16 26h6M19 26v26"/><path d="M48 50V18c5 3 6 11 0 15"/></svg>
+          <div class="pcard-photo" data-focus="kitchen">
+            <img src="field-kitchen-wrap.jpg" alt="주방 식기와 살림을 비닐로 밀봉해 노란 크레이트에 담는 위생 포장 현장" width="675" height="900" loading="lazy" decoding="async">
+            <span class="pcard-chip" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="34" cy="33" r="13"/><circle cx="34" cy="33" r="6.5"/><path d="M16 14v12M22 14v12M16 26h6M19 26v26"/><path d="M48 50V18c5 3 6 11 0 15"/></svg></span>
           </div>
           <div class="pcard-body">
             <div class="pcard-step">STEP 01 · 주방</div>
@@ -1635,8 +1635,9 @@ h1,h1 .h1-brand,h1 .h1-line,.topbar,.brand,.brand-txt{max-width:100%;min-width:0
         </article>
 
         <article class="pcard">
-          <div class="pcard-ico">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 17v35"/><path d="M9 33h37a10 10 0 0 1 10 10v9"/><path d="M9 41h46"/><rect x="15" y="25" width="14" height="8" rx="2.5"/><path d="M13 51v7M52 51v7"/></svg>
+          <div class="pcard-photo" data-focus="bed">
+            <img src="field-mattress.jpg" alt="매트리스를 GS이사 전용 커버로 감싸 먼지와 오염을 막은 현장" width="675" height="900" loading="lazy" decoding="async">
+            <span class="pcard-chip" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M9 17v35"/><path d="M9 33h37a10 10 0 0 1 10 10v9"/><path d="M9 41h46"/><rect x="15" y="25" width="14" height="8" rx="2.5"/><path d="M13 51v7M52 51v7"/></svg></span>
           </div>
           <div class="pcard-body">
             <div class="pcard-step">STEP 02 · 침구</div>
@@ -1646,8 +1647,9 @@ h1,h1 .h1-brand,h1 .h1-line,.topbar,.brand,.brand-txt{max-width:100%;min-width:0
         </article>
 
         <article class="pcard">
-          <div class="pcard-ico">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 8l10 6 10-6 12 4-6 10v30a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V22l-6-10z"/><path d="M18 22h32"/><path d="M32 22v30"/></svg>
+          <div class="pcard-photo" data-focus="closet">
+            <img src="field-closet-clothes.jpg" alt="옷장에 걸린 의류를 그대로 옮길 수 있게 정리한 패브릭 포장 현장" width="675" height="900" loading="lazy" decoding="async">
+            <span class="pcard-chip" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M24 8l10 6 10-6 12 4-6 10v30a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V22l-6-10z"/><path d="M18 22h32"/><path d="M32 22v30"/></svg></span>
           </div>
           <div class="pcard-body">
             <div class="pcard-step">STEP 03 · 패브릭</div>
