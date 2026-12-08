@@ -24,10 +24,11 @@
 <iframe id="f" src="/?v=white1" width="390" height="844"></iframe>
 <script>
   var q = new URLSearchParams(location.search);
-  var w = q.get('w'), h = q.get('h');
+  var w = q.get('w'), h = q.get('h'), v = q.get('v') || '1';
   var f = document.getElementById('f');
   if (w) f.width = w;
   if (h) f.height = h;
+  f.src = '/?v=preview' + v;
   document.getElementById('tag').textContent = (w||390) + 'x' + (h||844);
   window.go = function(sel){
     var d = f.contentDocument;
