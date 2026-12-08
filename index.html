@@ -760,7 +760,7 @@
   .pager{position:relative;overflow:hidden;border-radius:var(--radius);min-width:0}
   .track{display:flex;transition:transform .42s cubic-bezier(.2,.8,.3,1);will-change:transform}
   .pcard{flex:0 0 100%;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .pcard-photo{position:relative;height:212px;background:#0B1120;overflow:hidden}
+  .pcard-photo{position:relative;width:100%;aspect-ratio:5/3;max-height:360px;background:#0B1120;overflow:hidden}
   .pcard-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
   .pcard-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,18,0) 42%,rgba(9,13,23,.45) 72%,rgba(9,13,23,.9) 100%)}
   .pcard-chip{position:absolute;left:12px;top:12px;z-index:2;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(9,13,23,.55);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -844,7 +844,7 @@
     .calc{padding:22px}
     .calc-num{font-size:64px}
     .pcard{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
-    .pcard-photo{height:100%;min-height:252px}
+    .pcard-photo{aspect-ratio:auto;height:340px;max-height:none}
     .pcard-body{padding:26px 24px;display:flex;flex-direction:column;justify-content:center}
     .wh{grid-template-columns:1.15fr .85fr;align-items:center}
     .wh-figs{grid-template-columns:1fr;padding:18px}
