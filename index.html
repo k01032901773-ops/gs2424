@@ -1363,6 +1363,112 @@ body{background-color:#FFFFFF;color:#111827}
   .sec-tint{padding:34px 26px;margin-top:56px}
   .sec-tint.cool{margin-top:56px}
 }
+
+/* ================= 10초 간편견적 모달 (숨고 스타일) 2026-12-08 ================= */
+body.qm-lock{overflow:hidden}
+.qm{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;
+  background:rgba(17,24,39,.52)}
+.qm.on{display:flex}
+@supports ((-webkit-backdrop-filter:blur(4px)) or (backdrop-filter:blur(4px))){
+  .qm{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+}
+.qm-card{position:relative;display:flex;flex-direction:column;width:100%;max-width:470px;
+  max-height:90vh;max-height:min(90dvh,720px);background:#FFFFFF;border-radius:24px;overflow:hidden;
+  box-shadow:0 28px 70px rgba(17,24,39,.32);animation:qmIn .24s cubic-bezier(.2,.8,.3,1)}
+@keyframes qmIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.qm-top{position:relative;flex:0 0 auto;padding:15px 54px 15px 18px;color:#fff;
+  background:linear-gradient(140deg,#FF6FA3,#E91E63 60%,#C2185B)}
+.qm-brand{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.02em;opacity:.93}
+.qm-brand i{width:5px;height:5px;border-radius:50%;background:#fff;flex:0 0 auto}
+.qm-top h3{margin:5px 0 0;font-family:'Do Hyeon','Pretendard',sans-serif;font-size:20px;line-height:1.2;letter-spacing:-.03em}
+.qm-top p{margin:4px 0 0;font-size:11px;line-height:1.5;opacity:.92;font-weight:700}
+.qm-prog{display:flex;gap:5px;margin-top:11px}
+.qm-prog i{height:3px;flex:1;border-radius:99px;background:rgba(255,255,255,.34);transition:background .2s ease}
+.qm-prog i.on{background:#FFFFFF}
+.qm-close{position:absolute;right:11px;top:11px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.48);
+  background:rgba(255,255,255,.16);color:#fff;font-family:inherit;font-size:14px;line-height:1;padding:0;
+  display:flex;align-items:center;justify-content:center;cursor:pointer}
+.qm-close:hover{background:rgba(255,255,255,.3)}
+.qm-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:15px 16px calc(18px + env(safe-area-inset-bottom))}
+.qm-step{display:none}
+.qm-step.on{display:block}
+.qm-q{display:flex;align-items:baseline;gap:6px;margin:0 0 8px}
+.qm-q b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#111827}
+.qm-q span{font-size:10.5px;font-weight:700;color:#9CA3AF}
+.qm-q + .qm-q,.qm-chips + .qm-q{margin-top:16px}
+.qm-chips{display:grid;gap:6px}
+.qm-chips.c2{grid-template-columns:1fr 1fr}
+.qm-chips.c5{grid-template-columns:repeat(5,1fr)}
+.qm-chip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:53px;padding:7px 4px;border:1.5px solid #E5E7EB;border-radius:13px;background:#FFFFFF;color:#374151;
+  font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-align:center;cursor:pointer;
+  transition:border-color .14s ease,background .14s ease,color .14s ease,box-shadow .14s ease}
+.qm-chip em{font-style:normal;font-size:9.5px;font-weight:700;color:#9CA3AF;letter-spacing:-.01em}
+.qm-chip:hover{border-color:#F9A8D4;background:#FFF9FB}
+.qm-chip:focus-visible{outline:2px solid #E91E63;outline-offset:2px}
+.qm-chip[aria-pressed="true"]{border-color:#E91E63;background:#FFF0F6;color:#BE185D;box-shadow:0 4px 14px rgba(233,30,99,.14)}
+.qm-chip[aria-pressed="true"] em{color:#E91E63}
+.qm-chips.c5 .qm-chip{min-height:47px;font-size:11px;padding:6px 2px}
+.qm-picked{display:flex;align-items:center;gap:7px;margin-bottom:13px;padding:9px 12px;border-radius:12px;
+  background:#FFF0F6;border:1px solid #FBCFE8;font-size:12px;font-weight:800;color:#BE185D;letter-spacing:-.02em}
+.qm-picked b{font-weight:800}
+.qm-picked button{margin-left:auto;padding:3px 9px;border-radius:8px;border:1px solid #F9A8D4;background:#FFFFFF;
+  font-family:inherit;font-size:10.5px;font-weight:800;color:#BE185D;cursor:pointer}
+.qm-field{margin-top:11px}
+.qm-field:first-child{margin-top:0}
+.qm-field label{display:flex;align-items:baseline;gap:4px;margin-bottom:5px;font-size:12px;font-weight:800;color:#374151;letter-spacing:-.01em}
+.qm-field label i{font-style:normal;font-size:10.5px;font-weight:800;color:#E91E63}
+.qm-input{width:100%;height:48px;padding:0 13px;border:1.5px solid #E5E7EB;border-radius:13px;background:#FCFCFD;
+  font-family:inherit;font-size:15px;font-weight:600;color:#111827;letter-spacing:-.01em;outline:none;
+  transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;-webkit-appearance:none;appearance:none}
+.qm-input::placeholder{color:#B6BCC6;font-weight:500;font-size:13.5px}
+.qm-input:focus{border-color:#E91E63;background:#FFFFFF;box-shadow:0 0 0 3px rgba(233,30,99,.11)}
+.qm-input::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+.qm-inline{display:flex;gap:6px}
+.qm-inline .qm-input{flex:1 1 auto;min-width:0}
+.qm-any{flex:0 0 auto;height:48px;padding:0 11px;border-radius:13px;border:1.5px solid #E5E7EB;background:#FFFFFF;
+  font-family:inherit;font-size:11.5px;font-weight:800;color:#6B7280;white-space:nowrap;cursor:pointer;letter-spacing:-.02em}
+.qm-any[aria-pressed="true"]{border-color:#E91E63;background:#FFF0F6;color:#BE185D}
+.qm-err{display:none;margin:5px 0 0;font-size:11px;font-weight:700;color:#DC2626}
+.qm-err.on{display:block}
+.qm-input.bad{border-color:#FCA5A5;background:#FEF2F2}
+.qm-sub{width:100%;height:54px;margin-top:16px;border:0;border-radius:15px;font-family:inherit;
+  font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:#FFFFFF;cursor:pointer;
+  background:linear-gradient(140deg,#FF5E97,#E91E63 62%,#C2185B);box-shadow:0 12px 26px rgba(233,30,99,.3);
+  transition:transform .12s ease,opacity .2s ease}
+.qm-sub:active{transform:scale(.99)}
+.qm-sub[disabled]{opacity:.6;box-shadow:none;cursor:default}
+.qm-sub .qm-spin{display:inline-block;width:13px;height:13px;margin-right:6px;border-radius:50%;vertical-align:-2px;
+  border:2px solid rgba(255,255,255,.45);border-top-color:#fff;animation:qmSpin .7s linear infinite}
+@keyframes qmSpin{to{transform:rotate(360deg)}}
+.qm-back{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:5px 0;border:0;background:none;
+  font-family:inherit;font-size:12px;font-weight:800;color:#6B7280;cursor:pointer}
+.qm-back:hover{color:#BE185D}
+.qm-note{margin:10px 0 0;font-size:10.5px;line-height:1.55;color:#9CA3AF;text-align:center}
+.qm-done{text-align:center}
+.qm-check{width:64px;height:64px;margin:4px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:30px;color:#FFFFFF;background:linear-gradient(140deg,#FF6FA3,#E91E63 70%);box-shadow:0 12px 26px rgba(233,30,99,.3)}
+.qm-done h4{margin:13px 0 0;font-size:19px;line-height:1.35;letter-spacing:-.03em;color:#111827}
+.qm-done p{margin:8px 0 0;font-size:12.5px;line-height:1.68;color:#4B5563}
+.qm-done p b{color:#BE185D;font-weight:800}
+.qm-call{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:54px;margin-top:15px;
+  border-radius:15px;font-size:16px;font-weight:800;letter-spacing:-.02em;color:#FFFFFF;
+  background:linear-gradient(140deg,#FF5E97,#E91E63 62%,#C2185B);box-shadow:0 12px 26px rgba(233,30,99,.3)}
+.qm-done .qm-back{justify-content:center;display:flex;margin-top:8px}
+.qm-shake{animation:qmShake .32s ease}
+@keyframes qmShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (max-width:600px){
+  .qm{align-items:flex-end;padding:0}
+  .qm-card{max-width:none;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;
+    animation:qmSheet .26s cubic-bezier(.2,.8,.3,1)}
+  @keyframes qmSheet{from{transform:translateY(100%)}to{transform:none}}
+  .qm-top{padding:16px 54px 14px 18px}
+}
+@media (max-width:359px){
+  .qm-chips.c5 .qm-chip{font-size:10px}
+  .qm-chip{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -1412,7 +1518,7 @@ body{background-color:#FFFFFF;color:#111827}
 
       <div class="hero-cta">
         <a class="btn btn-call" href="tel:1899-2488">📞 1899-2488 바로 전화</a>
-        <a class="btn btn-ghost" href="https://forms.gle/EmESaxDNXQfbk3Bq7" target="_blank" rel="noopener">📝 1분 간편 견적</a>
+        <a class="btn btn-ghost" href="#quote" data-quote="hero">📝 1분 간편 견적</a>
       </div>
     </div>
 
@@ -1528,7 +1634,7 @@ body{background-color:#FFFFFF;color:#111827}
           <div class="calc-break" id="cList"></div>
           <div class="calc-actions">
             <a class="btn btn-call" href="tel:1899-2488">이 조건으로 전화상담</a>
-            <a class="btn btn-ghost" href="https://forms.gle/EmESaxDNXQfbk3Bq7" target="_blank" rel="noopener">간편 견적</a>
+            <a class="btn btn-ghost" href="#quote" data-quote="calc">간편 견적</a>
           </div>
           <div class="calc-note">휴대폰 인증 없이 바로 보여드립니다 · 실제 금액은 무료 방문견적에서 확정</div>
         </div>
@@ -1882,7 +1988,7 @@ body{background-color:#FFFFFF;color:#111827}
       </div>
 
       <div class="contact-extra">
-        <a class="form" href="https://forms.gle/EmESaxDNXQfbk3Bq7" target="_blank" rel="noopener">📝 1분 간편 견적서</a>
+        <a class="form" href="#quote" data-quote="contact">📝 1분 간편 견적서</a>
         <a class="talk" href="https://talk.naver.com/ct/wm5zlzi" target="_blank" rel="noopener">💬 네이버 톡톡 상담</a>
         <a class="save" href="gs2424.vcf" type="text/vcard" aria-label="GS이사 연락처를 휴대폰 주소록에 저장">📇 연락처 저장 <small>1899-2488 · 대표번호 바로 저장</small></a>
       </div>
@@ -1900,7 +2006,7 @@ body{background-color:#FFFFFF;color:#111827}
         </div>
       </div>
 
-      <a class="calc-cta" style="margin-top:14px" href="https://forms.gle/EmESaxDNXQfbk3Bq7" target="_blank" rel="noopener">1분 무료 방문 견적 예약 →</a>
+      <a class="calc-cta" style="margin-top:14px" href="#quote" data-quote="contact-cta">1분 무료 방문 견적 예약 →</a>
     </div>
   </section>
 
@@ -1950,7 +2056,7 @@ body{background-color:#FFFFFF;color:#111827}
     <span class="ic" aria-hidden="true">☎</span>
     <span><b>1899-2488</b><small>24시간 전화상담</small></span>
   </a>
-  <a class="fquote" href="#contact">📝 무료 방문견적</a>
+  <a class="fquote" href="#quote" data-quote="float">📝 무료 방문견적</a>
 </div>
 
 <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="현장 사진 크게 보기" aria-hidden="true">
@@ -1972,7 +2078,7 @@ body{background-color:#FFFFFF;color:#111827}
       </span>
       <small>24시간 전화상담</small>
     </a>
-    <a class="btn btn-ghost" href="https://forms.gle/EmESaxDNXQfbk3Bq7" target="_blank" rel="noopener">
+    <a class="btn btn-ghost" href="#quote" data-quote="bar">
       <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg>
       <span>간편견적</span>
     </a>
@@ -1980,6 +2086,85 @@ body{background-color:#FFFFFF;color:#111827}
       <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8"/><path d="M8 12h2M14 12h2M8 16.5h2M14 16.5h2"/></svg>
       <span>비용계산</span>
     </a>
+  </div>
+</div>
+
+<!-- ================= 10초 간편견적 모달 (숨고 스타일) 2026-12-08 ================= -->
+<div class="qm" id="qm" role="dialog" aria-modal="true" aria-labelledby="qmTitle" aria-hidden="true">
+  <div class="qm-card" role="document">
+    <div class="qm-top">
+      <div class="qm-brand"><i></i>GS이사 무료 방문견적</div>
+      <h3 id="qmTitle">10초 간편견적</h3>
+      <p id="qmSub">무료 방문견적 · 24시간 상담 1899-2488</p>
+      <div class="qm-prog" aria-hidden="true"><i class="on"></i><i></i></div>
+      <button class="qm-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="qm-body">
+
+      <div class="qm-step on" data-step="1">
+        <div class="qm-q"><b>어떤 이사인가요?</b><span>1개 선택</span></div>
+        <div class="qm-chips c2" id="qmType" role="group" aria-label="이사 종류">
+          <button class="qm-chip" type="button" data-type="home" aria-pressed="true">가정·포장이사<em>아파트 · 주택</em></button>
+          <button class="qm-chip" type="button" data-type="small" aria-pressed="false">원룸·소형<em>원룸 · 오피스텔</em></button>
+          <button class="qm-chip" type="button" data-type="storage" aria-pressed="false">보관이사<em>100평 창고</em></button>
+          <button class="qm-chip" type="button" data-type="office" aria-pressed="false">사무실·상가<em>소규모 이전</em></button>
+        </div>
+        <div class="qm-q"><b>평수는요?</b><span>전용면적 기준</span></div>
+        <div class="qm-chips c5" id="qmSize" role="group" aria-label="평수">
+          <button class="qm-chip" type="button" data-size="0" aria-pressed="false">10평 이하</button>
+          <button class="qm-chip" type="button" data-size="1" aria-pressed="true">20평대</button>
+          <button class="qm-chip" type="button" data-size="2" aria-pressed="false">30평대</button>
+          <button class="qm-chip" type="button" data-size="3" aria-pressed="false">40평대</button>
+          <button class="qm-chip" type="button" data-size="4" aria-pressed="false">50평 이상</button>
+        </div>
+        <button class="qm-sub" type="button" id="qmNext1">다음 →</button>
+        <p class="qm-note">전화번호만 남겨주시면 담당자가 바로 연락드립니다.</p>
+      </div>
+
+      <div class="qm-step" data-step="2">
+        <div class="qm-picked"><span id="qmPicked">가정·포장이사 · 20평대</span><button type="button" id="qmChange">변경</button></div>
+        <div class="qm-field">
+          <label for="qmName">성함 <i>*</i></label>
+          <input class="qm-input" id="qmName" type="text" autocomplete="name" placeholder="예) 김성준">
+          <p class="qm-err" data-err="name">성함을 적어주세요.</p>
+        </div>
+        <div class="qm-field">
+          <label for="qmTel">연락처 <i>*</i></label>
+          <input class="qm-input" id="qmTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">
+          <p class="qm-err" data-err="tel">연락처를 정확히 적어주세요. (예: 010-0000-0000)</p>
+        </div>
+        <div class="qm-field">
+          <label for="qmFrom">이사 출발지 <i>*</i></label>
+          <input class="qm-input" id="qmFrom" type="text" placeholder="예) 서구 관저동 ○○아파트">
+          <p class="qm-err" data-err="from">출발지를 적어주세요. (동 이름만이라도 좋습니다)</p>
+        </div>
+        <div class="qm-field">
+          <label for="qmTo">이사 도착지 <i>*</i></label>
+          <input class="qm-input" id="qmTo" type="text" placeholder="예) 유성구 봉명동 ○○아파트">
+          <p class="qm-err" data-err="to">도착지를 적어주세요. (동 이름만이라도 좋습니다)</p>
+        </div>
+        <div class="qm-field">
+          <label for="qmDate">이사 예정일 <i>선택</i></label>
+          <div class="qm-inline">
+            <input class="qm-input" id="qmDate" type="date">
+            <button class="qm-any" type="button" id="qmUndecided" aria-pressed="false">미정 · 상담</button>
+          </div>
+        </div>
+        <button class="qm-sub" type="button" id="qmSubmit">무료 방문견적 신청하기</button>
+        <p class="qm-err" data-err="send" style="text-align:center">전송이 안 됐습니다. 잠시 후 다시 눌러주시거나 1899-2488로 전화 주세요.</p>
+        <button class="qm-back" type="button" id="qmBack">← 이전 단계</button>
+        <p class="qm-note">적어주신 연락처는 방문견적 안내에만 사용합니다.</p>
+      </div>
+
+      <div class="qm-step qm-done" data-step="3">
+        <div class="qm-check" aria-hidden="true">✓</div>
+        <h4>무료 방문견적 신청이<br>접수되었습니다!</h4>
+        <p>담당자(<b>GS이사 김성준 대표</b>)가 곧 연락드려<br>방문 일정을 잡아드립니다.<br>급한 문의는 <b>1899-2488</b>로 전화 주세요.</p>
+        <a class="qm-call" href="tel:1899-2488">📞 1899-2488 바로 전화</a>
+        <button class="qm-back" type="button" id="qmClose2">닫기</button>
+      </div>
+
+    </div>
   </div>
 </div>
 
@@ -2449,6 +2634,293 @@ window.CAL = {"prices": {"small": [[45, 60], [60, 80], [80, 100], [100, 130], [1
       });
     }, {threshold: 0.22});
     io.observe(contact);
+  }
+})();
+</script>
+<script>
+/* ================= 10초 간편견적 모달 (숨고 스타일) 2026-12-08 ================= */
+(function(){
+  "use strict";
+
+  var qm = document.getElementById('qm');
+  if (!qm) return;
+
+  var card    = qm.querySelector('.qm-card');
+  var body    = qm.querySelector('.qm-body');
+  var stepEls = qm.querySelectorAll('.qm-step');
+  var progEls = qm.querySelectorAll('.qm-prog i');
+  var titleEl = document.getElementById('qmTitle');
+  var subEl   = document.getElementById('qmSub');
+  var picked  = document.getElementById('qmPicked');
+  var nameEl  = document.getElementById('qmName');
+  var telEl   = document.getElementById('qmTel');
+  var fromEl  = document.getElementById('qmFrom');
+  var toEl    = document.getElementById('qmTo');
+  var dateEl  = document.getElementById('qmDate');
+  var anyEl   = document.getElementById('qmUndecided');
+  var subBtn  = document.getElementById('qmSubmit');
+
+  /* 기존 간편견적 구글 폼(formResponse) 그대로 연결 — 응답·알림 설정 변경 없음 */
+  var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSce8ZCwJ5_hukpnbApM1-72e6XzD5P5O4LQ8FgviRr47IRNzg/formResponse';
+  var ENTRY = {
+    name: 'entry.211324178',
+    tel:  'entry.1413902839',
+    from: 'entry.2088338214',
+    to:   'entry.1046397212',
+    date: 'entry.1503295287'
+  };
+  var TYPE_LABEL = { home: '가정·포장이사', small: '원룸·소형이사', storage: '보관이사', office: '사무실·상가이사' };
+  var SIZE_LABEL = ['10평 이하', '20평대', '30평대', '40평대', '50평 이상'];
+
+  var sel = { type: 'home', size: 1, undecided: false };
+  var step = 1;
+  var busy = false;
+  var sent = false;
+  var lastFocus = null;
+
+  /* ---- 평수·종류 칩 ---- */
+  function paint(){
+    qm.querySelectorAll('#qmType .qm-chip').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-type') === sel.type ? 'true' : 'false');
+    });
+    qm.querySelectorAll('#qmSize .qm-chip').forEach(function(b){
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-size')) === sel.size ? 'true' : 'false');
+    });
+    picked.textContent = TYPE_LABEL[sel.type] + ' · ' + SIZE_LABEL[sel.size];
+    anyEl.setAttribute('aria-pressed', sel.undecided ? 'true' : 'false');
+  }
+
+  qm.querySelectorAll('#qmType .qm-chip').forEach(function(b){
+    b.addEventListener('click', function(){ sel.type = b.getAttribute('data-type'); paint(); });
+  });
+  qm.querySelectorAll('#qmSize .qm-chip').forEach(function(b){
+    b.addEventListener('click', function(){ sel.size = Number(b.getAttribute('data-size')); paint(); });
+  });
+
+  /* 비용계산기에서 이미 고른 종류·평수를 그대로 가져온다 */
+  function readCalc(){
+    var t = document.querySelector('#typeChips .chip[aria-pressed="true"]');
+    var s = document.querySelector('#sizeChips .chip[aria-pressed="true"]');
+    if (t && TYPE_LABEL[t.getAttribute('data-type')]) sel.type = t.getAttribute('data-type');
+    if (s && s.getAttribute('data-size') !== null) sel.size = Number(s.getAttribute('data-size'));
+    paint();
+  }
+
+  /* ---- 단계 이동 ---- */
+  function go(n){
+    step = n;
+    stepEls.forEach(function(el){ el.classList.toggle('on', Number(el.getAttribute('data-step')) === n); });
+    progEls[0].classList.toggle('on', n >= 1);
+    progEls[1].classList.toggle('on', n >= 2);
+    if (n === 1){
+      titleEl.textContent = '10초 간편견적';
+      subEl.textContent = '무료 방문견적 · 24시간 상담 1899-2488';
+    } else if (n === 2){
+      titleEl.textContent = '연락처만 남겨주세요';
+      subEl.textContent = '다섯 가지만 알려주시면 바로 연락드립니다';
+    } else {
+      titleEl.textContent = '신청 완료';
+      subEl.textContent = 'GS이사 · 대전 세종 포장이사';
+    }
+    body.scrollTop = 0;
+  }
+
+  function open(){
+    lastFocus = document.activeElement;
+    readCalc();
+    clearErrs();
+    if (sent){
+      sent = false;
+      nameEl.value = ''; telEl.value = ''; fromEl.value = ''; toEl.value = ''; dateEl.value = '';
+      sel.undecided = false;
+      paint();
+    }
+    if (step === 3) go(1);
+    qm.classList.add('on');
+    qm.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('qm-lock');
+    card.setAttribute('tabindex', '-1');
+    try { card.focus({ preventScroll: true }); } catch (e) { card.focus(); }
+  }
+
+  function close(){
+    qm.classList.remove('on');
+    qm.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('qm-lock');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  document.addEventListener('click', function(e){
+    var trigger = e.target.closest ? e.target.closest('[data-quote]') : null;
+    if (trigger){
+      e.preventDefault();
+      open();
+      return;
+    }
+    if (e.target === qm) close();
+  });
+
+  qm.querySelector('.qm-close').addEventListener('click', close);
+  document.getElementById('qmClose2').addEventListener('click', close);
+  document.getElementById('qmChange').addEventListener('click', function(){ go(1); });
+  document.getElementById('qmBack').addEventListener('click', function(){ go(1); });
+  document.getElementById('qmNext1').addEventListener('click', function(){ go(2); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && qm.classList.contains('on')) close();
+  });
+
+  /* ---- 입력 ---- */
+  nameEl.addEventListener('input', function(){ errFor('name', false); });
+  fromEl.addEventListener('input', function(){ errFor('from', false); });
+  toEl.addEventListener('input', function(){ errFor('to', false); });
+
+  telEl.addEventListener('input', function(){
+    var d = telEl.value.replace(/[^0-9]/g, '').slice(0, 11);
+    var out = d;
+    if (d.length > 3){
+      if (d.slice(0, 2) === '02'){
+        out = d.length <= 5 ? d.slice(0, 2) + '-' + d.slice(2)
+            : d.length <= 9 ? d.slice(0, 2) + '-' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4)
+            : d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6, 10);
+      } else if (d.length <= 7){
+        out = d.slice(0, 3) + '-' + d.slice(3);
+      } else if (d.length <= 10){
+        out = d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(d.length - 4);
+      } else {
+        out = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
+      }
+    }
+    telEl.value = out;
+    errFor('tel', false);
+  });
+
+  anyEl.addEventListener('click', function(){
+    sel.undecided = !sel.undecided;
+    if (sel.undecided) dateEl.value = '';
+    paint();
+  });
+  dateEl.addEventListener('input', function(){
+    if (dateEl.value){
+      sel.undecided = false;
+      paint();
+    }
+  });
+
+  /* 오늘 이전 날짜는 고를 수 없게 */
+  var today = new Date();
+  var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  dateEl.setAttribute('min', iso);
+
+  /* 모바일 키보드가 올라와도 입력칸이 가려지지 않게 */
+  [nameEl, telEl, fromEl, toEl, dateEl].forEach(function(el){
+    el.addEventListener('focus', function(){
+      setTimeout(function(){
+        if (qm.classList.contains('on')) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 260);
+    });
+  });
+
+  /* ---- 검증 ---- */
+  function errFor(key, on){
+    var p = qm.querySelector('.qm-err[data-err="' + key + '"]');
+    if (p) p.classList.toggle('on', !!on);
+    var f = qm.querySelector('#' + ({ name: 'qmName', tel: 'qmTel', from: 'qmFrom', to: 'qmTo' }[key]));
+    if (f) f.classList.toggle('bad', !!on);
+  }
+  function clearErrs(){
+    ['name', 'tel', 'from', 'to'].forEach(function(k){ errFor(k, false); });
+  }
+
+  function prettyDate(v){
+    var d = new Date(v + 'T00:00:00');
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + wd + ')';
+  }
+
+  /* ---- 전송 ---- */
+  subBtn.addEventListener('click', function(){
+    if (busy) return;
+
+    var name = nameEl.value.trim();
+    var telD = telEl.value.replace(/[^0-9]/g, '');
+    var from = fromEl.value.trim();
+    var to   = toEl.value.trim();
+    var firstBad = null;
+
+    clearErrs();
+    if (!name){ errFor('name', true); firstBad = nameEl; }
+    if (telD.length < 9 || telD.length > 11){ errFor('tel', true); if (!firstBad) firstBad = telEl; }
+    if (!from){ errFor('from', true); if (!firstBad) firstBad = fromEl; }
+    if (!to){ errFor('to', true); if (!firstBad) firstBad = toEl; }
+
+    if (firstBad){
+      try { firstBad.scrollIntoView({ block: 'center', behavior: 'smooth' }); firstBad.focus({ preventScroll: true }); } catch (e) {}
+      card.classList.add('qm-shake');
+      setTimeout(function(){ card.classList.remove('qm-shake'); }, 360);
+      return;
+    }
+
+    var dateText = (sel.undecided || !dateEl.value) ? '미정 · 전화상담 희망' : prettyDate(dateEl.value);
+    var tag = '[' + TYPE_LABEL[sel.type] + ' / ' + SIZE_LABEL[sel.size] + '] ';
+
+    var fd = new FormData();
+    fd.append(ENTRY.name, name);
+    fd.append(ENTRY.tel, telEl.value.trim());
+    fd.append(ENTRY.from, tag + from);
+    fd.append(ENTRY.to, to);
+    fd.append(ENTRY.date, dateText);
+
+    busy = true;
+    subBtn.disabled = true;
+    subBtn.innerHTML = '<span class="qm-spin"></span>보내는 중…';
+
+    function ok(){
+      busy = false;
+      sent = true;
+      subBtn.disabled = false;
+      subBtn.textContent = '무료 방문견적 신청하기';
+      go(3);
+    }
+    function fail(){
+      busy = false;
+      subBtn.disabled = false;
+      subBtn.textContent = '무료 방문견적 신청하기';
+      var p = qm.querySelector('.qm-err[data-err="send"]');
+      if (p) p.classList.add('on');
+    }
+
+    if (window.fetch){
+      fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: fd })
+        .then(ok)
+        .catch(function(){ fallback(fd, ok, fail); });
+    } else {
+      fallback(fd, ok, fail);
+    }
+  });
+
+  /* fetch가 먹통인 브라우저에서는 숨김 iframe 폼으로 전송 */
+  function fallback(fd, ok, fail){
+    try {
+      var frameName = 'qmFrame' + Date.now();
+      var frame = document.createElement('iframe');
+      frame.name = frameName;
+      frame.style.display = 'none';
+      document.body.appendChild(frame);
+      var form = document.createElement('form');
+      form.action = FORM_URL;
+      form.method = 'POST';
+      form.target = frameName;
+      form.style.display = 'none';
+      fd.forEach(function(v, k){
+        var i = document.createElement('input');
+        i.type = 'hidden'; i.name = k; i.value = v;
+        form.appendChild(i);
+      });
+      document.body.appendChild(form);
+      form.submit();
+      setTimeout(function(){ ok(); }, 700);
+    } catch (e) { fail(); }
   }
 })();
 </script>
