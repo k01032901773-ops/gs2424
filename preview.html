@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GS이사 테마 미리보기</title>
+<style>
+  html,body{margin:0;background:#e5e7eb;font-family:sans-serif}
+  .bar{display:flex;gap:8px;padding:8px 12px;background:#111827;color:#fff;font-size:12px;align-items:center}
+  .bar button{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid #6b7280;background:#1f2937;color:#fff;cursor:pointer}
+  iframe{display:block;border:0;background:#fff;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span id="tag">–</span>
+  <button onclick="document.getElementById('f').contentWindow.scrollTo(0,0)">맨 위</button>
+  <button onclick="go('#calc')">계산기</button>
+  <button onclick="go('#packing')">위생포장</button>
+  <button onclick="go('#goodday')">손없는날</button>
+  <button onclick="go('#area')">지역별</button>
+  <button onclick="go('#contact')">상담</button>
+</div>
+<iframe id="f" src="/?v=white1" width="390" height="844"></iframe>
+<script>
+  var q = new URLSearchParams(location.search);
+  var w = q.get('w'), h = q.get('h');
+  var f = document.getElementById('f');
+  if (w) f.width = w;
+  if (h) f.height = h;
+  document.getElementById('tag').textContent = (w||390) + 'x' + (h||844);
+  window.go = function(sel){
+    var d = f.contentDocument;
+    if (!d) return;
+    var el = d.querySelector(sel);
+    if (el) f.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f.contentWindow.pageYOffset - 60);
+  };
+</script>
+</body>
+</html>
