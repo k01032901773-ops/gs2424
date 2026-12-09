@@ -1260,6 +1260,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #E9
 .gal-item:active{transform:scale(.995)}
 .gal-item.wide{grid-column:span 2;aspect-ratio:16/9}
 .gal-item.square{aspect-ratio:1/1}
+.gal-item.doc{aspect-ratio:678/960}
 .gal-cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:5px;
   padding:24px 10px 8px;font-size:10px;font-weight:700;line-height:1.35;color:#FFF;
   background:linear-gradient(to top,rgba(5,8,14,.93) 10%,rgba(5,8,14,.55) 58%,transparent)}
@@ -1280,6 +1281,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #E9
 .lb img{max-width:min(94vw,860px);max-height:78vh;width:auto;height:auto;border-radius:12px;background:#0B1120;object-fit:contain}
 .lb figcaption{font-size:12px;color:#D9E1F0;text-align:center;line-height:1.5}
 .lb-num{display:block;margin-top:3px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6B7280}
+.lb-full{display:none;margin-top:7px;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:800;color:#FFF;
+  background:rgba(255,77,141,.22);border:1px solid rgba(255,77,141,.5);text-decoration:none}
+.lb-full.on{display:inline-block}
 .lb button{position:absolute;width:42px;height:42px;border-radius:50%;cursor:pointer;
   border:1px solid rgba(255,255,255,.24);background:rgba(12,16,26,.78);color:#fff;
   display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
@@ -2243,7 +2247,7 @@ body.qm-lock{overflow:hidden}
       <div>
         <div class="sec-kicker">Field</div>
         <h2>실제 현장</h2>
-        <p class="sec-desc">직영 차량 8대·사다리차 5대부터 주방 위생 포장, 100평 보관창고까지. GS이사가 직접 한 현장 사진 <b>19장</b>입니다.</p>
+        <p class="sec-desc">직영 차량 8대·사다리차 5대부터 주방 위생 포장, 100평 보관창고까지. GS이사가 직접 한 현장 사진 <b>20장</b>입니다.</p>
       </div>
     </div>
     <div class="gal" id="gallery">
@@ -2254,6 +2258,10 @@ body.qm-lock{overflow:hidden}
       <a class="gal-item" href="field-ladder.jpg" data-cap="사다리차 작업 · 고층 아파트">
         <img src="field-ladder.jpg" alt="아파트 외벽으로 사다리차가 올라가고 기사가 탑차 문 앞에 선 대전 포장이사 현장" width="675" height="900" loading="lazy" decoding="async">
         <span class="gal-zoom" aria-hidden="true">⤢</span><span class="gal-cap"><i></i><span>사다리차 작업 · 고층 아파트</span></span>
+      </a>
+      <a class="gal-item doc" href="field-ladder-tariff.jpg" data-cap="대전 사다리차 운임표 · 2027년 1월 1일 기준" data-full="field-ladder-tariff.jpg">
+        <img src="field-ladder-tariff.jpg" alt="대전 사다리차 운임표 — 2027년 1월 1일 기준, 5톤 기준 2~24층 이삿짐·상차·현장 요금과 공주·논산·세종·무주·부여 지원 금액" width="678" height="960" loading="lazy" decoding="async">
+        <span class="gal-zoom" aria-hidden="true">⤢</span><span class="gal-cap"><i></i><span>대전 사다리차 운임표 · 2027</span></span>
       </a>
       <a class="gal-item" href="field-kitchen-wrap.jpg" data-cap="주방 살림 위생 포장">
         <img src="field-kitchen-wrap.jpg" alt="주방 식기와 살림을 노란 크레이트에 담아 위생 포장한 현장" width="675" height="900" loading="lazy" decoding="async">
@@ -2504,7 +2512,7 @@ body.qm-lock{overflow:hidden}
   <button class="lb-next" type="button" aria-label="다음 사진">›</button>
   <figure>
     <img id="lbImg" src="" alt="">
-    <figcaption><span id="lbCap"></span><span class="lb-num" id="lbNum"></span></figcaption>
+    <figcaption><span id="lbCap"></span><span class="lb-num" id="lbNum"></span><a class="lb-full" id="lbFull" href="" target="_blank" rel="noopener">원본 크기로 크게 보기 ⤢</a></figcaption>
   </figure>
 </div>
 
@@ -3009,6 +3017,13 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
       lbImg.alt = img ? img.alt : '';
       lbCap.textContent = link.getAttribute('data-cap') || (img ? img.alt : '');
       lbNum.textContent = (cur + 1) + ' / ' + items.length;
+      /* 표·문서 사진은 원본 크기로 새 창에서 보기 */
+      var lbFull = document.getElementById('lbFull');
+      if (lbFull){
+        var full = link.getAttribute('data-full');
+        if (full){ lbFull.href = full; lbFull.classList.add('on'); }
+        else { lbFull.removeAttribute('href'); lbFull.classList.remove('on'); }
+      }
       /* 이웃 사진 미리 받기 */
       [items[(cur + 1) % items.length], items[(cur - 1 + items.length) % items.length]].forEach(function(l){
         var p = new Image(); p.src = l.getAttribute('href');
