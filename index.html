@@ -2972,6 +2972,29 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     }, {rootMargin: '0px 0px -15% 0px', threshold: 0.6});
     counters.forEach(function(c){ ioNum.observe(c); });
 
+    /* 빨리 넘겨서 한 장면도 안 걸치고 지나친 숫자가 0으로 남지 않게 보정 */
+    var pending = counters.slice();
+    var ticking = false;
+    function catchUp(){
+      var vh = window.innerHeight || 800;
+      for (var i = pending.length - 1; i >= 0; i--){
+        var el = pending[i];
+        if (el.dataset.done === '1'){ pending.splice(i, 1); continue; }
+        if (el.getBoundingClientRect().bottom < vh * 0.85){
+          runCount(el);
+          ioNum.unobserve(el);
+          pending.splice(i, 1);
+        }
+      }
+      if (!pending.length) window.removeEventListener('scroll', onScroll);
+    }
+    function onScroll(){
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){ ticking = false; catchUp(); });
+    }
+    window.addEventListener('scroll', onScroll, {passive: true});
+
     /* 처음부터 화면에 걸쳐 있는 섹션은 기다리지 않고 바로 보이게 */
     requestAnimationFrame(function(){
       revealEls.forEach(function(s){
