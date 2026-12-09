@@ -3623,7 +3623,13 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   view.addEventListener('pointerleave', function(e){
     if (e.pointerType !== 'touch') hover = false;
   });
-  wrap.addEventListener('focusin', function(){ focused = true; });
+  /* 키보드로 포커스를 준 경우에만 멈춘다(마우스 클릭으로 버튼에 포커스가 가도 계속 흐르게) */
+  wrap.addEventListener('focusin', function(){
+    setTimeout(function(){
+      var el = document.activeElement;
+      focused = !!(el && el.matches && el.matches(':focus-visible'));
+    }, 0);
+  });
   wrap.addEventListener('focusout', function(){ focused = false; });
 
   view.addEventListener('touchstart', function(){ resumeAt = performance.now() + 1600; }, { passive: true });
