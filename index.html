@@ -1532,12 +1532,27 @@ body.qm-lock{overflow:hidden}
   border:1px dashed #F5A9CB;background:#FFFFFF;font-size:11.5px;line-height:1.6;color:#4B5563;letter-spacing:-.01em}
 .rv-latest .t{font-size:9.5px;font-weight:800;color:#fff;background:#E91E63;padding:3px 7px;border-radius:999px;white-space:nowrap}
 .rv-latest .who{font-weight:800;color:#111827}
-.rv-rail{display:flex;gap:10px;margin-top:12px;padding:2px 0 12px;overflow-x:auto;scroll-snap-type:x mandatory;
-  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+/* 후기 카드 슬라이드(가로 캐러셀) · 사진 1장씩 (2026-12-09) */
+.rv-carousel{position:relative;margin-top:12px}
+.rv-rail{display:flex;gap:12px;margin:0;padding:2px 0 14px;overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
 .rv-rail::-webkit-scrollbar{display:none}
-.rv-card{flex:0 0 86%;max-width:320px;scroll-snap-align:start;display:flex;flex-direction:column;gap:7px;
-  padding:14px 14px 12px;border-radius:16px;border:1px solid #F6E3EC;background:#FFFFFF;
-  box-shadow:0 8px 20px rgba(17,24,39,.05)}
+.rv-rail:focus-visible{outline:2px solid #F9A8D4;outline-offset:3px;border-radius:20px}
+.rv-card{flex:0 0 82%;max-width:330px;scroll-snap-align:start;display:flex;flex-direction:column;
+  border-radius:18px;border:1px solid #F6E3EC;background:#FFFFFF;overflow:hidden;
+  box-shadow:0 10px 24px rgba(17,24,39,.06);transition:box-shadow .25s ease}
+.rv-card:hover{box-shadow:0 14px 30px rgba(233,30,99,.13)}
+.rv-photo{position:relative;aspect-ratio:4 / 3;overflow:hidden;background:#FBEEF4}
+.rv-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;
+  transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv-card:hover .rv-photo img{transform:scale(1.045)}
+.rv-photo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;
+  background:linear-gradient(to top,rgba(17,24,39,.42),rgba(17,24,39,0))}
+.rv-tag{position:absolute;left:10px;bottom:9px;z-index:1;display:inline-flex;align-items:center;gap:5px;
+  padding:4px 9px;border-radius:999px;background:rgba(17,24,39,.55);color:#fff;
+  font-size:9.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.rv-tag::before{content:'';width:5px;height:5px;border-radius:50%;background:#FF8FBF;flex:0 0 auto}
+.rv-body{display:flex;flex-direction:column;gap:7px;flex:1;padding:13px 14px 12px}
 .rv-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .rv-stars{font-size:11.5px;letter-spacing:.5px;color:#E91E63;line-height:1}
 .rv-stars small{font-size:10px;font-weight:800;color:#6B7280;letter-spacing:0;margin-left:3px}
@@ -1548,19 +1563,34 @@ body.qm-lock{overflow:hidden}
   border-top:1px solid #F3F4F6;font-size:10px;font-weight:700;color:#9CA3AF}
 .rv-who{color:#4B5563;font-weight:800;font-size:10.5px}
 .rv-verify{font-size:9.5px;font-weight:800;color:#9D174D;background:#FFF7FA;padding:2px 6px;border-radius:6px}
-.rv-swipe{margin:2px 0 0;font-size:10px;font-weight:700;color:#9CA3AF;text-align:center}
-.rv-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.rv-ctrl{display:flex;align-items:center;justify-content:center;gap:11px;margin-top:10px}
+.rv-arrow{width:40px;height:40px;border-radius:50%;border:1px solid #FBCFE8;background:#FFFFFF;color:#BE185D;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+  box-shadow:0 4px 12px rgba(233,30,99,.12);transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+.rv-arrow:hover{background:#FFF0F6;box-shadow:0 6px 16px rgba(233,30,99,.2)}
+.rv-arrow:active{transform:scale(.93)}
+.rv-arrow:focus-visible{outline:2px solid #E91E63;outline-offset:2px}
+.rv-arrow svg{width:16px;height:16px;display:block}
+.rv-dots{display:flex;align-items:center;justify-content:center;gap:6px;min-height:20px;padding:0 2px}
+.rv-dot{width:7px;height:7px;border:0;padding:0;border-radius:999px;background:#F3C4DA;cursor:pointer;
+  transition:width .28s ease,background .28s ease}
+.rv-dot.on{width:20px;background:#E91E63}
+.rv-dot:focus-visible{outline:2px solid #E91E63;outline-offset:3px}
+.rv-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .rv-links a{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 12px;border-radius:12px;
   font-size:11.5px;font-weight:800;color:#BE185D;background:#FFFFFF;border:1px solid #FBCFE8;letter-spacing:-.01em}
 .rv-links a::after{content:'↗';font-size:10px;color:#E91E63}
 .rv-note{margin:9px 0 0;font-size:10px;line-height:1.55;color:#9CA3AF}
 @media (min-width:900px){
   .rv-src{font-size:11px}
-  .rv-rail{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;overflow:visible;padding-bottom:0;margin-top:16px}
-  .rv-card{flex:none;max-width:none;padding:16px 16px 13px}
+  .rv-carousel{margin-top:16px}
+  .rv-rail{gap:16px;padding:2px 0 16px}
+  .rv-card{flex:0 0 calc((100% - 32px) / 3);max-width:none;border-radius:20px}
+  .rv-photo{aspect-ratio:16 / 10}
+  .rv-body{padding:16px 16px 14px;gap:8px}
   .rv-text{font-size:12.5px}
-  .rv-swipe{display:none}
-  .rv-links{max-width:560px}
+  .rv-ctrl{margin-top:14px}
+  .rv-links{max-width:560px;margin-top:18px}
 }
 
 /* ================= PC(넓은 모니터) 화면 확대 (2026-12-08) =================
@@ -1764,8 +1794,10 @@ body.qm-lock{overflow:hidden}
   .rv-src{font-size:12px;padding:5px 12px 5px 5px}
   .rv-kw span{font-size:11.5px;padding:6px 11px}
   .rv-latest{font-size:13px;padding:11px 14px}
-  .rv-rail{gap:16px;margin-top:16px}
-  .rv-card{padding:20px 20px 16px;border-radius:18px}
+  .rv-carousel{margin-top:18px}
+  .rv-rail{gap:18px;padding-bottom:18px}
+  .rv-card{flex-basis:calc((100% - 36px) / 3);border-radius:22px}
+  .rv-body{padding:18px 18px 16px;gap:9px}
   .rv-stars{font-size:13px}
   .rv-stars small{font-size:11px}
   .rv-region{font-size:10.5px;padding:4px 9px}
@@ -2361,53 +2393,99 @@ body.qm-lock{overflow:hidden}
       <span>2026.11.27 방문 · 대전 · <b class="who">sin****</b>님 “친절하고 꼼꼼하게 이사 잘해주셔서 넘 감사해요^^”</span>
     </div>
 
-    <div class="rv-rail" id="rvRail" role="list" aria-label="네이버 플레이스 실제 고객 후기">
+    <div class="rv-carousel">
+    <div class="rv-rail" id="rvRail" role="list" aria-label="네이버 플레이스 실제 고객 후기" tabindex="0">
 
       <article class="rv-card" role="listitem">
+        <div class="rv-photo">
+          <img src="field-floor-protect.jpg" alt="현관 바닥에 보호 매트를 깔고 침대 매트리스를 세워 둔 GS이사 포장이사 현장" width="675" height="900" loading="lazy" decoding="async">
+          <span class="rv-tag">현장 · 바닥 보호</span>
+        </div>
+        <div class="rv-body">
         <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">세종 지점</span></div>
         <p class="rv-text">“갑자기 이사 일정이 잡혀 정신이 하나도 없었는데 포장이사를 예약해 둔 덕분에 한시름 덜었습니다!! 짐 분류부터 포장, 운반까지 체계적으로 진행해 주셔서 저는 필요한 것만 챙기면 되더라고요! 특히 큰 가구를 이동할 때도 벽이나 바닥에 흠집이 생기지 않도록 세심하게 작업하는 모습이 인상적이었고 너무 감사했어요ㅠㅠ”</p>
         <div class="rv-foot"><span><b class="rv-who">hjki****</b> · 2026.07.14</span><span class="rv-verify">예약 인증</span></div>
+        </div>
       </article>
 
       <article class="rv-card" role="listitem">
+        <div class="rv-photo">
+          <img src="field-ac-cover.jpg" alt="에어컨 실외기를 전용 커버로 꼼꼼하게 감싼 GS이사 포장이사 현장" width="675" height="900" loading="lazy" decoding="async">
+          <span class="rv-tag">현장 · 가전 커버 포장</span>
+        </div>
+        <div class="rv-body">
         <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
         <p class="rv-text">“이사 날짜가 다가올수록 짐이 너무 많아서 걱정이었는데 포장이사를 맡기길 정말 잘했다는 생각 가득가득입니당ㅎㅎ 깨지기 쉬운 그릇이나 가전제품도 꼼꼼하게 포장해 주셔서 안심이 되더라구요! 새집에 도착해서도 원하는 위치에 가구를 배치해 주시고 정리까지 도와주셔서 생각보다 훨씬 수월하게 이사를 끝냈어요!”</p>
         <div class="rv-foot"><span><b class="rv-who">redu****</b> · 2026.07.14</span><span class="rv-verify">예약 인증</span></div>
+        </div>
       </article>
 
       <article class="rv-card" role="listitem">
+        <div class="rv-photo">
+          <img src="field-mattress.jpg" alt="매트리스를 전용 커버로 감싸 밀봉 포장한 GS이사 현장" width="675" height="900" loading="lazy" decoding="async">
+          <span class="rv-tag">현장 · 매트리스 포장</span>
+        </div>
+        <div class="rv-body">
         <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">세종 지점</span></div>
         <p class="rv-text">“가구들을 옮길 때 막 다루지않고 기스 안 생기게 신경을 많이 써주시더라구요 ! 바닥 보강작업도 잘 해주셨고 작업 속도도 생각보다 빨라서 일찍 마무리 된 것 같아요~~ 아이들 키우는 집이라 짐이 많아서 힘드셨을텐데 ㅜㅜ 더운날 고생 많으셨습니다!”</p>
         <div class="rv-foot"><span><b class="rv-who">망나뇽 포동</b> · 2026.06.25</span><span class="rv-verify">예약 인증</span></div>
+        </div>
       </article>
 
       <article class="rv-card" role="listitem">
+        <div class="rv-photo">
+          <img src="field-closet-clothes.jpg" alt="옷장에 걸린 옷을 그대로 정리해 운반 준비를 마친 GS이사 현장" width="675" height="900" loading="lazy" decoding="async">
+          <span class="rv-tag">현장 · 옷장 정리</span>
+        </div>
+        <div class="rv-body">
         <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
         <p class="rv-text">“이사 날짜가 다가오면서 가장 걱정됐던 게 짐 옮기는 과정이었는데 전문 이사업체에 맡기길 정말 잘한 것 같아요 ㅎㅎ 큰 가구부터 자잘한 생활용품까지 체계적으로 정리해 주셔서 생각보다 훨씬 수월하게 이사를 마쳤습니다^^ 감사합니다”</p>
         <div class="rv-foot"><span><b class="rv-who">tmf****</b> · 2026.06.19</span><span class="rv-verify">예약 인증</span></div>
+        </div>
       </article>
 
       <article class="rv-card" role="listitem">
+        <div class="rv-photo">
+          <img src="field-bed-cover.jpg" alt="침대 프레임을 방수 커버로 감싸 이중으로 보호한 GS이사 포장이사 현장" width="675" height="900" loading="lazy" decoding="async">
+          <span class="rv-tag">현장 · 가구 커버 포장</span>
+        </div>
+        <div class="rv-body">
         <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
         <p class="rv-text">“이번이사 진짜 맘에 들어요~ 전에 이사업체는 물건도 막다루고 손상되어서 속상했는데 포장도 꼼꼼하게 이중작업 다해주시구 시간약속도 잘지켜주시네욥”</p>
         <div class="rv-foot"><span><b class="rv-who">딸기한조각</b> · 2026.06.10</span><span class="rv-verify">예약 인증</span></div>
+        </div>
       </article>
 
       <article class="rv-card" role="listitem">
+        <div class="rv-photo">
+          <img src="field-room-ready.jpg" alt="이사를 마치고 가구와 짐을 정돈해 둔 방" width="675" height="900" loading="lazy" decoding="async">
+          <span class="rv-tag">현장 · 새집 정돈</span>
+        </div>
+        <div class="rv-body">
         <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
         <p class="rv-text">“견적 받았어요 ~ 직접 오셔서 견적 내주셨어요 ! 다른곳은 그냥 사진 보내라고 하는데 여긴 그러지 않아서 좋은듯 ! 글고 큰집에서 작은집으로 가는거라 짐 버릴것들도 많았는데 ㅠㅠ 최대한 잘 맞춰주셔서 감사했어요”</p>
         <div class="rv-foot"><span><b class="rv-who">동그리편</b> · 2026.05.26</span><span class="rv-verify">예약 인증</span></div>
+        </div>
       </article>
 
     </div>
 
-    <p class="rv-swipe" aria-hidden="true">옆으로 넘겨 보세요 →</p>
+    <div class="rv-ctrl">
+      <button class="rv-arrow" id="rvPrev" type="button" aria-label="이전 후기 보기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="rv-dots" id="rvDots" aria-label="후기 위치"></div>
+      <button class="rv-arrow" id="rvNext" type="button" aria-label="다음 후기 보기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    </div>
 
     <div class="rv-links">
       <a href="https://m.place.naver.com/place/1171248224/review/visitor" target="_blank" rel="noopener">대전 지점 후기 전체 보기</a>
       <a href="https://m.place.naver.com/place/1304504879/review/visitor" target="_blank" rel="noopener">세종 지점 후기 전체 보기</a>
     </div>
-    <p class="rv-note">후기는 네이버 플레이스 방문자 리뷰에서 문구 그대로 옮겨 왔습니다. 닉네임은 플레이스에 표시된 형태 그대로입니다.</p>
+    <p class="rv-note">후기는 네이버 플레이스 방문자 리뷰에서 문구 그대로 옮겨 왔습니다. 닉네임은 플레이스에 표시된 형태 그대로입니다. 카드 사진은 GS이사가 실제 작업한 현장 사진입니다.</p>
   </section>
 
   <section class="region-sec" id="region-links" aria-labelledby="region-title">
@@ -3399,6 +3477,146 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     i = (i + 1) % items.length;
     items[i].classList.add('on');
   }, 3200);
+})();
+</script>
+<script>
+/* 고객 후기 카드 가로 슬라이드 (2026-12-09)
+   - 자동으로 천천히 한 장씩 순환 · 손가락 스와이프 · 좌우 버튼 · 점 이동
+   - 마우스 올림/손가락 터치/키보드 포커스 중에는 멈춤, 화면 밖에선 멈춤 */
+(function(){
+  var rail = document.getElementById('rvRail');
+  if (!rail) return;
+  var cards = [].slice.call(rail.querySelectorAll('.rv-card'));
+  if (cards.length < 2) return;
+
+  var prevBtn = document.getElementById('rvPrev');
+  var nextBtn = document.getElementById('rvNext');
+  var dotsWrap = document.getElementById('rvDots');
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var idx = 0, timer = null, paused = false, onScreen = true, touchUntil = 0, scrollT = null, dots = [];
+
+  function maxScroll(){ return Math.max(0, rail.scrollWidth - rail.clientWidth); }
+  function rawLeft(i){
+    var r = rail.getBoundingClientRect();
+    var c = cards[i].getBoundingClientRect();
+    return Math.max(0, c.left - r.left + rail.scrollLeft);
+  }
+  function lastIndex(){
+    var ms = maxScroll(), last = 0;
+    for (var i = 0; i < cards.length; i++){
+      if (rawLeft(i) <= ms + 1) last = i;
+    }
+    return last;
+  }
+  /* 점은 '보여줄 수 있는 마지막 위치'까지만 만든다 (PC에서 3장씩 보일 땐 4개) */
+  function buildDots(){
+    if (!dotsWrap) return;
+    var n = lastIndex() + 1;
+    if (dots.length === n) return;
+    dotsWrap.innerHTML = '';
+    dots = [];
+    for (var i = 0; i < n; i++){
+      (function(k){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rv-dot';
+        b.setAttribute('aria-label', (k + 1) + '번째 위치로 이동');
+        b.addEventListener('click', function(){ go(k, true); restart(); });
+        dotsWrap.appendChild(b);
+      })(i);
+    }
+    dots = [].slice.call(dotsWrap.children);
+  }
+  function paint(){
+    for (var i = 0; i < dots.length; i++){
+      var on = (i === idx);
+      dots[i].classList.toggle('on', on);
+      if (on) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+  }
+  function go(i, smooth){
+    var last = lastIndex();
+    idx = Math.max(0, Math.min(last, i));
+    var target = Math.min(rawLeft(idx), maxScroll());
+    try {
+      if (smooth && !reduce && rail.scrollTo) rail.scrollTo({ left: target, behavior: 'smooth' });
+      else rail.scrollLeft = target;
+    } catch (e) { rail.scrollLeft = target; }
+    paint();
+  }
+  function step(d){
+    var last = lastIndex();
+    var n = idx + d;
+    if (n > last) n = 0;
+    if (n < 0) n = last;
+    go(n, true);
+  }
+
+  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+  function start(){
+    if (reduce) return;
+    stop();
+    timer = setInterval(function(){
+      if (paused || !onScreen || document.hidden) return;
+      step(1);
+    }, 4800);
+  }
+  function restart(){ stop(); start(); }
+
+  if (prevBtn) prevBtn.addEventListener('click', function(){ step(-1); restart(); });
+  if (nextBtn) nextBtn.addEventListener('click', function(){ step(1); restart(); });
+
+  rail.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ e.preventDefault(); step(1); restart(); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); restart(); }
+  });
+
+  rail.addEventListener('pointerenter', function(e){
+    if (e.pointerType && e.pointerType !== 'touch') paused = true;
+  });
+  rail.addEventListener('pointerleave', function(e){
+    if (e.pointerType && e.pointerType !== 'touch' && Date.now() > touchUntil) paused = false;
+  });
+  rail.addEventListener('focusin', function(){ paused = true; });
+  rail.addEventListener('focusout', function(){ paused = false; });
+  rail.addEventListener('touchstart', function(){
+    paused = true;
+    touchUntil = Date.now() + 2600;
+  }, { passive: true });
+  rail.addEventListener('touchend', function(){
+    touchUntil = Date.now() + 2600;
+    setTimeout(function(){ if (Date.now() >= touchUntil) paused = false; }, 2600);
+  }, { passive: true });
+
+  rail.addEventListener('scroll', function(){
+    clearTimeout(scrollT);
+    scrollT = setTimeout(function(){
+      var best = 0, bd = Infinity;
+      for (var i = 0; i < cards.length; i++){
+        var d = Math.abs(rawLeft(i) - rail.scrollLeft);
+        if (d < bd){ bd = d; best = i; }
+      }
+      idx = best;
+      paint();
+    }, 150);
+  }, { passive: true });
+
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      onScreen = entries[0].isIntersecting;
+    }, { threshold: 0.15 }).observe(rail);
+  }
+
+  var rsT = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(rsT);
+    rsT = setTimeout(function(){ go(idx, false); buildDots(); paint(); }, 180);
+  });
+
+  paint();
+  buildDots();
+  start();
 })();
 </script>
 </body>
