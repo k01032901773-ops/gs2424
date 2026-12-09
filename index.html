@@ -2474,7 +2474,7 @@ body.qm-lock{overflow:hidden}
       <button class="rv-arrow" id="rvPrev" type="button" aria-label="이전 후기 보기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
       </button>
-      <div class="rv-dots" id="rvDots" aria-label="후기 위치"></div>
+      <div class="rv-dots" id="rvDots" role="group" aria-label="후기 위치"></div>
       <button class="rv-arrow" id="rvNext" type="button" aria-label="다음 후기 보기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </button>
@@ -3582,11 +3582,11 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   rail.addEventListener('focusout', function(){ paused = false; });
   rail.addEventListener('touchstart', function(){
     paused = true;
-    touchUntil = Date.now() + 2600;
+    touchUntil = Date.now() + 5000;
   }, { passive: true });
   rail.addEventListener('touchend', function(){
-    touchUntil = Date.now() + 2600;
-    setTimeout(function(){ if (Date.now() >= touchUntil) paused = false; }, 2600);
+    touchUntil = Date.now() + 5000;
+    setTimeout(function(){ if (Date.now() >= touchUntil) paused = false; }, 5000);
   }, { passive: true });
 
   rail.addEventListener('scroll', function(){
