@@ -1540,7 +1540,7 @@ body.qm-lock{overflow:hidden}
 .rv-view:focus-visible{outline:2px solid #F9A8D4;outline-offset:3px;border-radius:20px}
 .rv-rail{display:flex;gap:12px;margin:0;will-change:transform}
 /* JS가 연속 무빙을 켜면 스크롤 대신 트랙 자체를 부드럽게 옮긴다 */
-.rv-carousel.is-marquee .rv-view{overflow:hidden;scroll-snap-type:none;cursor:grab}
+.rv-carousel.is-marquee .rv-view{overflow:hidden;scroll-snap-type:none;cursor:grab;touch-action:pan-y}
 .rv-carousel.is-marquee .rv-view:active{cursor:grabbing}
 .rv-carousel.is-marquee .rv-card{cursor:grab}
 .rv-card{flex:0 0 82%;max-width:330px;scroll-snap-align:start;display:flex;flex-direction:column;
