@@ -843,9 +843,13 @@
   .cta-inner .btn{flex:1;min-height:50px;border-radius:14px;font-size:14px}
   .cta-inner .btn-call{flex:1.15}
 
-  /* reveal */
-  .rev{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.3,1)}
+  /* reveal: 화면에 들어올 때 아래에서 16px 떠오르며 0.4초 페이드인 */
+  .rev{opacity:0;transform:translateY(16px);transition:opacity .4s ease-out,transform .4s cubic-bezier(.2,.8,.3,1)}
   .rev.in{opacity:1;transform:none}
+  /* 움직임 줄이기 설정 기기: 애니메이션 없이 처음부터 그대로 보이게 */
+  @media (prefers-reduced-motion:reduce){
+    .rev{opacity:1;transform:none;transition:none}
+  }
 
   @media (min-width:900px){
     .wrap{padding:0 26px}
@@ -1864,6 +1868,7 @@ body.qm-lock{overflow:hidden}
   .fcta .fquote::before{content:'📝';font-size:22px;line-height:1}
 }
 </style>
+<noscript><style>.rev{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <div class="wrap">
@@ -2918,12 +2923,17 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     hint.classList.add('gone');
   }
 
-  /* ---------------- count up ---------------- */
+  /* ---------------- scroll reveal (섹션 등장) + count up (숫자 올라가기) ---------------- */
+  var revealEls = [].slice.call(document.querySelectorAll('.rev'));
   var counters = [].slice.call(document.querySelectorAll('.count'));
-  function runCount(node){
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function runCount(node, replay){
+    if (node.dataset.done === '1' && !replay) return;
     node.dataset.done = '1';
     var to = parseInt(node.getAttribute('data-to'), 10) || 0;
-    var t0 = performance.now(), dur = 900;
+    if (reduceMotion){ node.textContent = String(to); return; }
+    var t0 = performance.now(), dur = 1000;
     node.textContent = '0';
     (function step(t){
       var k = Math.min(1, (t - t0) / dur);
@@ -2933,25 +2943,43 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
       else node.textContent = String(to);
     })(t0);
   }
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting){
-          if (en.target.classList.contains('count')) runCount(en.target);
-          else en.target.classList.add('in');
-          if (!en.target.classList.contains('count')) io.unobserve(en.target);
-        }
-      });
-    }, {threshold: 0.25});
-    counters.forEach(function(c){ io.observe(c); });
-    [].slice.call(document.querySelectorAll('.rev')).forEach(function(s){ io.observe(s); });
-    /* safety net: never leave a section hidden if the observer misses it */
-    setTimeout(function(){
-      [].slice.call(document.querySelectorAll('.rev')).forEach(function(s){ s.classList.add('in'); });
-      counters.forEach(function(c){ if (!c.dataset.done) runCount(c); });
-    }, 3200);
+
+  function showEverything(){
+    revealEls.forEach(function(s){ s.classList.add('in'); });
+    counters.forEach(function(c){ runCount(c); });
+  }
+
+  if (reduceMotion || !('IntersectionObserver' in window)){
+    /* 움직임 줄이기 설정·구형 브라우저: 애니메이션 없이 바로 최종 상태로 */
+    showEverything();
   } else {
-    counters.forEach(function(c){ c.textContent = c.getAttribute('data-to'); });
+    var ioSec = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        ioSec.unobserve(en.target);      /* 한 번 보이면 다시 숨기지 않음 (위로 올렸다 내려도 깜빡이지 않게) */
+      });
+    }, {rootMargin: '0px 0px -10% 0px', threshold: 0});
+    revealEls.forEach(function(s){ ioSec.observe(s); });
+
+    counters.forEach(function(c){ c.textContent = '0'; c.dataset.done = ''; });
+    var ioNum = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        runCount(en.target);             /* 0 → 목표값, 1초 */
+        ioNum.unobserve(en.target);      /* 한 번 센 숫자는 다시 0으로 돌아가지 않음 */
+      });
+    }, {rootMargin: '0px 0px -15% 0px', threshold: 0.6});
+    counters.forEach(function(c){ ioNum.observe(c); });
+
+    /* 처음부터 화면에 걸쳐 있는 섹션은 기다리지 않고 바로 보이게 */
+    requestAnimationFrame(function(){
+      revealEls.forEach(function(s){
+        var r = s.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0){ s.classList.add('in'); ioSec.unobserve(s); }
+      });
+    });
+    window.__gsReveal = 1;
   }
 
   /* ---------------- estimate calculator (v2) ---------------- */
@@ -3077,11 +3105,23 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   document.querySelectorAll('.stat').forEach(function(s){
     s.addEventListener('click', function(){
       var c = s.querySelector('.count');
-      if (c) runCount(c);
+      if (c) runCount(c, true);
     });
   });
 })();
 
+</script>
+<script>
+/* 안전장치: 위 스크립트가 어떤 이유로 중단되어도 섹션이 숨은 채로 남지 않게 */
+(function(){
+  if (window.__gsReveal) return;
+  var revs = document.querySelectorAll('.rev');
+  for (var i = 0; i < revs.length; i++) revs[i].classList.add('in');
+  var cs = document.querySelectorAll('.count');
+  for (var j = 0; j < cs.length; j++){
+    if (!cs[j].dataset.done) cs[j].textContent = cs[j].getAttribute('data-to');
+  }
+})();
 </script>
 <script>
 /* ================= 3차 보완: 현장 갤러리 라이트박스 · 플로팅 CTA ================= */
