@@ -230,7 +230,7 @@
      "name": "대전 포장이사 5톤 비용은 얼마인가요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "대전 시내 기준 20~28평은 5톤 1대·남자 3명+여자 1명(4명)에 120만~130만 원, 30~35평은 5톤+1톤·남자 4명+여자 1명(5명)에 150만~160만 원, 30~38평은 5톤+1톤 2대 160만~170만 원, 40평대는 5톤+1톤 3대·남자 5명+여자 1명(6명)에 190만~200만 원, 40평 이상은 5톤 2대·남자 5명+여자 2명(7명)에 230만~250만 원입니다. 1톤 원룸·소형이사는 50만~60만 원이고, 5톤 1대는 1톤 3대 분량입니다. 사다리차는 14층 이하까지 견적에 포함되고, 15층 이상은 층수에 따라 26만~55만 원이 더해집니다. 주말이나 손없는날은 10~20% 높게 안내되는 경우가 있습니다. 정확한 금액은 무료 방문견적에서 확정합니다."
+      "text": "대전 시내 기준 20~28평은 5톤 1대·남자 3명+여자 1명(4명)에 120만~130만 원, 30~35평은 5톤+1톤·남자 4명+여자 1명(5명)에 150만~160만 원, 30~38평은 5톤+1톤 2대·남자 4명+여자 1명(5명)에 160만~170만 원, 40평대는 5톤+1톤 3대·남자 5명+여자 1명(6명)에 190만~200만 원, 40평 이상은 5톤 2대·남자 5명+여자 1명(6명)에 230만~250만 원입니다. 1톤 원룸·소형이사는 남자 2명으로 50만~60만 원이고, 5톤 1대는 1톤 3대 분량입니다. 사다리차는 14층 이하까지 견적에 포함되고, 15층 이상은 층수에 따라 26만~55만 원이 더해집니다. 주말이나 손없는날은 10~20% 높게 안내되는 경우가 있습니다. 정확한 금액은 무료 방문견적에서 확정합니다."
      }
     },
     {
@@ -286,7 +286,7 @@
      "name": "원룸이나 용달도 하나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "네, 1톤 원룸이사는 10평 이하 기준 50만~60만 원이고, 짐이 적으면 기사 1명이 오는 용달로 25만~40만 원에 가능합니다. 원룸·오피스텔·소형 사무실 모두 방문견적 없이 전화로도 대략 금액을 안내해 드립니다."
+      "text": "네, 1톤 원룸이사는 10평 이하 기준 남자 2명으로 50만~60만 원이고, 짐이 적으면 기사 1명이 오는 용달로 25만~40만 원에 가능합니다. 원룸·오피스텔·소형 사무실 모두 방문견적 없이 전화로도 대략 금액을 안내해 드립니다."
      }
     },
     {
@@ -367,6 +367,11 @@
     font-family:'Black Han Sans','Pretendard',sans-serif;
     font-size:15px;letter-spacing:-1px;color:#fff;
     box-shadow:0 8px 22px rgba(233,30,99,.35), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  /* 집 모양 GS 로고 이미지 (2026-12-09) */
+  .brand-mark.brand-house{
+    width:44px;height:44px;border-radius:0;background:none;box-shadow:none;
+    display:block;object-fit:contain;object-position:center;
   }
   .brand-txt{min-width:0}
   .brand-name{font-family:'Do Hyeon','Pretendard',sans-serif;font-size:17px;line-height:1.15;letter-spacing:-.3px}
@@ -1559,6 +1564,7 @@ body.qm-lock{overflow:hidden}
   .topbar{padding-top:20px}
   .brand{gap:13px}
   .brand-mark{width:54px;height:54px;border-radius:16px;font-size:18px}
+  .brand-mark.brand-house{width:54px;height:54px}
   .brand-name{font-size:clamp(19px, 1.45vw, 23px)}
   .brand-sub{font-size:clamp(10.5px, .8vw, 12.5px)}
   .top-actions{gap:9px}
@@ -1814,7 +1820,7 @@ body.qm-lock{overflow:hidden}
 <div class="wrap">
   <div class="topbar">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true">GS</div>
+      <img class="brand-mark brand-house" src="/logo-house.png?v=20261209" alt="GS이사 로고" width="44" height="44">
       <div class="brand-txt">
         <div class="brand-name">GS이사 <span style="font-size:11px;color:#6B7280;font-weight:700">지에스이사</span></div>
         <div class="brand-sub">대전 · 세종 포장이사 · 보관이사</div>
@@ -1928,7 +1934,7 @@ body.qm-lock{overflow:hidden}
         <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V4.5h10V21"/><path d="M14 9h6v12"/><path d="M7 8h4M7 12h4M7 16h4M17 13h1M17 17h1"/><path d="M2.5 21h19"/></svg></span>
         <h3>사무실·상가이전</h3>
         <p>사무실 · 상가 · 소규모 이전</p>
-        <div class="svc-price">150 ~ 200<em>만원</em></div>
+        <div class="svc-price">120 ~ 130<em>만원</em></div>
         <span class="svc-go">계산해 보기</span>
       </button>
       <button class="svc" type="button" data-type="storage" aria-label="100평 보관이사 예상 금액 계산하기">
@@ -2010,13 +2016,13 @@ body.qm-lock{overflow:hidden}
       </div>
     </div>
     <div class="price-card">
-      <div class="price-row"><div><div class="price-name">1톤 원룸·소형이사</div><div class="price-note">원룸 · 오피스텔 10평 이하</div></div><div class="price-val">50 ~ 60<em>만원</em></div></div>
+      <div class="price-row"><div><div class="price-name">1톤 원룸·소형이사</div><div class="price-note">원룸 · 오피스텔 10평 이하 · 남자 2명</div></div><div class="price-val">50 ~ 60<em>만원</em></div></div>
       <div class="price-row"><div><div class="price-name">5톤 1대 · 20~28평<span class="tag">가장 많음</span></div><div class="price-note">5톤 1대 · 남자 3명 + 여자 1명 (총 4명)</div></div><div class="price-val">120 ~ 130<em>만원</em></div></div>
       <div class="price-row"><div><div class="price-name">5톤 + 1톤 · 30~35평</div><div class="price-note">5톤 1대 + 1톤 1대 · 남자 4명 + 여자 1명 (총 5명)</div></div><div class="price-val">150 ~ 160<em>만원</em></div></div>
-      <div class="price-row"><div><div class="price-name">5톤 + 1톤 2대 · 30~38평</div><div class="price-note">5톤 1대 + 1톤 2대 · 짐 많은 30평대</div></div><div class="price-val">160 ~ 170<em>만원</em></div></div>
+      <div class="price-row"><div><div class="price-name">5톤 + 1톤 2대 · 30~38평</div><div class="price-note">5톤 1대 + 1톤 2대 · 남자 4명 + 여자 1명 (총 5명)</div></div><div class="price-val">160 ~ 170<em>만원</em></div></div>
       <div class="price-row"><div><div class="price-name">5톤 + 1톤 3대 · 40평대</div><div class="price-note">5톤 1대 + 1톤 3대 · 남자 5명 + 여자 1명 (총 6명)</div></div><div class="price-val">190 ~ 200<em>만원</em></div></div>
-      <div class="price-row"><div><div class="price-name">5톤 2대 · 40평 이상</div><div class="price-note">5톤 2대 · 남자 5명 + 여자 2명 (총 7명)</div></div><div class="price-val">230 ~ 250<em>만원</em></div></div>
-      <div class="price-row"><div><div class="price-name">사무실·상가 이전</div><div class="price-note">30평대 사무실 기준</div></div><div class="price-val">150 ~ 200<em>만원</em></div></div>
+      <div class="price-row"><div><div class="price-name">5톤 2대 · 40평 이상</div><div class="price-note">5톤 2대 · 남자 5명 + 여자 1명 (총 6명)</div></div><div class="price-val">230 ~ 250<em>만원</em></div></div>
+      <div class="price-row"><div><div class="price-name">사무실·상가 이전</div><div class="price-note">5톤 기준</div></div><div class="price-val">120 ~ 130<em>만원</em></div></div>
       <div class="price-row"><div><div class="price-name">100평 보관이사</div><div class="price-note">5톤 기준 · 1개월 보관</div></div><div class="price-val">220 ~ 260<em>만원</em></div></div>
       <div class="foot-note">표시 금액은 기준가입니다. <b>5톤 1대는 1톤 3대 분량</b>입니다. 사다리차는 14층 이하까지 포함이고, 15층 이상은 층수별 26만~55만 원이 별도로 더해집니다. 주말·손없는날 10~20%, 장거리·대형 짐, 고가 사다리차·특수 작업은 별도입니다. 방문견적에서 최종 금액을 확정합니다.</div>
     </div>
@@ -2451,14 +2457,14 @@ body.qm-lock{overflow:hidden}
       </div>
     </div>
     <div class="faq">
-      <details open><summary><span class="q">Q01</span><span>대전 포장이사 5톤 비용은 얼마인가요?</span></summary><p class="fa-a">대전 시내 기준 20~28평은 5톤 1대·남자 3명+여자 1명(4명)에 120만~130만 원, 30~35평은 5톤+1톤·남자 4명+여자 1명(5명)에 150만~160만 원, 30~38평은 5톤+1톤 2대 160만~170만 원, 40평대는 5톤+1톤 3대·남자 5명+여자 1명(6명)에 190만~200만 원, 40평 이상은 5톤 2대·남자 5명+여자 2명(7명)에 230만~250만 원입니다. 1톤 원룸·소형이사는 50만~60만 원이고, 5톤 1대는 1톤 3대 분량입니다. 사다리차는 14층 이하까지 견적에 포함되고, 15층 이상은 층수에 따라 26만~55만 원이 더해집니다. 주말이나 손없는날은 10~20% 높게 안내되는 경우가 있습니다. 정확한 금액은 무료 방문견적에서 확정합니다.</p></details>
+      <details open><summary><span class="q">Q01</span><span>대전 포장이사 5톤 비용은 얼마인가요?</span></summary><p class="fa-a">대전 시내 기준 20~28평은 5톤 1대·남자 3명+여자 1명(4명)에 120만~130만 원, 30~35평은 5톤+1톤·남자 4명+여자 1명(5명)에 150만~160만 원, 30~38평은 5톤+1톤 2대·남자 4명+여자 1명(5명)에 160만~170만 원, 40평대는 5톤+1톤 3대·남자 5명+여자 1명(6명)에 190만~200만 원, 40평 이상은 5톤 2대·남자 5명+여자 1명(6명)에 230만~250만 원입니다. 1톤 원룸·소형이사는 남자 2명으로 50만~60만 원이고, 5톤 1대는 1톤 3대 분량입니다. 사다리차는 14층 이하까지 견적에 포함되고, 15층 이상은 층수에 따라 26만~55만 원이 더해집니다. 주말이나 손없는날은 10~20% 높게 안내되는 경우가 있습니다. 정확한 금액은 무료 방문견적에서 확정합니다.</p></details>
       <details><summary><span class="q">Q02</span><span>24평과 32평 이사 비용 차이는 얼마나 되나요?</span></summary><p class="fa-a">짐량이 1.3~1.5배 늘어나 보통 30만 원 안팎 차이가 납니다. 20~28평은 5톤 1대에 4명, 30~35평은 5톤 + 1톤에 5명이 투입됩니다. 같은 평수라도 짐이 많으면 금액이 올라가니 방문견적에서 확인하는 것이 정확합니다.</p></details>
       <details><summary><span class="q">Q03</span><span>사다리차 비용이 견적에 포함되나요?</span></summary><p class="fa-a">네, 14층 이하까지는 사다리차가 기본 견적에 포함됩니다. 엘리베이터가 없는 저층 빌라·주택도 14층 이하라면 포함되고, 15층 이상만 층수에 따라 26만~55만 원(25층 이상은 협의)이 별도입니다. 엘리베이터가 있는 아파트나 1층은 사다리차가 필요 없습니다. 견적서에 포함·별도 여부를 미리 적어 드리니 계약 전에 확인하세요.</p></details>
       <details><summary><span class="q">Q04</span><span>손없는날이나 주말은 얼마나 비싼가요?</span></summary><p class="fa-a">평일보다 보통 10~20%, 이사 성수기인 2~3월과 9~10월 말에는 20~30% 높게 안내됩니다. 2026년 12월 손없는날은 7·8·17·18·27·28일이고, 2027년 1월은 6·7·16·17·26·27일입니다. 이 날짜는 예약이 빨리 차므로 2~3주 전에 잡는 것이 좋습니다.</p></details>
       <details><summary><span class="q">Q05</span><span>견적에 추가비용이 생기는 경우는 언제인가요?</span></summary><p class="fa-a">엘리베이터 사용이 안 되는 층, 주차장에서 30m 이상 떨어진 집, 피아노·금고 같은 대형 짐, 폐가전 수거가 있으면 비용이 더해집니다. 고가 사다리차를 별도로 요청하시면 장비 사용료가 별도이고, 에어컨·정수기·냉장고·위성안테나·그랜드피아노·조립장·금고·전열기구 등 특수 작업을 별도로 요청하시면 추가 비용이 발생할 수 있습니다. GS이사는 방문견적 때 이런 항목을 모두 확인해 견적서에 적고, 현장에서 갑자기 금액을 올리지 않습니다.</p></details>
       <details><summary><span class="q">Q06</span><span>100평 보관이사는 어떻게 진행하나요?</span></summary><p class="fa-a">자체 운영하는 100평 보관창고에 짐을 넣고, 새 집 일정에 맞춰 다시 옮겨 드립니다. 5톤 기준 1개월에 220만~260만 원이고, 입고·출고 운반이 포함됩니다. 보관 기간이 길어지면 월 보관료가 별도로 붙습니다.</p></details>
       <details><summary><span class="q">Q07</span><span>신축 입주이사 견적은 어떻게 다른가요?</span></summary><p class="fa-a">신축 아파트는 입주일이 몰리는 금요일·주말에 예약이 집중되고, 엘리베이터·주차 통제와 동선 확인이 필요합니다. 32평 기준 150만~160만 원이며, 입주일 2~3주 전에 방문견적을 받아 두는 것이 안전합니다. 입주청소 일정과 겹치면 오전·오후로 나눠 진행하기도 합니다.</p></details>
-      <details><summary><span class="q">Q08</span><span>원룸이나 용달도 하나요?</span></summary><p class="fa-a">네, 1톤 원룸이사는 10평 이하 기준 50만~60만 원이고, 짐이 적으면 기사 1명이 오는 용달로 25만~40만 원에 가능합니다. 원룸·오피스텔·소형 사무실 모두 방문견적 없이 전화로도 대략 금액을 안내해 드립니다.</p></details>
+      <details><summary><span class="q">Q08</span><span>원룸이나 용달도 하나요?</span></summary><p class="fa-a">네, 1톤 원룸이사는 10평 이하 기준 남자 2명으로 50만~60만 원이고, 짐이 적으면 기사 1명이 오는 용달로 25만~40만 원에 가능합니다. 원룸·오피스텔·소형 사무실 모두 방문견적 없이 전화로도 대략 금액을 안내해 드립니다.</p></details>
       <details><summary><span class="q">Q09</span><span>이사 중 짐이 파손되면 보상받을 수 있나요?</span></summary><p class="fa-a">GS이사는 최대 500만 원 배상책임보험에 가입되어 있어 파손·분실 시 보상을 받을 수 있습니다. 파손이 생기면 현장에서 바로 사진을 남기고 접수하며, 통상 1주 이내에 처리합니다. 고가 물품은 견적 때 미리 알려 주시면 별도 포장으로 안내합니다.</p></details>
       <details><summary><span class="q">Q10</span><span>계약금과 해약 수수료는 어떻게 되나요?</span></summary><p class="fa-a">계약금은 표준 기준 총액의 <b>10%</b>이고, 잔금은 이사 당일 정산합니다. 고객 사정으로 해약하시면 이사 <b>2일 전까지는 위약금이 없고</b>, 전일 통지 시 계약서 기재금액의 <b>10%</b>, 당일 통지 시 <b>20%</b>를 배상하시면 됩니다. GS이사 사정으로 해약할 경우 2일 전 통지는 <b>계약금 환불과 함께 계약서 기재금액의 10%</b>, 당일 통지는 <b>계약금 환불과 함께 60%</b>를 배상합니다. 일정이 바뀌면 최대한 빨리 전화 주시면 날짜 변경으로 처리해 드립니다.</p></details>
     </div>
@@ -2601,7 +2607,7 @@ body.qm-lock{overflow:hidden}
 </div>
 
 <script>
-window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [130, 160]], "home": [[70, 90], [120, 130], [150, 160], [190, 200], [230, 250]], "office": [[80, 110], [120, 150], [150, 200], [200, 260], [260, 350]], "storage": [[120, 150], [180, 220], [220, 260], [260, 320], [320, 400]]}, "crew": {"home": ["", "5톤 1대 · 남3 + 여1 (4명)", "5톤 + 1톤 · 남4 + 여1 (5명)", "5톤 + 1톤 3대 · 남5 + 여1 (6명)", "5톤 2대 · 남5 + 여2 (7명)"]}, "ladder": {"small": [30, 60], "home": [26, 55], "office": [26, 55], "storage": [26, 55]}, "label": {"small": "원룸·소형", "home": "가정·포장", "office": "사무실·상가", "storage": "보관이사"}, "ton": {"small": "1톤", "home": "5톤", "office": "5톤", "storage": "5톤"}, "sizes": ["10평 이하", "20평대(20~28평)", "30평대(30~38평)", "40평대(40~49평)", "40평 이상"], "access": {"elevator": "엘리베이터 있음", "ground": "1층 · 단독주택", "ladder": "15층 이상 · 사다리차 별도"}};
+window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [130, 160]], "home": [[70, 90], [120, 130], [150, 160], [190, 200], [230, 250]], "office": [[80, 110], [120, 150], [120, 130], [200, 260], [260, 350]], "storage": [[120, 150], [180, 220], [220, 260], [260, 320], [320, 400]]}, "crew": {"home": ["", "5톤 1대 · 남3 + 여1 (4명)", "5톤 + 1톤 · 남4 + 여1 (5명)", "5톤 + 1톤 3대 · 남5 + 여1 (6명)", "5톤 2대 · 남5 + 여1 (6명)"]}, "ladder": {"small": [30, 60], "home": [26, 55], "office": [26, 55], "storage": [26, 55]}, "label": {"small": "원룸·소형", "home": "가정·포장", "office": "사무실·상가", "storage": "보관이사"}, "ton": {"small": "1톤", "home": "5톤", "office": "5톤", "storage": "5톤"}, "sizes": ["10평 이하", "20평대(20~28평)", "30평대(30~38평)", "40평대(40~49평)", "40평 이상"], "access": {"elevator": "엘리베이터 있음", "ground": "1층 · 단독주택", "ladder": "15층 이상 · 사다리차 별도"}};
 </script>
 <script>
 (function(){
