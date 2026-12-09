@@ -1532,12 +1532,17 @@ body.qm-lock{overflow:hidden}
   border:1px dashed #F5A9CB;background:#FFFFFF;font-size:11.5px;line-height:1.6;color:#4B5563;letter-spacing:-.01em}
 .rv-latest .t{font-size:9.5px;font-weight:800;color:#fff;background:#E91E63;padding:3px 7px;border-radius:999px;white-space:nowrap}
 .rv-latest .who{font-weight:800;color:#111827}
-/* 후기 카드 슬라이드(가로 캐러셀) · 사진 1장씩 (2026-12-09) */
+/* 후기 카드 연속 무빙(끊김 없는 가로 흐름) · 사진 1장씩 (2026-12-09) */
 .rv-carousel{position:relative;margin-top:12px}
-.rv-rail{display:flex;gap:12px;margin:0;padding:2px 0 14px;overflow-x:auto;overscroll-behavior-x:contain;
-  scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
-.rv-rail::-webkit-scrollbar{display:none}
-.rv-rail:focus-visible{outline:2px solid #F9A8D4;outline-offset:3px;border-radius:20px}
+.rv-view{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;padding:2px 0 14px}
+.rv-view::-webkit-scrollbar{display:none}
+.rv-view:focus-visible{outline:2px solid #F9A8D4;outline-offset:3px;border-radius:20px}
+.rv-rail{display:flex;gap:12px;margin:0;will-change:transform}
+/* JS가 연속 무빙을 켜면 스크롤 대신 트랙 자체를 부드럽게 옮긴다 */
+.rv-carousel.is-marquee .rv-view{overflow:hidden;scroll-snap-type:none;cursor:grab}
+.rv-carousel.is-marquee .rv-view:active{cursor:grabbing}
+.rv-carousel.is-marquee .rv-card{cursor:grab}
 .rv-card{flex:0 0 82%;max-width:330px;scroll-snap-align:start;display:flex;flex-direction:column;
   border-radius:18px;border:1px solid #F6E3EC;background:#FFFFFF;overflow:hidden;
   box-shadow:0 10px 24px rgba(17,24,39,.06);transition:box-shadow .25s ease}
@@ -1584,7 +1589,8 @@ body.qm-lock{overflow:hidden}
 @media (min-width:900px){
   .rv-src{font-size:11px}
   .rv-carousel{margin-top:16px}
-  .rv-rail{gap:16px;padding:2px 0 16px}
+  .rv-view{padding:2px 0 16px}
+  .rv-rail{gap:16px}
   .rv-card{flex:0 0 calc((100% - 32px) / 3);max-width:none;border-radius:20px}
   .rv-photo{aspect-ratio:16 / 10}
   .rv-body{padding:16px 16px 14px;gap:8px}
@@ -1795,7 +1801,8 @@ body.qm-lock{overflow:hidden}
   .rv-kw span{font-size:11.5px;padding:6px 11px}
   .rv-latest{font-size:13px;padding:11px 14px}
   .rv-carousel{margin-top:18px}
-  .rv-rail{gap:18px;padding-bottom:18px}
+  .rv-view{padding-bottom:18px}
+  .rv-rail{gap:18px}
   .rv-card{flex-basis:calc((100% - 36px) / 3);border-radius:22px}
   .rv-body{padding:18px 18px 16px;gap:9px}
   .rv-stars{font-size:13px}
@@ -2393,13 +2400,14 @@ body.qm-lock{overflow:hidden}
       <span>2026.11.27 방문 · 대전 · <b class="who">sin****</b>님 “친절하고 꼼꼼하게 이사 잘해주셔서 넘 감사해요^^”</span>
     </div>
 
-    <div class="rv-carousel">
-    <div class="rv-rail" id="rvRail" role="list" aria-label="네이버 플레이스 실제 고객 후기" tabindex="0">
+    <div class="rv-carousel" id="rvCarousel">
+    <div class="rv-view" id="rvView" tabindex="0">
+    <div class="rv-rail" id="rvRail" role="list" aria-label="네이버 플레이스 실제 고객 후기">
 
       <article class="rv-card" role="listitem">
         <div class="rv-photo">
-          <img src="field-floor-protect.jpg" alt="현관 바닥에 보호 매트를 깔고 침대 매트리스를 세워 둔 GS이사 포장이사 현장" width="675" height="900" decoding="async">
-          <span class="rv-tag">현장 · 바닥 보호</span>
+          <img src="review-1.jpg" alt="이사 후 침실 침대 위 이불과 담요를 가지런히 정리해 둔 GS이사 포장이사 현장" width="800" height="600" decoding="async">
+          <span class="rv-tag">현장 · 침구 정리</span>
         </div>
         <div class="rv-body">
         <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">세종 지점</span></div>
@@ -2410,8 +2418,8 @@ body.qm-lock{overflow:hidden}
 
       <article class="rv-card" role="listitem">
         <div class="rv-photo">
-          <img src="field-ac-cover.jpg" alt="에어컨 실외기를 전용 커버로 꼼꼼하게 감싼 GS이사 포장이사 현장" width="675" height="900" decoding="async">
-          <span class="rv-tag">현장 · 가전 커버 포장</span>
+          <img src="review-2.jpg" alt="키가 큰 가구를 GS이사 전용 퀼팅 커버로 감싸 테이프로 고정한 포장이사 현장" width="800" height="600" decoding="async">
+          <span class="rv-tag">현장 · 가구 커버 포장</span>
         </div>
         <div class="rv-body">
         <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
@@ -2422,8 +2430,8 @@ body.qm-lock{overflow:hidden}
 
       <article class="rv-card" role="listitem">
         <div class="rv-photo">
-          <img src="field-mattress.jpg" alt="매트리스를 전용 커버로 감싸 밀봉 포장한 GS이사 현장" width="675" height="900" decoding="async">
-          <span class="rv-tag">현장 · 매트리스 포장</span>
+          <img src="review-3.jpg" alt="흰 장롱 옆에 이불을 비닐로 밀봉해 세워 둔 침실 포장이사 현장" width="800" height="600" decoding="async">
+          <span class="rv-tag">현장 · 이불 비닐 포장</span>
         </div>
         <div class="rv-body">
         <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">세종 지점</span></div>
@@ -2434,8 +2442,8 @@ body.qm-lock{overflow:hidden}
 
       <article class="rv-card" role="listitem">
         <div class="rv-photo">
-          <img src="field-closet-clothes.jpg" alt="옷장에 걸린 옷을 그대로 정리해 운반 준비를 마친 GS이사 현장" width="675" height="900" loading="lazy" decoding="async">
-          <span class="rv-tag">현장 · 옷장 정리</span>
+          <img src="review-4.jpg" alt="다용도실 바닥에 냉장고를 제자리에 세워 둔 GS이사 포장이사 현장" width="800" height="600" loading="lazy" decoding="async">
+          <span class="rv-tag">현장 · 주방 가전 정리</span>
         </div>
         <div class="rv-body">
         <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
@@ -2446,8 +2454,8 @@ body.qm-lock{overflow:hidden}
 
       <article class="rv-card" role="listitem">
         <div class="rv-photo">
-          <img src="field-bed-cover.jpg" alt="침대 프레임을 방수 커버로 감싸 이중으로 보호한 GS이사 포장이사 현장" width="675" height="900" loading="lazy" decoding="async">
-          <span class="rv-tag">현장 · 가구 커버 포장</span>
+          <img src="review-5.jpg" alt="책장과 유리장, 서랍장과 수납함을 벽에 맞춰 가지런히 정리한 GS이사 현장" width="800" height="600" loading="lazy" decoding="async">
+          <span class="rv-tag">현장 · 책장·수납 정리</span>
         </div>
         <div class="rv-body">
         <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
@@ -2458,8 +2466,8 @@ body.qm-lock{overflow:hidden}
 
       <article class="rv-card" role="listitem">
         <div class="rv-photo">
-          <img src="field-room-ready.jpg" alt="이사를 마치고 가구와 짐을 정돈해 둔 방" width="675" height="900" loading="lazy" decoding="async">
-          <span class="rv-tag">현장 · 새집 정돈</span>
+          <img src="review-6.jpg" alt="안마의자를 방 안 제자리에 자리 잡아 둔 GS이사 포장이사 현장" width="800" height="600" loading="lazy" decoding="async">
+          <span class="rv-tag">현장 · 가전 배치</span>
         </div>
         <div class="rv-body">
         <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
@@ -2468,6 +2476,7 @@ body.qm-lock{overflow:hidden}
         </div>
       </article>
 
+    </div>
     </div>
 
     <div class="rv-ctrl">
@@ -3480,12 +3489,16 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
 })();
 </script>
 <script>
-/* 고객 후기 카드 가로 슬라이드 (2026-12-09)
-   - 자동으로 천천히 한 장씩 순환 · 손가락 스와이프 · 좌우 버튼 · 점 이동
-   - 마우스 올림/손가락 터치/키보드 포커스 중에는 멈춤, 화면 밖에선 멈춤 */
+/* 고객 후기 카드 연속 무빙(끊김 없는 마키) (2026-12-09)
+   - 화면에 들어오면 곧바로 부드럽게 계속 흐른다(후기 6장을 그대로 한 벌 더 복제해 무한 반복)
+   - 마우스 올림 · 손가락 터치 · 키보드 포커스 중에는 멈추고, 떼면 다시 흐른다
+   - 좌우 화살표 · 점으로 이동, 손가락으로 끌어서 옮길 수도 있다
+   - 움직임 줄이기(prefers-reduced-motion) 설정이면 흐르지 않고 손으로 넘기는 방식 그대로 */
 (function(){
+  var wrap = document.getElementById('rvCarousel');
+  var view = document.getElementById('rvView');
   var rail = document.getElementById('rvRail');
-  if (!rail) return;
+  if (!wrap || !view || !rail) return;
   var cards = [].slice.call(rail.querySelectorAll('.rv-card'));
   if (cards.length < 2) return;
 
@@ -3493,26 +3506,31 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   var nextBtn = document.getElementById('rvNext');
   var dotsWrap = document.getElementById('rvDots');
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var idx = 0, timer = null, paused = false, onScreen = true, touchUntil = 0, scrollT = null, dots = [];
+  var SPEED = 46;              /* 흐르는 속도 px/초 */
+  var n = cards.length;
+  var offset = 0, half = 0, step = 0;
+  var hover = false, focused = false, dragging = false, onScreen = true;
+  var resumeAt = 0, dragX = 0, dragFrom = 0, moved = 0;
+  var tween = null, dots = [], last = 0, rafId = 0;
 
-  function maxScroll(){ return Math.max(0, rail.scrollWidth - rail.clientWidth); }
-  function rawLeft(i){
-    var r = rail.getBoundingClientRect();
-    var c = cards[i].getBoundingClientRect();
-    return Math.max(0, c.left - r.left + rail.scrollLeft);
+  function norm(v){
+    if (half <= 0) return 0;
+    v = v % half;
+    if (v < 0) v += half;
+    return v;
   }
-  function lastIndex(){
-    var ms = maxScroll(), last = 0;
-    for (var i = 0; i < cards.length; i++){
-      if (rawLeft(i) <= ms + 1) last = i;
-    }
-    return last;
+  function measure(){
+    if (rail.children[n]) half = rail.children[n].offsetLeft - rail.children[0].offsetLeft;
+    if (!(half > 0)) half = rail.scrollWidth / 2;
+    if (!(half > 0)) half = 1;
+    step = (cards[1].offsetLeft - cards[0].offsetLeft) || (half / n);
   }
-  /* 점은 '보여줄 수 있는 마지막 위치'까지만 만든다 (PC에서 3장씩 보일 땐 4개) */
+  function apply(){
+    rail.style.transform = 'translate3d(' + (-norm(offset)).toFixed(2) + 'px,0,0)';
+  }
+
   function buildDots(){
     if (!dotsWrap) return;
-    var n = lastIndex() + 1;
-    if (dots.length === n) return;
     dotsWrap.innerHTML = '';
     dots = [];
     for (var i = 0; i < n; i++){
@@ -3520,103 +3538,145 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'rv-dot';
-        b.setAttribute('aria-label', (k + 1) + '번째 위치로 이동');
-        b.addEventListener('click', function(){ go(k, true); restart(); });
+        b.setAttribute('aria-label', (k + 1) + '번째 후기로 이동');
+        b.addEventListener('click', function(){ goCard(k); });
         dotsWrap.appendChild(b);
       })(i);
     }
     dots = [].slice.call(dotsWrap.children);
   }
-  function paint(){
+  function paintDots(index){
+    if (!dots.length) return;
     for (var i = 0; i < dots.length; i++){
-      var on = (i === idx);
+      var on = (i === index);
       dots[i].classList.toggle('on', on);
       if (on) dots[i].setAttribute('aria-current', 'true');
       else dots[i].removeAttribute('aria-current');
     }
   }
-  function go(i, smooth){
-    var last = lastIndex();
-    idx = Math.max(0, Math.min(last, i));
-    var target = Math.min(rawLeft(idx), maxScroll());
-    try {
-      if (smooth && !reduce && rail.scrollTo) rail.scrollTo({ left: target, behavior: 'smooth' });
-      else rail.scrollLeft = target;
-    } catch (e) { rail.scrollLeft = target; }
-    paint();
+  function currentIndex(){
+    if (!(step > 0)) return 0;
+    var i = Math.round(norm(offset) / step) % n;
+    return i < 0 ? i + n : i;
   }
-  function step(d){
-    var last = lastIndex();
-    var n = idx + d;
-    if (n > last) n = 0;
-    if (n < 0) n = last;
-    go(n, true);
+  function goCard(i){
+    i = ((i % n) + n) % n;
+    var to = i * step;
+    var from = norm(offset);
+    var d = to - from;
+    if (d > half / 2) to -= half;
+    if (d < -half / 2) to += half;
+    if (reduce){
+      try { view.scrollTo({ left: (cards[i].offsetLeft), behavior: 'smooth' }); }
+      catch (e) { view.scrollLeft = cards[i].offsetLeft; }
+      return;
+    }
+    tween = { from: from, to: to, start: performance.now(), dur: 620 };
+  }
+  function nudge(dir){ goCard(currentIndex() + dir); }
+
+  if (!reduce){
+    /* 끊김 없는 반복을 위해 카드를 한 벌 복제한다(화면 읽기 프로그램에는 숨김) */
+    var frag = document.createDocumentFragment();
+    cards.forEach(function(card){
+      var k = card.cloneNode(true);
+      k.classList.add('rv-clone');
+      k.setAttribute('aria-hidden', 'true');
+      var im = k.querySelector('img');
+      if (im) { im.setAttribute('alt', ''); im.setAttribute('loading', 'lazy'); }
+      frag.appendChild(k);
+    });
+    rail.appendChild(frag);
+    wrap.classList.add('is-marquee');
   }
 
-  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
-  function start(){
-    if (reduce) return;
-    stop();
-    timer = setInterval(function(){
-      if (paused || !onScreen || document.hidden) return;
-      step(1);
-    }, 4800);
-  }
-  function restart(){ stop(); start(); }
-
-  if (prevBtn) prevBtn.addEventListener('click', function(){ step(-1); restart(); });
-  if (nextBtn) nextBtn.addEventListener('click', function(){ step(1); restart(); });
-
-  rail.addEventListener('keydown', function(e){
-    if (e.key === 'ArrowRight'){ e.preventDefault(); step(1); restart(); }
-    else if (e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); restart(); }
-  });
-
-  rail.addEventListener('pointerenter', function(e){
-    if (e.pointerType && e.pointerType !== 'touch') paused = true;
-  });
-  rail.addEventListener('pointerleave', function(e){
-    if (e.pointerType && e.pointerType !== 'touch' && Date.now() > touchUntil) paused = false;
-  });
-  rail.addEventListener('focusin', function(){ paused = true; });
-  rail.addEventListener('focusout', function(){ paused = false; });
-  rail.addEventListener('touchstart', function(){
-    paused = true;
-    touchUntil = Date.now() + 5000;
-  }, { passive: true });
-  rail.addEventListener('touchend', function(){
-    touchUntil = Date.now() + 5000;
-    setTimeout(function(){ if (Date.now() >= touchUntil) paused = false; }, 5000);
-  }, { passive: true });
-
-  rail.addEventListener('scroll', function(){
-    clearTimeout(scrollT);
-    scrollT = setTimeout(function(){
-      var best = 0, bd = Infinity;
-      for (var i = 0; i < cards.length; i++){
-        var d = Math.abs(rawLeft(i) - rail.scrollLeft);
-        if (d < bd){ bd = d; best = i; }
+  function frame(t){
+    var dt = last ? Math.min(64, t - last) : 16;
+    last = t;
+    if (!reduce){
+      if (tween){
+        var p = Math.min(1, (t - tween.start) / tween.dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        offset = tween.from + (tween.to - tween.from) * e;
+        if (p >= 1){ offset = tween.to; tween = null; }
+        apply();
+      } else if (!hover && !focused && !dragging && onScreen && !document.hidden && t > resumeAt){
+        offset += SPEED * dt / 1000;
+        apply();
       }
-      idx = best;
-      paint();
-    }, 150);
-  }, { passive: true });
+      paintDots(currentIndex());
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', function(){ nudge(-1); });
+  if (nextBtn) nextBtn.addEventListener('click', function(){ nudge(1); });
+
+  view.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ e.preventDefault(); nudge(1); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); nudge(-1); }
+  });
+
+  view.addEventListener('pointerenter', function(e){
+    if (e.pointerType !== 'touch') hover = true;
+  });
+  view.addEventListener('pointerleave', function(e){
+    if (e.pointerType !== 'touch') hover = false;
+  });
+  wrap.addEventListener('focusin', function(){ focused = true; });
+  wrap.addEventListener('focusout', function(){ focused = false; });
+
+  view.addEventListener('touchstart', function(){ resumeAt = performance.now() + 1600; }, { passive: true });
+  view.addEventListener('touchend', function(){ resumeAt = performance.now() + 1600; }, { passive: true });
+
+  view.addEventListener('pointerdown', function(e){
+    if (reduce) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragging = true; moved = 0;
+    dragX = e.clientX; dragFrom = performance.now();
+    try { view.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  view.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    var dx = e.clientX - dragX;
+    dragX = e.clientX;
+    moved += Math.abs(dx);
+    offset = norm(offset - dx);
+    apply();
+    paintDots(currentIndex());
+  });
+  function endDrag(){
+    if (!dragging) return;
+    dragging = false;
+    /* 살짝 끌었으면 원래 흐름으로, 제대로 끌었으면 가까운 카드에 맞춘다 */
+    if (moved > 40) tween = { from: norm(offset), to: Math.round(norm(offset) / step) * step, start: performance.now(), dur: 420 };
+    resumeAt = performance.now() + (performance.now() - dragFrom > 250 ? 1400 : 900);
+  }
+  view.addEventListener('pointerup', endDrag);
+  view.addEventListener('pointercancel', endDrag);
+  window.addEventListener('blur', function(){ dragging = false; });
 
   if ('IntersectionObserver' in window){
     new IntersectionObserver(function(entries){
       onScreen = entries[0].isIntersecting;
-    }, { threshold: 0.15 }).observe(rail);
+    }, { threshold: 0.12 }).observe(view);
   }
 
   var rsT = null;
   window.addEventListener('resize', function(){
     clearTimeout(rsT);
-    rsT = setTimeout(function(){ go(idx, false); buildDots(); paint(); }, 180);
+    rsT = setTimeout(function(){ measure(); offset = norm(offset); apply(); paintDots(currentIndex()); }, 160);
   });
 
-  paint();
+  measure();
   buildDots();
-  start();
+  apply();
+  paintDots(0);
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ measure(); offset = norm(offset); apply(); });
+  }
+  window.addEventListener('load', function(){ measure(); offset = norm(offset); apply(); });
+  rafId = requestAnimationFrame(frame);
 })();
 </script>
 </body>
