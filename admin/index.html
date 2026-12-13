@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.35, maximum-scale=3.0, user-scalable=yes, viewport-fit=cover" />
-<meta name="robots" content="noindex,nofollow" />
 <meta name="color-scheme" content="light" />
 <title>GS이사 관리</title>
 <style>
@@ -2042,7 +2041,7 @@ table.tnst td.cat .fill{background:linear-gradient(90deg,#1d4ed8,#93c5fd)}
 .tnclone a:hover{text-decoration:underline}
 .tnclone input,.tnclone select,.tnclone textarea,.tnclone button{font-family:돋움,굴림;font-size:12px;color:#000;line-height:normal}
 .tnclone form{margin:0;padding:0}
-.tnclone .admin_table{width:1180px;padding:0;margin:0}
+.tnclone .admin_table{width:1180px;padding:0;margin:3px 0 0 1px}
 .tnclone .admin_body1{width:140px;vertical-align:top;background-color:#eeeeee}
 .tnclone .admin_body2{width:1040px;vertical-align:top}
 .tnclone .admin_bottom_menu{background-color:#cccccc}
@@ -2098,7 +2097,7 @@ table.tnst td.cat .fill{background:linear-gradient(90deg,#1d4ed8,#93c5fd)}
 }
 .tnclone .tnorder{width:100%;table-layout:fixed}
 .tnclone .tnorder td{overflow:hidden;padding:0;line-height:16px}
-.tnclone .tnorder thead td{height:28px;line-height:16px}
+.tnclone .tnorder thead td{height:27px;line-height:16px}
 .tnclone .tnfbar select,.tnclone .tnfbar input{
   font-family:돋움,굴림;font-size:12px;color:#000;background-color:#fff;
   border-top:1px solid #999999;border-right:1px solid #D5D5D5;
@@ -2112,7 +2111,7 @@ table.tnst td.cat .fill{background:linear-gradient(90deg,#1d4ed8,#93c5fd)}
 .tnclone .tnpg a,.tnclone .tnpg b{display:inline-block;min-width:16px;text-align:center;padding:0 2px}
 
 /* ---- 달력 ---- */
-.tnclone .tncal{width:1012px;table-layout:fixed;border-collapse:collapse;margin:0 auto}
+.tnclone .tncal{width:1011px;table-layout:fixed;border-collapse:collapse;margin:0 auto}
 .tnclone .tncal td{border-width:1pt;border-color:#cccccc;border-style:solid}
 .tnclone .tncal .dow td{
   height:25px;text-align:center;background-color:#efebef;font-weight:normal;
@@ -2189,15 +2188,23 @@ body.stagemode .stage{background:#ffffff}
   font-family:돋움,굴림;font-size:12px;height:20px;line-height:normal;border-top:1px solid #999;border-right:1px solid #D5D5D5;border-bottom:1px solid #D5D5D5;border-left:1px solid #999;background:#fff;padding:0 2px;box-sizing:border-box;color:#000;border-radius:0
 }
 .tnclone .tnf textarea{height:auto;min-height:34px;padding:2px}
+
+/* 타운넷 기본사항 한 줄 주소칸 폭 */
+.tnclone .tnf .tnaddr1 input{flex:0 1 auto;width:auto}
+.tnclone .tnf .tnaddr1 #t_fromZip,.tnclone .tnf .tnaddr1 #t_toZip{width:60px}
+.tnclone .tnf .tnaddr1 #t_from,.tnclone .tnf .tnaddr1 #t_to{width:330px}
+.tnclone .tnf .tnaddr1 #t_from2,.tnclone .tnf .tnaddr1 #t_to2{width:180px}
+
+.tnclone .tnpaychk{display:none!important}
 .tnclone .tnf .tnmini{font-family:돋움,굴림;font-size:12px;height:20px;border:1pt solid #999;background:#fff;color:#000;padding:0 6px;border-radius:0}
 .tnclone .tnf .tl{font-family:돋움,굴림;font-size:12px;color:#000}
 .tnclone .tnf .rq{color:red;font-style:normal;margin-right:1px}
 .tnclone .tnsec,.tnclone .tnwrap .tnsec{background:#C4E1FF;font-weight:bold;font-family:돋움,굴림;font-size:12px}
 /* 쪽 나누기 — 타운넷처럼 글자만 (버튼 테두리 없음) */
 .tnclone .tnpg{text-align:center;height:26px;line-height:26px;font-family:돋움,굴림;font-size:12px;color:#000;background:#fff}
-.tnclone .tnpg button{font-family:돋움,굴림;font-size:12px;line-height:16px;border:1px solid #cccccc;background:#fff;color:#000;padding:1px 4px;margin:0 1px;border-radius:0;cursor:pointer;height:20px;min-width:20px}
-.tnclone .tnpg button.on{background:#24518D;color:#fff;font-weight:bold;border-color:#24518D}
-.tnclone .tnpg button:disabled{color:#999;background:#f5f5f5}
+.tnclone .tnpg button{font-family:돋움,굴림;font-size:12px;line-height:16px;border:0;background:transparent;color:#000;padding:0 2px;margin:0 1px;border-radius:0;cursor:pointer;height:auto;min-width:0}
+.tnclone .tnpg button.on{background:transparent;color:blue;font-weight:bold;font-size:15px;line-height:16px}
+.tnclone .tnpg button:disabled{color:#000;background:transparent;opacity:1}
 .tnclone .tnpg .ar{font-size:10px}
 
 /* 폰 달 이동 막대 — 타운넷 버튼 이미지와 같은 남색 계열, 네모 */
@@ -2216,14 +2223,32 @@ body.stagemode .stage{background:#ffffff}
 .calnav-fixed{box-sizing:border-box!important}
 .calnav-fixed>*{flex:0 0 auto}
 .calnav-fixed>b{flex:1 1 auto;min-width:0;overflow:hidden}
-/* 최종 폭 맞춤 — 타운넷 실측: 좌측메뉴 139px, 본문칸 1037px, 표 폭 1016px */
-.tnclone .admin_body1{width:139px}
-.tnclone .admin_body2{width:1036px}
-.tnclone .tnorder{width:1016px}
-.tnclone .jungsan{width:1016px}
-.tnclone .tnfbar{width:1016px}
+/* 최종 폭 맞춤 — 타운넷 실측(2026-12-14 라이브 재측정): 좌측메뉴 칸 140px(x=1), 본문칸 1036px(x=143), 표 x=153 y=104 폭 1016 */
+.tnclone .admin_body1{width:140px}
+.tnclone .admin_body2{width:1036px;border-left:2px solid transparent}
+.tnclone .tnorder{width:1015px}
+.tnclone .jungsan{width:1015px;margin-top:1px}
+.tnclone .tnfbar{width:1015px}
 /* 앱이 덧붙이던 요약줄은 타운넷에 없는 요소라 감춘다 */
 #listMeta{display:none!important}
+
+/* ===== 공유 저장(서버 동기화) — 화면(3단)은 건드리지 않고 맨 위에 작은 표시만 ===== */
+#syncPill{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:9000;font:11px/16px "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;
+  color:#fff;background:rgba(25,25,25,.55);border-radius:0 0 7px 7px;padding:1px 9px 2px;cursor:pointer;white-space:nowrap;
+  max-width:94vw;overflow:hidden;text-overflow:ellipsis;user-select:none;-webkit-user-select:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+#syncPill.ok{background:rgba(20,95,35,.66)}
+#syncPill.warn{background:rgba(155,30,30,.74)}
+#syncPanel{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:9001;width:320px;max-width:92vw;
+  background:#fff;color:#111;border:1px solid #4271B8;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.3);
+  padding:12px 13px 11px;font:13px/1.45 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;text-align:left}
+#syncPanel b{display:block;font-size:13px;color:#16324f;margin-bottom:5px}
+#syncPanel .spmsg{font-size:12px;color:#444;margin-bottom:8px}
+#syncPanel input{box-sizing:border-box;width:100%;height:34px;border:1px solid #bbb;border-radius:6px;padding:0 9px;font-size:15px;color:#111;background:#fff}
+#syncPanel .sprow{display:flex;gap:8px;margin-top:8px}
+#syncPanel .sprow button{flex:1;height:34px;border-radius:6px;border:1px solid #4271B8;font-size:13px;cursor:pointer;font-weight:bold}
+#syncPanel .spgo{background:#4271B8;color:#fff}
+#syncPanel .splater{background:#f2f2f2;color:#444;border-color:#ccc;font-weight:normal}
+#syncPanel .spnote{margin-top:8px;font-size:11px;color:#777}
 
 </style></head>
 <body>
@@ -2498,6 +2523,19 @@ body.stagemode .stage{background:#ffffff}
 
 <div class="toast" id="toast"></div>
 
+<!-- 공유 저장 상태 표시 + 비밀번호 입력 (맨 위 작은 표시. 화면 구조는 그대로) -->
+<div id="syncPill" role="button" tabindex="0" title="여러 기기 공유 저장 상태">공유 저장 준비</div>
+<div id="syncPanel" hidden>
+  <b>여러 기기 같은 장부 (공유 저장)</b>
+  <div class="spmsg" id="syncPanelMsg">사장님께 받은 공유 비밀번호를 넣어 주세요. 한 번만 넣으면 이 기기는 기억합니다.</div>
+  <input id="syncPass" type="password" autocomplete="current-password" placeholder="공유 비밀번호">
+  <div class="sprow">
+    <button type="button" class="spgo" id="syncGo">연결</button>
+    <button type="button" class="splater" id="syncLater">나중에</button>
+  </div>
+  <div class="spnote">비밀번호를 모르면 사장님께 물어보세요. 넣지 않아도 이 기기 저장으로 앱은 그대로 돌아갑니다.</div>
+</div>
+
 <div class="sheetwrap" id="sheetWrap" hidden>
   <div class="sheetbg" data-act="closeSheet"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -2614,7 +2652,7 @@ body.stagemode .stage{background:#ffffff}
     {"id": "tn30044", "name": "오정은", "phone": "010-7282-7374", "status": "계약완료", "source": "", "visitDate": "2026-11-28", "visitTime": "", "moveDate": "2026-12-27", "moveTime": "08:00", "fromAddr": "세종시 도램마을@602-209", "toAddr": "서울시 동대문구 휘경동 21ㅈ등", "type": "포장이사", "cond": "전출 고가사다리,엘리베이터 · 입주 엘리베이터", "py": "", "ton": "3+1", "vol": "3", "total": 1850000, "deposit": 0, "depositPaid": false, "balancePaid": false, "ac": false, "tv": false, "installFee": 0, "memo": "카드결제부가세별도", "contractDate": "2026-11-28", "fromCond": "고가사다리,엘리베이터", "toCond": "엘리베이터", "fromMemo": "", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "", "balance": 1850000},
     {"id": "tn30038", "name": "이정임", "phone": "01058227052", "status": "계약완료", "source": "", "visitDate": "2026-11-27", "visitTime": "", "moveDate": "2026-12-08", "moveTime": "08:00", "fromAddr": "오정동63-11 501호", "toAddr": "중리동109-2 201호", "type": "포장이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "3+1", "vol": "5", "total": 1250000, "deposit": 100000, "depositPaid": true, "balancePaid": false, "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요", "contractDate": "2026-11-27", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "안(장농,화장대),식탁,입(오단스,행거)버림 베(앵글)아님 에어컨별도 잔짐많 이폐기 5톤까지", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 1150000},
     {"id": "tn30039", "name": "김제열", "phone": "01034997042", "status": "계약완료", "source": "", "visitDate": "2026-11-27", "visitTime": "", "moveDate": "2026-12-17", "moveTime": "08:00", "fromAddr": "내동12-27 주택1층", "toAddr": "내동 맑은아침 9층", "type": "포장이사", "cond": "전출  · 입주 고가사다리", "py": "", "ton": "3+1", "vol": "5", "total": 1300000, "deposit": 100000, "depositPaid": true, "balancePaid": false, "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요", "contractDate": "2026-11-27", "fromCond": "", "toCond": "고가사다리", "fromMemo": "안(장농전체),거(티비다이,에어컨),식탁의자,냉장고,입(옷장2,책상1,책장1)아 님 > 밖으로 꺼내만주세요", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 1200000},
-    {"id": "tn30040", "name": "오경래", "phone": "01037021366", "status": "보관이사", "source": "", "visitDate": "2026-11-27", "visitTime": "", "moveDate": "2026-12-11", "moveTime": "08:00", "fromAddr": "향촌 113동 1401호", "toAddr": "누리 101동 705호", "type": "보관이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "4+1", "vol": "6", "total": 3000000, "deposit": 100000, "depositPaid": true, "balancePaid": false, "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요 보관료별도1일7000원", "contractDate": "2026-11-27", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "작(책장1,서랍장1),입(옷장),베(수납장),안(매트리스),세탁기,의자3버림 에어 컨별도 화분2개만가져감 *매트리스1 갈마동으로 택배", "toMemo": "", "trash": "", "whIn": "2026-12-11", "whInTime": "08:00", "whOut": "2027-03-03", "whOutTime": "08:00", "keepNote": "", "whDaily": 7000, "payType": "무통장", "balance": 2900000},
+    {"id": "tn30040", "name": "오경래", "phone": "01037021366", "status": "보관이사", "source": "", "visitDate": "2026-11-27", "visitTime": "", "moveDate": "2026-12-11", "moveTime": "08:00", "fromAddr": "향촌 113동 1401호", "toAddr": "누리 101동 705호", "type": "보관이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "4+1", "vol": "6", "total": 3000000, "deposit": 1500000, "depositPaid": true, "balancePaid": false, "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요 보관료별도1일7000원", "contractDate": "2026-11-27", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "작(책장1,서랍장1),입(옷장),베(수납장),안(매트리스),세탁기,의자3버림 에어 컨별도 화분2개만가져감 *매트리스1 갈마동으로 택배", "toMemo": "", "trash": "", "whIn": "2026-12-11", "whInTime": "08:00", "whOut": "2027-03-03", "whOutTime": "08:00", "keepNote": "", "whDaily": 7000, "payType": "무통장", "balance": 1500000},
     {"id": "tn30043", "name": "김현아", "phone": "010-9282-7151", "status": "계약완료", "source": "", "visitDate": "2026-11-27", "visitTime": "", "moveDate": "2026-12-29", "moveTime": "07:00", "fromAddr": "샘머리@205-1104", "toAddr": "성남 금광동 e편한세상금빛그랑메종@101동1304", "type": "포장이사", "cond": "전출 고가사다리 · 입주 엘리베이터", "py": "", "ton": "3", "vol": "5", "total": 1400000, "deposit": 100000, "depositPaid": true, "balancePaid": false, "ac": false, "tv": false, "installFee": 0, "memo": "일주일전에 주방자재가다줌. 3톤물량", "contractDate": "2026-11-27", "fromCond": "고가사다리", "toCond": "엘리베이터", "fromMemo": "안방침대,서랍장2개,식탁,베란다장농,책꽃이 버림 냉장고,세탁기현위치", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "", "balance": 1300000},
     {"id": "tn30035", "name": "이성윤", "phone": "01050866761", "status": "계약완료", "source": "", "visitDate": "2026-11-25", "visitTime": "", "moveDate": "2026-11-28", "moveTime": "06:00", "fromAddr": "가평군 조종면 현창로38번길11-1 3층", "toAddr": "진잠로74번길53 3층", "type": "포장이사", "cond": "전출 고가사다리 · 입주 계단", "py": "", "ton": "3+1", "vol": "5", "total": 2100000, "deposit": 0, "depositPaid": false, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "부동산소개.", "contractDate": "2026-11-25", "fromCond": "고가사다리", "toCond": "계단", "fromMemo": "가평사다리차별도", "toMemo": "지원-성복,성준", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "", "balance": 2100000},
     {"id": "tn30036", "name": "장경애", "phone": "018-8254-9118", "status": "계약완료", "source": "", "visitDate": "2026-11-25", "visitTime": "", "moveDate": "2026-12-14", "moveTime": "08:00", "fromAddr": "신탄진로810번길20 골든910호", "toAddr": "논산시 래동3층", "type": "포장이사", "cond": "전출 엘리베이터 · 입주 고가사다리", "py": "", "ton": "3+1", "vol": "3-4", "total": 1300000, "deposit": 0, "depositPaid": false, "balancePaid": false, "ac": false, "tv": false, "installFee": 0, "memo": "", "contractDate": "2026-11-25", "fromCond": "엘리베이터", "toCond": "고가사다리", "fromMemo": "성복지인", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "", "balance": 1300000},
@@ -2652,7 +2690,7 @@ body.stagemode .stage{background:#ffffff}
     {"id": "tn29999", "name": "가온마을", "phone": "010-5432-8382", "status": "계약완료", "source": "", "visitDate": "2026-11-16", "visitTime": "", "moveDate": "2026-12-19", "moveTime": "08:00", "fromAddr": "가온마을 1202동 1104호", "toAddr": "새뜸마을13단지 20층", "type": "포장이사", "cond": "전출 고가사다리 · 입주 엘리베이터", "py": "", "ton": "3+1", "vol": "5", "total": 1200000, "deposit": 0, "depositPaid": false, "balancePaid": false, "ac": false, "tv": false, "installFee": 0, "memo": "포장및정리 신경써서해주세요. 바닥,벽짓조심새제품", "contractDate": "2026-11-16", "fromCond": "고가사다리", "toCond": "엘리베이터", "fromMemo": "", "toMemo": "승강기비용고객부담", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "", "balance": 1200000},
     {"id": "tn30000", "name": "박선미", "phone": "010-9232-5937", "status": "계약완료", "source": "", "visitDate": "2026-11-15", "visitTime": "", "moveDate": "2026-11-17", "moveTime": "08:00", "fromAddr": "엘크루@110-1901호", "toAddr": "엘크루@107-1003", "type": "포장이사", "cond": "전출 엘리베이터 · 입주 고가사다리", "py": "", "ton": "3+1", "vol": "5", "total": 1300000, "deposit": 100000, "depositPaid": true, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "17층사다리 1톤추가함(10만원)", "contractDate": "2026-11-15", "fromCond": "엘리베이터", "toCond": "고가사다리", "fromMemo": "책상,책꽃이2,버림", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 1200000},
     {"id": "tn29995", "name": "지혜", "phone": "010-2247-5618", "status": "계약완료", "source": "", "visitDate": "2026-11-14", "visitTime": "", "moveDate": "2026-11-16", "moveTime": "08:00", "fromAddr": "성남시 분당구 분당동 160-2", "toAddr": "경기도 광주시 신현동 883-41", "type": "포장이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "3+1", "vol": "5", "total": 1300000, "deposit": 0, "depositPaid": false, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "", "contractDate": "2026-11-14", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "", "balance": 1300000},
-    {"id": "tn29994", "name": "한빛", "phone": "010-6242-6401", "status": "보관이사", "source": "", "visitDate": "2026-11-13", "visitTime": "", "moveDate": "2026-11-13", "moveTime": "08:00", "fromAddr": "어은동 한빛 129동 1406호", "toAddr": "어은동 한빛 129동 1406호", "type": "보관이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "3+1", "vol": "5", "total": 2300000, "deposit": 100000, "depositPaid": true, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "17층사다리 17번창고. 확정", "contractDate": "2026-11-13", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "", "toMemo": "보관료1일(6.000원)씩별도", "trash": "", "whIn": "2026-11-13", "whInTime": "08:00", "whOut": "2026-12-11", "whOutTime": "14:30", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 2200000},
+    {"id": "tn29994", "name": "한빛", "phone": "010-6242-6401", "status": "보관이사", "source": "", "visitDate": "2026-11-13", "visitTime": "", "moveDate": "2026-11-13", "moveTime": "08:00", "fromAddr": "어은동 한빛 129동 1406호", "toAddr": "어은동 한빛 129동 1406호", "type": "보관이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "3+1", "vol": "5", "total": 2300000, "deposit": 1200000, "depositPaid": true, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "17층사다리 17번창고. 확정", "contractDate": "2026-11-13", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "", "toMemo": "보관료1일(6.000원)씩별도", "trash": "", "whIn": "2026-11-13", "whInTime": "08:00", "whOut": "2026-12-11", "whOutTime": "14:30", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 1100000},
     {"id": "tn29990", "name": "최범하", "phone": "01088257425", "status": "보관이사", "source": "", "visitDate": "2026-11-12", "visitTime": "", "moveDate": "2026-11-15", "moveTime": "14:00", "fromAddr": "솔랑마을 103동 901호", "toAddr": "한밭자이 12층", "type": "보관이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "4+1", "vol": "6", "total": 2800000, "deposit": 100000, "depositPaid": true, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요 보관료별도1일7000원 14층사다리,6776탑차 12번창고", "contractDate": "2026-11-12", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "거(쇼파),입(침대,서랍장),안(서랍장2),렌지다이,작베(수납장),김냉1,장독6 버 림 붙박이아님 에어컨별도", "toMemo": "", "trash": "", "whIn": "2026-11-15", "whInTime": "14:00", "whOut": "2026-12-26", "whOutTime": "08:00", "keepNote": "", "whDaily": 7000, "payType": "무통장", "balance": 2700000},
     {"id": "tn29991", "name": "서혜정", "phone": "01049397484", "status": "계약완료", "source": "", "visitDate": "2026-11-12", "visitTime": "", "moveDate": "2026-11-27", "moveTime": "07:30", "fromAddr": "보문산로77번길31-17 202호 (산성동)", "toAddr": "계백로1603번길16-13 5층 (유천동)", "type": "포장이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "3+1", "vol": "5", "total": 1300000, "deposit": 100000, "depositPaid": true, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요 저층사다리,용달", "contractDate": "2026-11-12", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "입(침대,옷장,책상),작(책상,매트리스)버림 에어컨별도", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 1200000},
     {"id": "tn29992", "name": "이영희", "phone": "01074710093", "status": "계약완료", "source": "cj 업체오더", "visitDate": "2026-11-12", "visitTime": "", "moveDate": "2026-11-21", "moveTime": "08:00", "fromAddr": "산울마을 702동 205호", "toAddr": "산울마을 513동 1102호", "type": "포장이사", "cond": "전출 엘리베이터 · 입주 고가사다리", "py": "", "ton": "3+1", "vol": "5", "total": 1300000, "deposit": 100000, "depositPaid": true, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "1톤추가시10만원 17층사다리", "contractDate": "2026-11-12", "fromCond": "엘리베이터", "toCond": "고가사다리", "fromMemo": "거실쇼파1인용,3단수납장,7단수납장2버림 장농,티비다이,식탁 신경써주세요 승강기사용료고객부담 빼는집바닥보양해주세요", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 1200000},
@@ -2710,7 +2748,7 @@ body.stagemode .stage{background:#ffffff}
     {"id": "tn29923", "name": "새샘마을", "phone": "01095544048", "status": "계약완료", "source": "", "visitDate": "2026-10-10", "visitTime": "", "moveDate": "2026-11-16", "moveTime": "08:00", "fromAddr": "새샘마을 304동 1003호", "toAddr": "가온마을12단지 14층", "type": "포장이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "3+1", "vol": "5", "total": 1250000, "deposit": 0, "depositPaid": false, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요 17층사다리", "contractDate": "", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "거(쇼파),작(책장),안(침대),식탁버림", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "", "balance": 1250000},
     {"id": "tn29912", "name": "김소진", "phone": "01051752217", "status": "계약완료", "source": "", "visitDate": "2026-10-07", "visitTime": "", "moveDate": "2026-11-13", "moveTime": "08:00", "fromAddr": "송강그린 302동 1303호", "toAddr": "테크노밸리5단지 2층", "type": "포장이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "3+1", "vol": "5", "total": 1200000, "deposit": 100000, "depositPaid": true, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요 14층사다리,저층사다리", "contractDate": "2026-10-07", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "정수기냉장고이동만 에어컨별도 붙박이아님 워시타워아님", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 1100000},
     {"id": "tn29913", "name": "임숙희", "phone": "01095019074", "status": "계약완료", "source": "", "visitDate": "2026-10-07", "visitTime": "", "moveDate": "2026-11-10", "moveTime": "07:00", "fromAddr": "계백로1686번길68 c동 402호", "toAddr": "서대전역 센트로 12층", "type": "포장이사", "cond": "전출 고가사다리 · 입주 엘리베이터", "py": "", "ton": "4+1", "vol": "5", "total": 1400000, "deposit": 100000, "depositPaid": true, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요 14층사다리,용달", "contractDate": "2026-10-07", "fromCond": "고가사다리", "toCond": "엘리베이터", "fromMemo": "입(책장,옷장1),작(책상,책장,유리장),안(장농,침대,유리장,서랍장),거(에어컨,화분),베(김냉),세탁기버림", "toMemo": "10시~", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 1300000},
-    {"id": "tn29914", "name": "박정단", "phone": "01034765697", "status": "보관이사", "source": "", "visitDate": "2026-10-07", "visitTime": "", "moveDate": "2026-11-12", "moveTime": "08:00", "fromAddr": "선비마을 105동 506호", "toAddr": "선비마을4단지 9층", "type": "보관이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "남자3", "vol": "5", "total": 2200000, "deposit": 100000, "depositPaid": true, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요 보관료별도1일7000원 냉장고2대연결30000원별도 넣는날미정(3-4주정도 손없는날x) 17층사다리 16번창고", "contractDate": "2026-10-07", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "입(매트리스,책상),작(매트리스,장식장),거(티비다이),베(침대헤드)버림 *워시타워이동만(분해,설치x) 주방이모x(고객이포장 자제미리) 에어컨별도", "toMemo": "", "trash": "", "whIn": "2026-11-12", "whInTime": "08:00", "whOut": "2026-12-12", "whOutTime": "15:00", "keepNote": "", "whDaily": 7000, "payType": "무통장", "balance": 2100000},
+    {"id": "tn29914", "name": "박정단", "phone": "01034765697", "status": "보관이사", "source": "", "visitDate": "2026-10-07", "visitTime": "", "moveDate": "2026-11-12", "moveTime": "08:00", "fromAddr": "선비마을 105동 506호", "toAddr": "선비마을4단지 9층", "type": "보관이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "남자3", "vol": "5", "total": 2200000, "deposit": 1100000, "depositPaid": true, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요 보관료별도1일7000원 냉장고2대연결30000원별도 넣는날미정(3-4주정도 손없는날x) 17층사다리 16번창고", "contractDate": "2026-10-07", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "입(매트리스,책상),작(매트리스,장식장),거(티비다이),베(침대헤드)버림 *워시타워이동만(분해,설치x) 주방이모x(고객이포장 자제미리) 에어컨별도", "toMemo": "", "trash": "", "whIn": "2026-11-12", "whInTime": "08:00", "whOut": "2026-12-12", "whOutTime": "15:00", "keepNote": "", "whDaily": 7000, "payType": "무통장", "balance": 1100000},
     {"id": "tn29915", "name": "박인선", "phone": "010-8140-3825", "status": "계약완료", "source": "", "visitDate": "2026-10-07", "visitTime": "", "moveDate": "2026-12-11", "moveTime": "08:00", "fromAddr": "괴정동89-18. 201호", "toAddr": "탄방동848번지 2층", "type": "포장이사", "cond": "전출 고가사다리 · 입주 계단", "py": "", "ton": "3+1", "vol": "5", "total": 1400000, "deposit": 100000, "depositPaid": true, "balancePaid": false, "ac": false, "tv": false, "installFee": 0, "memo": "", "contractDate": "2026-10-07", "fromCond": "고가사다리", "toCond": "계단", "fromMemo": "도로협소", "toMemo": "작업할때 도움성준,성복", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 1300000},
     {"id": "tn29902", "name": "김삼순", "phone": "01077677367", "status": "계약완료", "source": "", "visitDate": "2026-10-06", "visitTime": "", "moveDate": "2026-11-03", "moveTime": "08:00", "fromAddr": "새샘마을 104동 1003호", "toAddr": "용산동 써밋 102동 2104호", "type": "포장이사", "cond": "전출 고가사다리 · 입주 엘리베이터", "py": "", "ton": "4+1", "vol": "6", "total": 1500000, "deposit": 100000, "depositPaid": true, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요 1톤추가시10만원 17층사다리,용달", "contractDate": "2026-10-06", "fromCond": "고가사다리", "toCond": "엘리베이터", "fromMemo": "입(침대),작(책장전체),식탁의자,에어컨,안(안마의자)버림 식세기이동만 (분해,설치x),", "toMemo": "승가기비용고객부담", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "현금", "balance": 1400000},
     {"id": "tn29906", "name": "박명자", "phone": "010-6886-2650", "status": "계약완료", "source": "", "visitDate": "2026-10-05", "visitTime": "", "moveDate": "2026-11-07", "moveTime": "14:30", "fromAddr": "세종시 새나루마을@ 308-305", "toAddr": "반곡동 1층", "type": "포장이사", "cond": "전출 고가사다리 · 입주", "py": "", "ton": "3", "vol": "1-2", "total": 600000, "deposit": 100000, "depositPaid": true, "balancePaid": true, "ac": false, "tv": false, "installFee": 0, "memo": "학습소 저층사다리", "contractDate": "2026-10-05", "fromCond": "고가사다리", "toCond": "", "fromMemo": "책꽃이내용물똑같이해주세요 책상포장", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 500000},
@@ -2734,7 +2772,15 @@ body.stagemode .stage{background:#ffffff}
     {"id": "tn30049", "name": "손창", "phone": "010-7301-7797", "status": "계약완료", "source": "", "visitDate": "2026-12-01", "visitTime": "", "moveDate": "2027-01-29", "moveTime": "08:00", "fromAddr": "노은동 송림마을@301-1501", "toAddr": "송림마을@1단지15층", "type": "포장이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "3+1", "vol": "5", "total": 1300000, "deposit": 100000, "depositPaid": true, "balancePaid": false, "ac": false, "tv": false, "installFee": 0, "memo": "", "contractDate": "2026-12-01", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "침대3,책상,세탁기버림", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 1200000},
     {"id": "tn30052", "name": "윤미경", "phone": "010-8778-2543", "status": "계약완료", "source": "", "visitDate": "2026-12-01", "visitTime": "", "moveDate": "2027-01-28", "moveTime": "08:30", "fromAddr": "서울 대방동 알마타길6 102동2301호", "toAddr": "가온마을 412동 2402호", "type": "포장이사", "cond": "전출 엘리베이터 · 입주 엘리베이터", "py": "", "ton": "3+1", "vol": "5", "total": 1770000, "deposit": 100000, "depositPaid": true, "balancePaid": false, "ac": false, "tv": false, "installFee": 0, "memo": "", "contractDate": "2026-12-01", "fromCond": "엘리베이터", "toCond": "엘리베이터", "fromMemo": "", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 1670000},
     {"id": "tn30054", "name": "김미경", "phone": "010-8241-2128", "status": "보관이사", "source": "", "visitDate": "2026-12-01", "visitTime": "", "moveDate": "2027-01-22", "moveTime": "08:00", "fromAddr": "열매마을 903동 1605호", "toAddr": "열매마을 5단지 5층", "type": "보관이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "4+1", "vol": "7", "total": 3200000, "deposit": 100000, "depositPaid": true, "balancePaid": false, "ac": false, "tv": false, "installFee": 0, "memo": "정리정돈잘해주세요,", "contractDate": "2026-12-01", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "(안농,거-티비다이)버림, 에어컨탈착이동만 1톤추가시20+20", "toMemo": "계약금10+뺄때150 넣을때160+보관료7만원", "trash": "", "whIn": "2027-01-22", "whInTime": "08:00", "whOut": "2027-01-28", "whOutTime": "09:00", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 3100000},
-    {"id": "tn29461", "name": "김수경", "phone": "01094734642", "status": "보관이사", "source": "", "visitDate": "2026-03-20", "visitTime": "", "contractDate": "2026-03-20", "moveDate": "2026-04-13", "moveTime": "08:00", "fromAddr": "신성동 하나 102동 105호", "toAddr": "신성동 1층", "type": "포장,보관이사", "cond": "전출 · 입주", "py": "", "ton": "5+1", "vol": "10", "total": 4800000, "deposit": 200000, "depositPaid": true, "balancePaid": false, "midPay": 0, "vat": "아니오", "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요 보관료별도1일7000원 넣는날미정 11월 손없는날X *11월에 보관짐이랑 신성동1층짐을 신성동주택1,2층으로 *계약금20입220출240보관료별도(중간에 보관료 정산한번하세요) 6776탑차,용달 18번창고", "fromCond": "", "toCond": "", "fromMemo": "안마의자버림 화분전체아님 식세기아님 잔짐일부정리 에어컨별도 *그릇신경써서부탁드려요(고가 고객이 매우아낌) *1/2는 신성동1층으로 1/2는 보관 보관물건 안(돌쇼파2,책장전체,책),주(수납장2,그릇),거(티비다이),입(침대),입2(침대)외 일부잔짐 *총물량10톤까지", "toMemo": "", "trash": "", "whIn": "2026-04-13", "whInTime": "08:00", "whOut": "2026-12-12", "whOutTime": "08:00", "keepNote": "보관료 별도 1일 7,000원 · 입금 240만(계약20+입고220), 출고 때 240만", "whDaily": 0, "payType": "무통장", "balance": 4600000, "createdAt": "2026-03-20T12:46:42"}
+    {"id": "tn29461", "name": "김수경", "phone": "01094734642", "status": "보관이사", "source": "", "visitDate": "2026-03-20", "visitTime": "", "contractDate": "2026-03-20", "moveDate": "2026-04-13", "moveTime": "08:00", "fromAddr": "신성동 하나 102동 105호", "toAddr": "신성동 1층", "type": "포장,보관이사", "cond": "전출 · 입주", "py": "", "ton": "5+1", "vol": "10", "total": 4800000, "deposit": 2400000, "depositPaid": true, "balancePaid": false, "midPay": 0, "vat": "아니오", "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요 보관료별도1일7000원 넣는날미정 11월 손없는날X *11월에 보관짐이랑 신성동1층짐을 신성동주택1,2층으로 *계약금20입220출240보관료별도(중간에 보관료 정산한번하세요) 6776탑차,용달 18번창고", "fromCond": "", "toCond": "", "fromMemo": "안마의자버림 화분전체아님 식세기아님 잔짐일부정리 에어컨별도 *그릇신경써서부탁드려요(고가 고객이 매우아낌) *1/2는 신성동1층으로 1/2는 보관 보관물건 안(돌쇼파2,책장전체,책),주(수납장2,그릇),거(티비다이),입(침대),입2(침대)외 일부잔짐 *총물량10톤까지", "toMemo": "", "trash": "", "whIn": "2026-04-13", "whInTime": "08:00", "whOut": "2026-12-12", "whOutTime": "08:00", "keepNote": "보관료 별도 1일 7,000원 · 입금 240만(계약20+입고220), 출고 때 240만", "whDaily": 0, "payType": "무통장", "balance": 2400000, "createdAt": "2026-03-20T12:46:42"},
+    {"id": "tn30075", "name": "남혜숙", "phone": "010-4339-2607", "status": "계약완료", "source": "", "visitDate": "2026-12-08", "visitTime": "", "moveDate": "2027-01-18", "moveTime": "08:00", "fromAddr": "법동 그린타운@ 101-1202", "toAddr": "그린타운@ 101-602", "type": "포장이사", "cond": "전출 고가사다리 · 입주 고가사다리", "py": "", "ton": "3+1", "vol": "6", "total": 1300000, "deposit": 100000, "depositPaid": false, "balancePaid": false, "midPay": 0, "vat": "아니오", "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요", "fromCond": "고가사다리", "toCond": "고가사다리", "fromMemo": "", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "무통장", "balance": 1200000, "createdAt": "2026-12-10T14:26:00"},
+    {"id": "tn30089", "name": "도마동", "phone": "01023672488", "status": "계약완료", "source": "", "visitDate": "2026-12-11", "visitTime": "", "contractDate": "2026-12-11", "moveDate": "2026-12-24", "moveTime": "08:00", "fromAddr": "도림5길63 주택1층2층", "toAddr": "자양동 동아 5층", "type": "포장이사", "cond": "전출  · 입주 ", "py": "", "ton": "4+1", "vol": "7", "total": 1600000, "deposit": 0, "depositPaid": false, "balancePaid": false, "midPay": 0, "vat": "아니오", "ac": false, "tv": false, "installFee": 0, "memo": "", "fromCond": "", "toCond": "", "fromMemo": "", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "", "balance": 1600000, "createdAt": "2026-12-14T02:10:00"},
+    {"id": "tn30086", "name": "임정숙", "phone": "010-8406-1401", "status": "계약완료", "source": "", "visitDate": "2026-12-11", "visitTime": "", "contractDate": "2026-12-11", "moveDate": "2026-12-17", "moveTime": "14:00", "fromAddr": "대전 동구 가양동 384-4번지 202호", "toAddr": "대전 동구 낭월동 4층", "type": "포장이사", "cond": "전출  · 입주 ", "py": "", "ton": "3+1", "vol": "2-2.5", "total": 1000000, "deposit": 100000, "depositPaid": true, "balancePaid": false, "midPay": 0, "vat": "아니오", "ac": false, "tv": false, "installFee": 0, "memo": "", "fromCond": "", "toCond": "", "fromMemo": "", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "현금", "balance": 900000, "createdAt": "2026-12-14T02:10:00"},
+    {"id": "tn30082", "name": "서인수", "phone": "010-242-6628", "status": "계약완료", "source": "", "visitDate": "2026-12-09", "visitTime": "", "contractDate": "2026-12-09", "moveDate": "2026-12-31", "moveTime": "08:00", "fromAddr": "중리동 계족로597 올림포스 402(옥탑)", "toAddr": "법동 이편한세상@ 21", "type": "포장이사", "cond": "전출  · 입주 ", "py": "", "ton": "3+1", "vol": "5", "total": 1300000, "deposit": 100000, "depositPaid": true, "balancePaid": false, "midPay": 0, "vat": "아니오", "ac": false, "tv": false, "installFee": 0, "memo": "", "fromCond": "", "toCond": "", "fromMemo": "", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "", "balance": 1200000, "createdAt": "2026-12-14T02:10:00"},
+    {"id": "tn30081", "name": "김연경", "phone": "010-3914-4865", "status": "계약완료", "source": "", "visitDate": "2026-12-09", "visitTime": "", "contractDate": "2026-12-09", "moveDate": "2026-12-19", "moveTime": "14:30", "fromAddr": "동구 홍도동93-16 빅토리빌 401", "toAddr": "동구 가양동 흥룡로30 1(2층높이)", "type": "포장이사", "cond": "전출  · 입주 ", "py": "", "ton": "3", "vol": "1", "total": 500000, "deposit": 50000, "depositPaid": true, "balancePaid": false, "midPay": 0, "vat": "아니오", "ac": false, "tv": false, "installFee": 0, "memo": "", "fromCond": "", "toCond": "", "fromMemo": "", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "", "balance": 450000, "createdAt": "2026-12-14T02:10:00"},
+    {"id": "tn30073", "name": "판암주공", "phone": "01084840306", "status": "계약완료", "source": "", "visitDate": "2026-12-07", "visitTime": "", "contractDate": "2026-12-07", "moveDate": "2026-12-12", "moveTime": "15:00", "fromAddr": "판암주공 203동 901호", "toAddr": "판암주공 108동 1층", "type": "포장이사", "cond": "전출  · 입주 ", "py": "", "ton": "3+1", "vol": "2", "total": 800000, "deposit": 0, "depositPaid": false, "balancePaid": false, "midPay": 0, "vat": "아니오", "ac": false, "tv": false, "installFee": 0, "memo": "", "fromCond": "", "toCond": "", "fromMemo": "", "toMemo": "", "trash": "", "whIn": "", "whInTime": "", "whOut": "", "whOutTime": "", "keepNote": "", "whDaily": 0, "payType": "", "balance": 800000, "createdAt": "2026-12-14T02:10:00"},
+    {"id": "tn29745", "name": "최경선", "phone": "01044047127", "status": "보관이사", "source": "", "visitDate": "2026-07-21", "visitTime": "", "contractDate": "2026-07-21", "moveDate": "2026-09-07", "moveTime": "08:00", "fromAddr": "신흥sk뷰 108동 2305호", "toAddr": "서대전역 이편한세상 105동 1805호", "type": "포장,보관이사", "cond": "전출 엘리베이터 · 입주 ", "py": "", "ton": "4+1", "vol": "7", "total": 3700000, "deposit": 1800000, "depositPaid": true, "balancePaid": false, "midPay": 0, "vat": "아니오", "ac": false, "tv": false, "installFee": 0, "memo": "바닥보양덧신 포장및뒷마무리잘해주세요 넣는날미정(2달정도보관 손없는날x) 보관료별도1일7000원 보관지짐+108동1302호=7톤 이수호170입금 6776탑차 11번창고 72일보관x7.000 504.000+잔금", "fromCond": "엘리베이터", "toCond": "", "fromMemo": "*신흥sk뷰 108동 1302호로 안(매트리스),거(수납장,애기용품),입(애기침대,옷장,애기옷),화분이동하고 나중에 서대전역으로 이동 *작(옷장전체),거(쇼파),입(책상)버림 *워시타워 승강기비용고객부담", "toMemo": "", "trash": "", "whIn": "2026-09-07", "whInTime": "08:00", "whOut": "2026-11-17", "whOutTime": "08:00", "keepNote": "", "whDaily": 7000, "payType": "무통장", "balance": 1900000, "createdAt": "2026-12-14T02:10:00"},
+    {"id": "tn29911", "name": "맹형렬", "phone": "010-7351-1450", "status": "보관이사", "source": "", "visitDate": "2026-10-06", "visitTime": "", "contractDate": "2026-10-06", "moveDate": "2026-10-10", "moveTime": "08:00", "fromAddr": "조치원 신흥리 323-2 1층", "toAddr": "조치원 내창2길 13 1층창고", "type": "포장,보관이사", "cond": "전출  · 입주 ", "py": "", "ton": "4+1", "vol": "6", "total": 3000000, "deposit": 1500000, "depositPaid": true, "balancePaid": false, "midPay": 0, "vat": "아니오", "ac": false, "tv": false, "installFee": 0, "memo": "정리정돈잘해주세요 150+150 용달", "fromCond": "", "toCond": "", "fromMemo": "", "toMemo": "", "trash": "", "whIn": "2026-10-10", "whInTime": "08:00", "whOut": "2026-11-23", "whOutTime": "08:00", "keepNote": "", "whDaily": 0, "payType": "", "balance": 1500000, "createdAt": "2026-12-14T02:10:00"}
   ];
 
   /* ================= 상태 ================= */
@@ -2924,7 +2970,7 @@ body.stagemode .stage{background:#ffffff}
     for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i];
     return null;
   }
-  function saveItem(it){ db.set(PREFIX + it.id, it); }
+  function saveItem(it){ db.set(PREFIX + it.id, it); if (typeof SYNC !== "undefined" && SYNC) SYNC.markDirty(it.id); }
   function reload(){ items = db.all().sort(byMove); }
 
   function toast(msg){
@@ -2947,6 +2993,46 @@ body.stagemode .stage{background:#ffffff}
     });
     for (var i = 0; i < SEED.length; i++) db.set(PREFIX + SEED[i].id, SEED[i]);
     db.setFlag("gsm.seeded", SEED_VERSION);
+  }
+
+  /* ================= id 충돌 정리 — 번호가 어깋나게 들어간 시드 5건 (2026-12-14) =================
+     시드에 최근 계약 9건을 넣을 때 id를 타운넷 관리번호(번호+13688)가 아니라 그 자리 번호로 붙어서,
+     아래 5건이 서로 다른 고객의 id 자리에 들어갔다(임정숙↔도마동은 자리가 바뀜).
+     이름·연락처가 맞는 건만 골라 제 번호 자리로 옴긴다. 다른 고객의 자리는 거드리지 않는다. */
+  var IDFIX_FLAG = "gsm.patch.idfix-2026-12-14";
+  var IDFIX = [
+    { from: "tn30085", to: "tn30075", name: "남혜숙",   phone: "01043392607" },
+    { from: "tn30086", to: "tn30089", name: "도마동",   phone: "01023672488" },
+    { from: "tn30089", to: "tn30086", name: "임정숙",   phone: "01084061401" },
+    { from: "tn30080", to: "tn30082", name: "서인수",   phone: "0102426628" },
+    { from: "tn30070", to: "tn30073", name: "판암주공", phone: "01084840306" }
+  ];
+  function patchIdCollision(){
+    if (db.flag(IDFIX_FLAG)) return;
+    var moves = [], from = {}, i, r, cur;
+    for (i = 0; i < IDFIX.length; i++){
+      r = IDFIX[i];
+      cur = db.read(PREFIX + r.from);
+      if (!cur || cur.id !== r.from) continue;                            // 그 자리에 건이 없으면 넘어간다
+      if (String(cur.name || "").trim() !== r.name) continue;             // 다른 고객이면 건드리지 않는다
+      if (String(cur.phone || "").replace(/[^0-9]/g, "") !== r.phone) continue;
+      from[r.from] = 1;
+      moves.push({ to: r.to, it: cur });
+    }
+    if (!moves.length){ db.setFlag(IDFIX_FLAG, "1"); return; }             // 이미 제자리에 있거나 해당 없음
+    var put = [], held = 0;
+    for (i = 0; i < moves.length; i++) db.del(PREFIX + moves[i].it.id);    // 서로 자리가 바뀌는 건이 있어서 먼저 전부 빼둔다
+    for (i = 0; i < moves.length; i++){
+      var occ = db.read(PREFIX + moves[i].to);
+      if (occ && occ.id && !from[moves[i].to]) { held++; continue; }       // 남의 자리면 옮기지 않는다(덮어쓰지 않음)
+      moves[i].it.id = moves[i].to;
+      db.set(PREFIX + moves[i].to, moves[i].it);
+      put.push(moves[i].it.id);
+    }
+    db.setFlag(IDFIX_FLAG, "1");
+    /* 자리가 비었으니 최근 계약 보충을 다시 한 번 돌려 빠진 건(최대로·손영숙·양승진)을 채운다 */
+    if (put.length) db.setFlag("gsm.patch.recent-2026-12-14", "");
+    window.__idFixed = { moved: put, held: held };
   }
 
   /* ================= 실데이터 보충 — 지미란 4+1 보관이사 (타운넷 화면 2026-12-05) =================
@@ -3394,10 +3480,10 @@ body.stagemode .stage{background:#ffffff}
         '<label class="fld"><span>연락처</span><input id="e_phone" type="tel" inputmode="tel" value="' + esc(it.phone) + '" /></label>' +
         '<label class="fld"><span>처리상태</span><select id="e_status">' + optList(STATUSES, it.status) + '</select></label>' +
         '<label class="fld"><span>이사종류</span><select id="e_type">' + optList(["포장이사","반포장이사","일반이사","보관이사"], it.type || "포장이사") + '</select></label>' +
-        '<label class="fld"><span>이사일</span><input id="e_moveDate" type="date" value="' + esc(it.moveDate) + '" /></label>' +
+        '<label class="fld"><span>이사일</span><input id="e_moveDate" type="text" value="' + esc(it.moveDate) + '" /></label>' +
         '<label class="fld"><span>이사 시각</span><input id="e_moveTime" type="time" value="' + esc(it.moveTime) + '" /></label>' +
-        '<label class="fld"><span>계약일자</span><input id="e_contractDate" type="date" value="' + esc(it.contractDate) + '" /></label>' +
-        '<label class="fld"><span>방문 견적일 (선택)</span><input id="e_visitDate" type="date" value="' + esc(it.visitDate) + '" /></label>' +
+        '<label class="fld"><span>계약일자</span><input id="e_contractDate" type="text" value="' + esc(it.contractDate) + '" /></label>' +
+        '<label class="fld"><span>방문 견적일 (선택)</span><input id="e_visitDate" type="text" value="' + esc(it.visitDate) + '" /></label>' +
         '<label class="fld"><span>톤수</span><input id="e_ton" type="text" value="' + esc(it.ton) + '" placeholder="3+1" /></label>' +
         '<label class="fld"><span>물량(톤)</span><input id="e_vol" type="text" value="' + esc(it.vol) + '" /></label>' +
       '</div>' +
@@ -3411,9 +3497,9 @@ body.stagemode .stage{background:#ffffff}
         '<label class="fld full"><span>버릴 짐 · 폐기물</span><input id="e_trash" type="text" value="' + esc(it.trash) + '" placeholder="예) 장롱 1 · 소파 1" /></label>' +
       '</div>' +
       '<div class="grid2">' +
-        '<label class="fld"><span>창고 입고일</span><input id="e_whIn" type="date" value="' + esc(it.whIn) + '" /></label>' +
+        '<label class="fld"><span>창고 입고일</span><input id="e_whIn" type="text" value="' + esc(it.whIn) + '" /></label>' +
         '<label class="fld"><span>입고 시각</span><input id="e_whInTime" type="time" value="' + esc(whT(it, "whInTime")) + '" /></label>' +
-        '<label class="fld"><span>창고 출고일</span><input id="e_whOut" type="date" value="' + esc(it.whOut) + '" /></label>' +
+        '<label class="fld"><span>창고 출고일</span><input id="e_whOut" type="text" value="' + esc(it.whOut) + '" /></label>' +
         '<label class="fld"><span>출고 시각</span><input id="e_whOutTime" type="time" value="' + esc(whT(it, "whOutTime")) + '" /></label>' +
         '<label class="fld"><span>1일 보관료(원)</span><input id="e_whDaily" type="text" inputmode="numeric" value="' + wonNum(it.whDaily) + '" placeholder="5,000" /></label>' +
         '<div class="fld"><span class="balancehint">보관료 · <b id="e_whPrev">0원</b></span></div>' +
@@ -4938,7 +5024,7 @@ body.stagemode .stage{background:#ffffff}
      · 계약·견적 = 타운넷 리스트 표, 정산·통계 = 결산보고서 표
      · SEED·저장 방식·달력·핀치 줌·보관이사 표시는 그대로 둔다 (아래는 화면만 교체)
      ===================================================================== */
-  var TN_RECRUIT = ["부동산","인터넷","재고객","친구소개","아파트광고","전단지","CMB","TM","이사방","이사스토리","이사몰24","24번가","모두이사","당근","기타"];
+  var TN_RECRUIT = ["재고객","친구소개","인터넷","부동산","TM","전단지","CMB","아파트광고","방역","이사방","이사스토리","이사몰24","24번가","모두이사","당근","기타"];
   var TN_TYPES = ["포장","부분포장","일반이사","보관이사","상차","운반","하차","정리","청소"];
   var TN_PAY = ["무통장","현금","카드","기타"];
   var TN_SPEC_CAT = ["에어컨(기본)","에어컨(추가)","TV","냉장고","세탁기","건조기","정수기","비데","조명","기타"];
@@ -5039,14 +5125,16 @@ body.stagemode .stage{background:#ffffff}
     /* 등록정보 */
     h += '<tr><th>등록정보</th><td colspan="3" class="tninfo">' +
       (isNew ? "저장하면 등록일시와 관리번호가 기록됩니다"
-             : esc(createdFull || "타운넷 이관") + " · " + esc(id)) +
+             : esc(createdFull || "타운넷 이관")) +
       "</td></tr>";
 
-    /* 고객명 · 연락처 (+ 찾기 · 수정) */
-    h += '<tr><th><i class="rq">*</i>고객명</th><td colspan="3"><div class="tinl">' +
-      '<input id="t_name" type="text" style="flex:0 0 196px" value="' + esc(it.name) + '" placeholder="예) 서덕식3+1" />' +
-      '<span class="tl">연락처</span>' +
-      '<input id="t_phone" type="tel" inputmode="tel" style="flex:0 0 150px" value="' + esc(it.phone) + '" placeholder="010-0000-0000" />' +
+    /* 고객명 · 연락처 — 타운넷과 같은 한 줄: [이름][연락처] [번호1][번호2][포인트] [찾기][수정] */
+    h += '<tr><th><i class="rq">*</i>고객명</th><td colspan="3"><div class="tinl tnoneline">' +
+      '<input id="t_name" type="text" style="flex:0 0 80px" value="' + esc(it.name) + '" />' +
+      '<span class="tl">[연락처]</span>' +
+      '<input id="t_phone" type="tel" inputmode="tel" style="flex:0 0 90px" value="' + esc(it.phone) + '" />' +
+      '<input id="t_phone2" type="tel" inputmode="tel" style="flex:0 0 90px" value="' + esc(it.phone2) + '" />' +
+      '<input id="t_point" type="text" style="flex:0 0 30px;text-align:center" value="' + esc(it.point) + '" />' +
       '<button type="button" class="tnmini" data-act="custfind">찾기</button>' +
       '<button type="button" class="tnmini" data-act="phoneedit">수정</button>' +
       "</div></td></tr>";
@@ -5057,20 +5145,20 @@ body.stagemode .stage{background:#ffffff}
 
     /* 소개업체 · 견적일자 */
     h += '<tr><th>소개업체</th><td><input id="t_intro" type="text" value="' + esc(it.intro) + '" placeholder="예) cj 업체에서" /></td>' +
-      '<th><i class="rq">*</i>견적일자</th><td><input id="t_visitDate" type="date" value="' + esc(it.visitDate) + '" /></td></tr>';
+      '<th><i class="rq">*</i>견적일자</th><td><input id="t_visitDate" type="text" value="' + esc(it.visitDate) + '" /></td></tr>';
 
     /* 계약일자 · 이사일자 — [날짜][08시][00분] 한 줄로 */
-    h += '<tr><th>계약일자</th><td><input id="t_contractDate" type="date" value="' + esc(it.contractDate) + '" /></td>' +
-      '<th>이사일자</th><td><div class="tinl tnoneline"><input id="t_moveDate" type="date" value="' + esc(it.moveDate) + '" />' +
+    h += '<tr><th>계약일자</th><td><input id="t_contractDate" type="text" value="' + esc(it.contractDate) + '" /></td>' +
+      '<th>이사일자</th><td><div class="tinl tnoneline"><input id="t_moveDate" type="text" value="' + esc(it.moveDate) + '" />' +
       '<select id="t_moveH">' + tnHours(it.moveTime) + '</select><span class="tunit">시</span>' +
       '<select id="t_moveM">' + tnMins(it.moveTime) + '</select><span class="tunit">분</span></div></td></tr>';
 
     /* 창고 입/출고일 + 보관증출력 — 한 줄에 */
     h += '<tr><th>창고 입/출고일</th><td colspan="3"><div class="tinl tnoneline">' +
-      '<input id="t_whIn" type="date" value="' + esc(it.whIn) + '" />' +
+      '<input id="t_whIn" type="text" value="' + esc(it.whIn) + '" />' +
       '<select id="t_whInH">' + tnHours(whT(it, "whInTime")) + '</select><span class="tunit">시</span>' +
       '<select id="t_whInM">' + tnMins(whT(it, "whInTime")) + '</select><span class="tunit">분</span>' +
-      '<span class="tl">~ 출고</span><input id="t_whOut" type="date" value="' + esc(it.whOut) + '" />' +
+      '<span class="tl">~ 출고</span><input id="t_whOut" type="text" value="' + esc(it.whOut) + '" />' +
       '<select id="t_whOutH">' + tnHours(whT(it, "whOutTime")) + '</select><span class="tunit">시</span>' +
       '<select id="t_whOutM">' + tnMins(whT(it, "whOutTime")) + '</select><span class="tunit">분</span>' +
       (isNew ? "" : '<button type="button" class="tnmini" data-act="doc" data-kind="keep" data-id="' + esc(id) + '">보관증출력</button>') +
@@ -5081,14 +5169,12 @@ body.stagemode .stage{background:#ffffff}
       '<th>보관비용</th><td><b class="tncalc" id="t_whCost">' + won(wc) + "</b>" +
       '<span class="tnnote">*보관일*보관료' + (wd ? " · " + wd + "일" : "") + "</span></td></tr>";
 
-    /* 전출지 — 사진처럼 주소 두 줄만: ①우편번호·우편번호찾기 ②기본주소 | 상세주소 */
-    h += '<tr><th rowspan="2">전출지</th><td colspan="3"><div class="tinl tnziprow">' +
-      '<input id="t_fromZip" class="tnzip" type="text" inputmode="numeric" value="' + esc(it.fromZip) + '" placeholder="우편번호" />' +
+    /* 전출지 — 타운넷처럼 한 줄: [주소][우편번호찾기][주소][상세] */
+    h += '<tr><th>전출지</th><td colspan="3"><div class="tinl tnoneline tnaddr1">' +
+      '<input id="t_fromZip" class="tnzip" type="text" inputmode="numeric" value="' + esc(it.fromZip) + '" />' +
       '<button type="button" class="tnmini" data-act="zip" data-for="t_from">우편번호찾기</button>' +
-      "</div></td></tr>" +
-      '<tr><td colspan="3"><div class="tinl tnaddr">' +
-      '<input id="t_from" type="text" value="' + esc(it.fromAddr) + '" placeholder="전출지 주소" />' +
-      '<input id="t_from2" type="text" value="' + esc(it.fromAddr2) + '" placeholder="상세주소 (동 · 호수)" />' +
+      '<input id="t_from" type="text" value="' + esc(it.fromAddr) + '" />' +
+      '<input id="t_from2" type="text" value="' + esc(it.fromAddr2) + '" />' +
       "</div></td></tr>";
 
     /* 작업조건 — 전출지와 분리한 별도 줄: 왼쪽 라벨 · 오른쪽 체크박스 한줄 + 메모 */
@@ -5096,14 +5182,12 @@ body.stagemode .stage{background:#ffffff}
       '<div class="tncondrow">' + tnCondChips("from", condF) + "</div>" +
       '<textarea id="t_fromMemo" placeholder="예) 안방 장농·소파 버림 · 에어컨 별도">' + esc(it.fromMemo) + "</textarea></td></tr>";
 
-    /* 입주지 — 전출지와 같은 두 줄 */
-    h += '<tr><th rowspan="2">입주지</th><td colspan="3"><div class="tinl tnziprow">' +
-      '<input id="t_toZip" class="tnzip" type="text" inputmode="numeric" value="' + esc(it.toZip) + '" placeholder="우편번호" />' +
+    /* 입주지 — 타운넷처럼 한 줄 */
+    h += '<tr><th>입주지</th><td colspan="3"><div class="tinl tnoneline tnaddr1">' +
+      '<input id="t_toZip" class="tnzip" type="text" inputmode="numeric" value="' + esc(it.toZip) + '" />' +
       '<button type="button" class="tnmini" data-act="zip" data-for="t_to">우편번호찾기</button>' +
-      "</div></td></tr>" +
-      '<tr><td colspan="3"><div class="tinl tnaddr">' +
-      '<input id="t_to" type="text" value="' + esc(it.toAddr) + '" placeholder="입주지 주소" />' +
-      '<input id="t_to2" type="text" value="' + esc(it.toAddr2) + '" placeholder="상세주소 (동 · 호수)" />' +
+      '<input id="t_to" type="text" value="' + esc(it.toAddr) + '" />' +
+      '<input id="t_to2" type="text" value="' + esc(it.toAddr2) + '" />' +
       "</div></td></tr>";
 
     /* 작업조건 — 입주지와 분리한 별도 줄 */
@@ -5123,15 +5207,15 @@ body.stagemode .stage{background:#ffffff}
       '<input id="t_deposit" class="tnamt" inputmode="numeric" value="' + esc(wonNum(it.deposit)) + '" placeholder="0" />' +
       '<select id="t_payType" class="tnpay">' + tnOpts(TN_PAY, it.payType || (isNew ? "무통장" : ""), "결제구분 선택") + "</select>" +
       "</div></td>" +
-      '<th>계약금 결제일</th><td><div class="tinl tnoneline"><input id="t_depositDate" type="date" value="' + esc(it.depositDate) + '" />' +
+      '<th>계약금 결제일</th><td><div class="tinl tnoneline"><input id="t_depositDate" type="text" value="' + esc(it.depositDate) + '" />' +
       '<label class="tnchk tnpaychk"><input type="checkbox" id="t_depositPaid"' + (it.depositPaid ? " checked" : "") + ' /><span>입금완료</span></label></div></td></tr>';
 
-    /* 중도금 (보관이사용) — 보관이사일 때만 줄을 띄운다 */
-    h += '<tr class="tnmidrow"' + (showMid(it) ? "" : ' hidden') + '><th>중도금</th><td><div class="tnmoney">' +
+    /* 중도금 — 타운넷 기본사항에는 없는 줄이라 화면에는 띄우지 않는다(값은 그대로 보존) */
+    h += '<tr class="tnmidrow" hidden><th>중도금</th><td><div class="tnmoney">' + +
       '<input id="t_midPay" class="tnamt" inputmode="numeric" value="' + esc(wonNum(it.midPay)) + '" placeholder="0" />' +
       '<select id="t_midPayType" class="tnpay">' + tnOpts(TN_PAY, it.midPayType || it.payType || (isNew ? "무통장" : ""), "결제구분 선택") + "</select>" +
       "</div></td>" +
-      '<th>중도금 결제일</th><td><div class="tinl tnoneline"><input id="t_midDate" type="date" value="' + esc(it.midDate) + '" />' +
+      '<th>중도금 결제일</th><td><div class="tinl tnoneline"><input id="t_midDate" type="text" value="' + esc(it.midDate) + '" />' +
       '<label class="tnchk tnpaychk"><input type="checkbox" id="t_midPaid"' + (it.midPaid ? " checked" : "") + ' /><span>입금완료</span></label></div></td></tr>';
 
     /* 잔금 — 자동 계산값이 네모칸 안에 들어가고 직접 고쳐 쓸 수도 있다 */
@@ -5139,7 +5223,7 @@ body.stagemode .stage{background:#ffffff}
       '<input id="t_balance" class="tnamt tnauto" inputmode="numeric" value="' + esc(wonNum(balOf(it))) + '" placeholder="0" />' +
       '<select id="t_balPayType" class="tnpay">' + tnOpts(TN_PAY, it.balPayType || it.payType || (isNew ? "무통장" : ""), "결제구분 선택") + "</select>" +
       "</div></td>" +
-      '<th>잔금 결제일</th><td><div class="tinl tnoneline"><input id="t_balanceDate" type="date" value="' + esc(it.balanceDate) + '" />' +
+      '<th>잔금 결제일</th><td><div class="tinl tnoneline"><input id="t_balanceDate" type="text" value="' + esc(it.balanceDate) + '" />' +
       '<label class="tnchk tnpaychk"><input type="checkbox" id="t_balancePaid"' + (it.balancePaid ? " checked" : "") + ' /><span>입금완료</span></label></div></td></tr>';
 
     /* 미수금 — 잔금과 같은 네모칸 + 결제구분 */
@@ -5147,7 +5231,7 @@ body.stagemode .stage{background:#ffffff}
       '<input id="t_due" class="tnamt tnauto" inputmode="numeric" value="' + esc(wonNum(unpaidOf(it))) + '" placeholder="0" />' +
       '<select id="t_duePayType" class="tnpay">' + tnOpts(TN_PAY, it.duePayType || "", "결제구분 선택") + "</select>" +
       "</div></td>" +
-      '<th>미수금 결제일</th><td><input id="t_dueDate" type="date" value="' + esc(it.dueDate) + '" /></td></tr>';
+      '<th>미수금 결제일</th><td><input id="t_dueDate" type="text" value="' + esc(it.dueDate) + '" /></td></tr>';
 
     /* 계약메모 */
     h += '<tr><th>계약메모</th><td colspan="3"><textarea id="t_memo" placeholder="예) 14층 사다리 · 카드결제 부가세 포함">' + esc(it.memo) + "</textarea></td></tr>";
@@ -5175,10 +5259,10 @@ body.stagemode .stage{background:#ffffff}
       '<td><select id="t_sp_partner">' + tnOpts(TN_SPEC_PARTNER, sp.partner || "", "파트너 선택") + "</select></td>" +
       '<td><input id="t_sp_qty" inputmode="numeric" value="' + esc(sp.qty) + '" /></td>' +
       '<td><input id="t_sp_intro" value="' + esc(sp.intro) + '" /></td>' +
-      '<td><input id="t_sp_date" type="date" value="' + esc(sp.date) + '" /></td>' +
+      '<td><input id="t_sp_date" type="text" value="' + esc(sp.date) + '" /></td>' +
       '<td><input id="t_sp_amount" inputmode="numeric" value="' + esc(wonNum(sp.amount)) + '" /></td>' +
       '<td><select id="t_sp_settle">' + tnOpts(TN_SPEC_SETTLE, sp.settle || "", "선택") + "</select></td>" +
-      '<td><input id="t_sp_settleDate" type="date" value="' + esc(sp.settleDate) + '" /></td>' +
+      '<td><input id="t_sp_settleDate" type="text" value="' + esc(sp.settleDate) + '" /></td>' +
       '<td><input id="t_sp_note" value="' + esc(sp.note) + '" /></td>' +
       "</tr></tbody></table></div>" +
       '<textarea id="t_sp_memo" placeholder="특용사항 메모 (에어컨 이전설치 · TV 벽걸이 등)">' + esc(sp.memo) + "</textarea>" +
@@ -5210,7 +5294,7 @@ body.stagemode .stage{background:#ffffff}
     h += '<table class="tnf"><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup>';
     h += '<tr><th>업체이관</th><td><div class="tinl"><input id="t_mgrAgency" type="text" value="' + esc(it.mgrAgency) + '" placeholder="이관 업체" />' +
       '<button type="button" class="tnmini" data-act="mgrfind">찾기</button></div></td>' +
-      '<th>이관일자</th><td><input id="t_mgrDate" type="date" value="' + esc(it.mgrDate) + '" /></td></tr>';
+      '<th>이관일자</th><td><input id="t_mgrDate" type="text" value="' + esc(it.mgrDate) + '" /></td></tr>';
     h += '<tr><th>관리자메모</th><td colspan="3"><textarea id="t_mgrMemo" placeholder="관리자만 보는 메모">' + esc(it.mgrMemo) + "</textarea></td></tr>";
     h += "</table>";
 
@@ -5395,7 +5479,8 @@ body.stagemode .stage{background:#ffffff}
   function tnDelete(id){
     var it = getItem(id);
     if (!it) return;
-    db.del(PREFIX + it.id);
+    if (typeof SYNC !== "undefined" && SYNC) SYNC.markDeleted(it.id);   // 삭제 표시를 남겨 다른 기기에서 되살아나지 않게
+    else db.del(PREFIX + it.id);
     reload();
     if (state.detailId) closeDetail();
     else closeSheet();
@@ -5472,7 +5557,7 @@ body.stagemode .stage{background:#ffffff}
   function tnNoMap(){
     var map = {}, max = 16380;
     items.forEach(function(it){
-      var m = /^tn([0-9]+)$/.exec(String(it.id || ""));
+      var m = /^tn(?:_r)?_?([0-9]+)$/.exec(String(it.id || ""));
       if (m) { var n = parseInt(m[1], 10) - 13688; map[it.id] = n; if (n > max) max = n; }
     });
     items.filter(function(it){ return !map[it.id]; })
@@ -6179,14 +6264,27 @@ var RECENT_ADD = [
 function addRecentOrders(){
   var flag = "gsm.patch.recent-2026-12-14";
   if (db.flag(flag)) return;
-  var have = {}, i, it;
+  var have = {}, haveKey = {}, i, it;
+  function keyOf(n, p, d){ return String(n || "").trim() + "|" + String(p || "").replace(/[^0-9]/g, "") + "|" + String(d || ""); }
   var all = db.all();
-  for (i = 0; i < all.length; i++) if (all[i] && all[i].id) have[all[i].id] = 1;
+  for (i = 0; i < all.length; i++){
+    if (!all[i]) continue;
+    if (all[i].id) have[all[i].id] = 1;
+    haveKey[keyOf(all[i].name, all[i].phone, all[i].moveDate)] = 1;
+  }
   var added = 0;
   for (i = 0; i < RECENT_ADD.length; i++){
     var r = RECENT_ADD[i];
     var id = "tn" + (r[0] + 13688);
-    if (have[id]) continue;
+    /* id는 타운넷 관리번호(번호+13688) 그대로 쓴다.
+       혹시 그 id 자리에 다른 고객이 들어 있으면 덮어쓰지 않고, 겹치지 않는 id(tn_r_번호)로 따로 넣는다. */
+    if (have[id]){
+      var cur = db.read(PREFIX + id);
+      if (cur && cur.id && keyOf(cur.name, cur.phone, cur.moveDate) === keyOf(r[1], r[3], r[7])) continue;
+      id = "tn_r_" + r[0];
+      if (have[id]) continue;
+    }
+    if (haveKey[keyOf(r[1], r[3], r[7])]) continue;   // 같은 고객·같은 이사일 건이 이미 있으면 중복으로 넣지 않는다
     it = {
       id: id, name: r[1], ton: r[2], phone: r[3], status: r[4],
       visitDate: r[5], contractDate: r[6], moveDate: r[7], moveTime: r[8],
@@ -6196,6 +6294,8 @@ function addRecentOrders(){
       type: "포장", source: "", py: "", cond: "", whIn: "", whInTime: "", whOut: "", whOutTime: "", whDaily: 0,
       createdAt: (r[6] || "") + "T09:00:00"
     };
+    have[id] = 1;
+    haveKey[keyOf(it.name, it.phone, it.moveDate)] = 1;
     db.set(PREFIX + it.id, it);
     added++;
   }
@@ -6253,7 +6353,7 @@ function tnImportCsv(text){
   items.forEach(function(it){ exist[String(it.name || "").trim() + "|" + String(it.phone || "").replace(/[^0-9]/g, "")] = it; });
   var all = db.all();
   all.forEach(function(v){
-    var m = /^tn([0-9]+)$/.exec(String(v && v.id || ""));
+    var m = /^tn(?:_r)?_?([0-9]+)$/.exec(String(v && v.id || ""));
     if (m) noMapMax = Math.max(noMapMax, parseInt(m[1], 10) - 13688);
   });
   for (i = 1; i < rows.length; i++){
@@ -6295,6 +6395,7 @@ function tnImportCsv(text){
     setNum("unpaid", "unpaid");
     if (isNew) added++; else updated++;
     db.set(PREFIX + it.id, it);
+    if (typeof SYNC !== "undefined" && SYNC) SYNC.markDirty(it.id);
     exist[key2] = it;
   }
   reload();
@@ -6326,8 +6427,250 @@ document.addEventListener("change", function(e){
 }, false);
 
 
+  /* ================= 공유 저장 (서버 동기화) =================
+     여러 기기(사장 폰·사무실 PC·직원 폰)가 같은 장부를 본다.
+     ① 이 기기 저장이 항상 먼저 — 서버가 없어도 앱은 그대로 돈다
+     ② 고치면 바로 서버로 올린다  ③ 30초마다 새 변경만 받아온다
+     ④ 같은 건을 두 기기가 고쳤으면 updated_at이 더 늦은 쪽이 이긴다(건별)
+     ⑤ 삭제는 soft delete — 삭제 표시를 남겨 다른 기기에서 되살아나지 않게 */
+  var SYNC = (function(){
+    /* ?nosync=1 로 열면 서버를 쓰지 않고 이 기기 저장만으로 돕니다 (연결 점검용) */
+    var OFF = (typeof location !== "undefined" && location.search && location.search.indexOf("nosync=1") >= 0);
+    var API = OFF ? "https://offline.invalid/rest/v1/rpc/" : "https://miiwqumkwsnjaiweqdqi.supabase.co/rest/v1/rpc/";
+    var KEY = "sb_publishable_rtg38COJg06xL9uVn3qf5Q_mTOmEPyz";
+    var K_PASS = "gsm.sync.pass", K_REV = "gsm.sync.rev", K_DEL = "gsm.sync.del";
+    var POLL_MS = 30000, FLUSH_MS = 1200;
+    var busy = false, outbox = {}, flushT = null, pollT = null;
+    var mode = "off", lastAt = "";
+
+    function pass(){ return db.flag(K_PASS) || ""; }
+    function setPass(p){ db.setFlag(K_PASS, p || ""); }
+    function rev(){ return Number(db.flag(K_REV) || 0) || 0; }
+    function setRev(n){ db.setFlag(K_REV, String(n || 0)); }
+    function tombs(){ try { return JSON.parse(db.flag(K_DEL) || "{}") || {}; } catch(e){ return {}; } }
+    function setTombs(t){ db.setFlag(K_DEL, JSON.stringify(t || {})); }
+    function ts(v){ var n = v ? Date.parse(v) : NaN; return isNaN(n) ? 0 : n; }
+    function hhmmss(){ var d = new Date(); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+    function pad2(n){ return (n < 10 ? "0" : "") + n; }
+
+    function rpc(name, body){
+      return new Promise(function(ok, no){
+        if (!window.fetch) { no(new Error("fetch 없음")); return; }
+        fetch(API + name, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "apikey": KEY, "Authorization": "Bearer " + KEY },
+          body: JSON.stringify(body),
+          cache: "no-store",
+          credentials: "omit"
+        }).then(function(r){
+          return r.text().then(function(t){
+            var d = null; try { d = t ? JSON.parse(t) : null; } catch(e){}
+            if (!r.ok) { var er = new Error((d && (d.message || d.hint || d.error_description)) || ("HTTP " + r.status)); er.status = r.status; er.body = d; throw er; }
+            return d;
+          });
+        }).then(ok, no);
+      });
+    }
+
+    function paint(){
+      var el = document.getElementById("syncPill");
+      if (el){
+        if (mode === "ok") el.textContent = "☁ 공유 저장 연결됨 · " + (lastAt || "-");
+        else if (mode === "nopass") el.textContent = "⚠ 공유 저장 안 됨 · 눌러서 비밀번호 입력";
+        else if (mode === "badpass") el.textContent = "⚠ 공유 비밀번호가 맞지 않습니다 · 눌러서 다시 입력";
+        else if (mode === "err") el.textContent = "⚠ 서버 연결 안 됨 · 이 기기에 저장 중";
+        else el.textContent = "☁ 공유 저장 준비";
+        el.className = (mode === "ok" ? "ok" : (mode === "off" ? "" : "warn"));
+      }
+      var msg = document.getElementById("syncPanelMsg");
+      if (msg){
+        if (mode === "ok") msg.textContent = "연결됨 · 마지막 확인 " + (lastAt || "-") + " — 여러 기기가 같은 장부를 봅니다.";
+        else if (mode === "badpass") msg.textContent = "비밀번호가 맞지 않습니다. 사장님께 받은 값을 다시 넣어 주세요.";
+        else if (mode === "err") msg.textContent = "서버에 닿지 않습니다. 지금 넣은 내용은 이 기기에 저장되고, 연결되면 자동으로 올라갑니다.";
+        else if (mode === "nopass") msg.textContent = "사장님께 받은 공유 비밀번호를 넣어 주세요. 한 번만 넣으면 이 기기는 기억합니다.";
+      }
+    }
+
+    function openPanel(){ var p = document.getElementById("syncPanel"); if (p) p.hidden = false; paint(); var i = document.getElementById("syncPass"); if (i) { try { i.focus(); } catch(e){} } }
+    function hidePanel(){ var p = document.getElementById("syncPanel"); if (p) p.hidden = true; }
+
+    /* 입력 중이면 화면을 다시 그리지 않는다 — 쓰던 칸의 글자가 날아가지 않게 */
+    function safeRender(){
+      reload();
+      var a = document.activeElement, tag = a && a.tagName ? a.tagName : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      try { render(); } catch(e){}
+    }
+
+    /* 서버에서 받은 행을 이 기기에 반영. 건별로 더 늦은 updated_at이 이긴다. */
+    function applyRows(rows){
+      var n = 0, t = tombs(), tch = false;
+      (rows || []).forEach(function(r){
+        if (!r || !r.id) return;
+        var cur = db.read(PREFIX + r.id);
+        if (r.deleted){
+          if (t[r.id]) { delete t[r.id]; tch = true; }
+          if (!cur) return;
+          if (ts(cur.updatedAt) > ts(r.updated_at)) return;   // 이 기기 것이 더 최신이면 살린다
+          db.del(PREFIX + r.id); n++;
+          return;
+        }
+        var data = r.data || null;
+        if (!data) return;
+        var curTs = ts(cur && cur.updatedAt), srvTs = ts(r.updated_at);
+        if (!cur || srvTs > curTs){
+          data.updatedAt = r.updated_at;
+          db.set(PREFIX + r.id, data);
+          n++;
+        }
+      });
+      if (tch) setTombs(t);
+      return n;
+    }
+
+    function pushIds(ids){
+      var t = tombs(), rows = [];
+      (ids || []).forEach(function(id){
+        if (!id) return;
+        if (t[id]) { rows.push({ id: id, data: {}, updated_at: t[id], deleted: true }); return; }
+        var it = db.read(PREFIX + id);
+        if (!it || !it.id) return;
+        if (!it.updatedAt) { it.updatedAt = new Date().toISOString(); db.set(PREFIX + id, it); }
+        rows.push({ id: id, data: it, updated_at: it.updatedAt, deleted: false });
+      });
+      if (!rows.length) return Promise.resolve(0);
+      return rpc("gsm_push", { p_pass: pass(), p_rows: rows }).then(function(res){
+        var conf = (res && res.conflicts) || [], t2 = tombs(), changed = 0;
+        conf.forEach(function(r){
+          if (!r || !r.id) return;
+          delete t2[r.id];
+          if (r.deleted){ var c = db.read(PREFIX + r.id); if (c) { db.del(PREFIX + r.id); changed++; } }
+          else if (r.data){ r.data.updatedAt = r.updated_at; db.set(PREFIX + r.id, r.data); changed++; }
+        });
+        if (conf.length){ setTombs(t2); }
+        if (changed){ safeRender(); toast("다른 기기에서 먼저 고친 " + changed + "건은 그쪽 내용으로 맞췄습니다"); }
+        return changed;
+      });
+    }
+
+    function syncNow(full){
+      if (busy) return Promise.resolve(0);
+      if (!pass()) { mode = "nopass"; paint(); return Promise.resolve(0); }
+      busy = true;
+      var since = full ? 0 : rev(), booted = false;
+      return rpc("gsm_pull", { p_pass: pass(), p_rev: since }).then(function(res){
+        var rows = (res && res.rows) || [];
+        var n = applyRows(rows);
+        if (res && res.maxRev != null) setRev(Math.max(rev(), Number(res.maxRev) || 0));
+        try { window.__gsmDebug = { rev: rev(), pulled: rows.length, applied: n, local: db.all().length, mode: mode }; } catch(e){}
+        /* 서버가 빈 장부이고 이 기기에만 장부가 있으면 이 기기 장부를 서버에 올린다 (최초 1회) */
+        /* 이 기기에만 있는 건(새 계약·최근 추가)은 서버로 올린다. 서버에 있는 건은 안 건드린다 */
+        var ids = (res && res.ids) || [], have = {};
+        ids.forEach(function(id){ if (id) have[id] = 1; });
+        var missing = db.all().filter(function(x){ return x.id && !have[x.id]; }).map(function(x){ return x.id; });
+        if (missing.length){
+          booted = true;
+          return pushIds(missing).then(function(){ return missing.length + n; });
+        }
+        return n;
+      }).then(function(n){
+        mode = "ok"; lastAt = hhmmss();
+        if (n) safeRender();
+        paint();
+        return n;
+      }).catch(function(e){
+        mode = (e && e.status === 403) ? "badpass" : "err";
+        paint();
+        if (mode === "badpass") openPanel();
+        return 0;
+      }).then(function(v){ busy = false; return v; });
+    }
+
+    function flush(){
+      var ids = Object.keys(outbox);
+      if (!ids.length) return Promise.resolve(0);
+      if (!pass()) { mode = "nopass"; paint(); return Promise.resolve(0); }
+      ids.forEach(function(id){ delete outbox[id]; });
+      return pushIds(ids).then(function(c){
+        mode = "ok"; lastAt = hhmmss(); paint();
+        return c;
+      }).catch(function(e){
+        ids.forEach(function(id){ outbox[id] = 1; });
+        mode = (e && e.status === 403) ? "badpass" : "err";
+        paint();
+        if (mode === "badpass") openPanel();
+        else setTimeout(flush, 15000);      // 15초 뒤 다시 (오프라인이면 그동안은 기기 저장)
+        return 0;
+      });
+    }
+
+    function markDirty(id){
+      if (!id) return;
+      outbox[id] = 1;
+      clearTimeout(flushT);
+      flushT = setTimeout(flush, FLUSH_MS);
+    }
+
+    function markDeleted(id){
+      if (!id) return;
+      var t = tombs(); t[id] = new Date().toISOString(); setTombs(t);
+      db.del(PREFIX + id);
+      outbox[id] = 1;
+      clearTimeout(flushT);
+      flushT = setTimeout(flush, 300);
+    }
+
+    function submitPass(){
+      var inp = document.getElementById("syncPass");
+      if (!inp) return;
+      var v = String(inp.value || "").trim();
+      if (!v) { inp.focus(); return; }
+      setPass(v); inp.value = "";
+      setRev(0);
+      mode = "off"; paint();
+      syncNow(true).then(function(){
+        if (mode === "ok"){
+          hidePanel();
+          toast("공유 저장 연결됨 · 여러 기기가 같은 장부를 봅니다");
+        } else {
+          if (mode === "badpass") setPass("");
+          if (inp) inp.focus();
+        }
+      });
+    }
+
+    function boot(){
+      var pill = document.getElementById("syncPill");
+      if (pill){
+        pill.addEventListener("click", function(e){ e.preventDefault(); openPanel(); });
+        pill.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPanel(); } });
+      }
+      var go = document.getElementById("syncGo");
+      if (go) go.addEventListener("click", function(e){ e.preventDefault(); submitPass(); });
+      var later = document.getElementById("syncLater");
+      if (later) later.addEventListener("click", function(e){ e.preventDefault(); hidePanel(); });
+      var inp = document.getElementById("syncPass");
+      if (inp) inp.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); submitPass(); } });
+
+      if (!pass()){ mode = "nopass"; paint(); openPanel(); return; }
+      paint();
+      syncNow(rev() === 0);
+      pollT = setInterval(function(){
+        if (document.hidden) return;
+        syncNow(false);
+        flush();
+      }, POLL_MS);
+      document.addEventListener("visibilitychange", function(){
+        if (!document.hidden) { syncNow(false); flush(); }
+      });
+    }
+
+    return { boot: boot, markDirty: markDirty, markDeleted: markDeleted, syncNow: syncNow, flush: flush, openPanel: openPanel };
+  })();
+
   /* ================= 시작 ================= */
   seedIfEmpty();
+  patchIdCollision();
   patchJimiranData();
   patchAddresses();
   patchParkSanghyun();
@@ -6344,6 +6687,8 @@ document.addEventListener("change", function(e){
   bindCalZoom();
   stageBind();
   bindDocZoom();
+  /* 동기화는 새로 추가되는 최근 계약(addRecentOrders)까지 끝난 뒤에 시작한다 */
+  setTimeout(function(){ try { SYNC.boot(); } catch (e) {} }, 60);
 
   /* 탭을 바꾸거나 내용이 늘고 줄면 판 높이를 곧바로 다시 잰다 — 화면이 잘리지 않게 */
   if (window.ResizeObserver) {
