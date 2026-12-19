@@ -1395,7 +1395,7 @@ body{background-color:#FFFFFF;color:#111827}
   .sec-tint.cool{margin-top:56px}
 }
 
-/* ================= 10초 간편견적 모달 (숨고 스타일) 2026-12-08 ================= */
+/* ================= 1분 간편견적 모달 (숨고 스타일) 2026-12-08 ================= */
 body.qm-lock{overflow:hidden}
 .qm{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;
   background:rgba(17,24,39,.52)}
@@ -1431,6 +1431,15 @@ body.qm-lock{overflow:hidden}
 .qm-chips{display:grid;gap:6px}
 .qm-chips.c2{grid-template-columns:1fr 1fr}
 .qm-chips.c5{grid-template-columns:repeat(5,1fr)}
+.qm-chips.c3{grid-template-columns:repeat(3,1fr)}
+.qm-guide{margin-top:12px;padding:11px 12px;border-radius:13px;background:#FFF9FB;border:1px solid #FBCFE8;font-size:11.5px;line-height:1.65;color:#6B7280;font-weight:700;text-align:left}
+.qm-guide b{color:#BE185D}
+.qm-checkrow{display:flex;gap:8px;align-items:flex-start;margin-top:14px;padding:11px 12px;border:1.5px solid #E5E7EB;border-radius:13px;background:#FCFCFD;font-size:11.5px;line-height:1.55;color:#4B5563;font-weight:700;cursor:pointer}
+.qm-checkrow input{width:18px;height:18px;margin:1px 0 0;accent-color:#E91E63;flex:0 0 auto}
+.qm-checkrow.bad{border-color:#FCA5A5;background:#FEF2F2}
+.qm-region{display:grid;grid-template-columns:132px 1fr;gap:6px}
+.qm-region select{min-width:0}
+@media (max-width:359px){.qm-region{grid-template-columns:112px 1fr}}
 .qm-chip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   min-height:51px;padding:7px 4px;border:1.5px solid #E5E7EB;border-radius:13px;background:#FFFFFF;color:#374151;
   font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-align:center;cursor:pointer;
@@ -1955,10 +1964,10 @@ body.qm-lock{overflow:hidden}
           <span class="live-item">세종시 · 조치원 <i>방문견적 접수 중</i></span>
           <span class="live-item">대전 중구 · 동구 · 대덕구 <i>방문견적 접수 중</i></span>
           <span class="live-item">계룡 · 논산 · 공주 <i>방문견적 접수 중</i></span>
-          <span class="live-item">가정·포장이사 · 원룸이사 <i>10초 간편견적</i></span>
+          <span class="live-item">가정·포장이사 · 원룸이사 <i>1분 간편견적</i></span>
         </div>
       </div>
-      <a class="live-cta" href="#quote" data-quote="livebar">10초 간편견적</a>
+      <a class="live-cta" href="#quote" data-quote="livebar">1분 간편견적</a>
     </div>
     <div class="live-foot">365일 방문견적 · 전화상담 받고 있습니다 · <b>사다리차 14층 이하 포함</b> · 대표번호 <b>1899-2488</b></div>
   </div>
@@ -2032,7 +2041,7 @@ body.qm-lock{overflow:hidden}
               <button class="chip" type="button" data-size="1" aria-pressed="true">24평<small>20평대(20~28평)</small></button>
               <button class="chip" type="button" data-size="2" aria-pressed="false">32평<small>30평대(30~38평)</small></button>
               <button class="chip" type="button" data-size="3" aria-pressed="false">40평대<small>40평대(40~49평)</small></button>
-              <button class="chip" type="button" data-size="4" aria-pressed="false">50평↑<small>40평 이상 · 5톤 2대</small></button>
+              <button class="chip" type="button" data-size="4" aria-pressed="false">40평 이상<small>5톤 2대</small></button>
             </div>
           </div>
           <div class="calc-group">
@@ -2546,7 +2555,8 @@ body.qm-lock{overflow:hidden}
           <div class="company-row"><div class="company-k">상호</div><div class="company-v">지에스이사 (GS이사)</div></div>
           <div class="company-row"><div class="company-k">대표</div><div class="company-v">김성준</div></div>
           <div class="company-row"><div class="company-k">사업자번호</div><div class="company-v">696-44-00464</div></div>
-          <div class="company-row"><div class="company-k">주소</div><div class="company-v">대전광역시 서구 복수남로 31, 301호</div></div>
+          <div class="company-row"><div class="company-k">대전 주소</div><div class="company-v">대전광역시 서구 복수남로 31, 301호</div></div>
+          <div class="company-row"><div class="company-k">세종 주소</div><div class="company-v">세종특별자치시 장군면 대학길 26, 301호</div></div>
           <div class="company-row"><div class="company-k">영업시간</div><div class="company-v">24시간 연중무휴<small>전화 상담 · 방문견적 예약</small></div></div>
           <div class="company-row"><div class="company-k">서비스 지역</div><div class="company-v">대전 · 세종 · 계룡 · 논산 · 공주 · 금산 · 옥천</div></div>
           <div class="company-row"><div class="company-k">보관창고</div><div class="company-v">100평 전용 보관창고 직영</div></div>
@@ -2586,7 +2596,7 @@ body.qm-lock{overflow:hidden}
 
   <footer class="foot">
     <b>지에스이사 (GS이사)</b> · 대표 김성준 · 사업자등록번호 696-44-00464<br>
-    대전광역시 서구 복수남로 31, 301호 · 대표전화 1899-2488 · 문자 010-3290-1773<br>
+    대전 서구 복수남로 31, 301호 · 세종 장군면 대학길 26, 301호<br>대표전화 1899-2488 · 문자 010-3290-1773<br>
     대전 · 세종 · 계룡 · 논산 · 공주 · 금산 · 옥천 포장이사 · 보관이사
     <div class="links">
       <a href="https://blog.naver.com/gsdltk" target="_blank" rel="noopener">대전 블로그</a>
@@ -2637,12 +2647,12 @@ body.qm-lock{overflow:hidden}
   </div>
 </div>
 
-<!-- ================= 10초 간편견적 모달 (숨고 스타일) 2026-12-08 ================= -->
+<!-- ================= 1분 간편견적 모달 (숨고 스타일) 2026-12-08 ================= -->
 <div class="qm" id="qm" role="dialog" aria-modal="true" aria-labelledby="qmTitle" aria-hidden="true">
   <div class="qm-card" role="document">
     <div class="qm-top">
       <div class="qm-brand"><i></i>GS이사 무료 방문견적</div>
-      <h3 id="qmTitle">10초 간편견적</h3>
+      <h3 id="qmTitle">1분 간편견적</h3>
       <p id="qmSub">무료 방문견적 · 24시간 상담 1899-2488</p>
       <div class="qm-prog" aria-hidden="true"><i class="on"></i><i></i></div>
       <button class="qm-close" type="button" aria-label="닫기">✕</button>
@@ -2666,7 +2676,7 @@ body.qm-lock{overflow:hidden}
           <button class="qm-chip" type="button" data-size="4" aria-pressed="false">40평 이상</button>
         </div>
         <button class="qm-sub" type="button" id="qmNext1">다음 →</button>
-        <p class="qm-note">전화번호만 남겨주시면 담당자가 바로 연락드립니다.</p>
+        <div class="qm-guide">신청하시면 <b>GS이사 김성준 대표</b>가 직접 확인해, 선택하신 방법으로 연락드립니다.<br>방문 일정은 연락 후 함께 확정합니다. 급하시면 <b>1899-2488</b>로 전화 주세요.</div>
       </div>
 
       <div class="qm-step" data-step="2">
@@ -2682,14 +2692,32 @@ body.qm-lock{overflow:hidden}
           <p class="qm-err" data-err="tel">연락처를 정확히 적어주세요. (예: 010-0000-0000)</p>
         </div>
         <div class="qm-field">
+          <label>연락 방법 <i>*</i></label>
+          <div class="qm-chips c3" id="qmContact" role="group" aria-label="연락 방법">
+            <button class="qm-chip" type="button" data-contact="전화" aria-pressed="true">전화</button>
+            <button class="qm-chip" type="button" data-contact="문자" aria-pressed="false">문자</button>
+            <button class="qm-chip" type="button" data-contact="톡톡" aria-pressed="false">톡톡</button>
+          </div>
+        </div>
+        <div class="qm-field">
+          <label for="qmHope">희망 연락 시간 <i>선택</i></label>
+          <select class="qm-input" id="qmHope">
+            <option value="상관없음">상관없음</option>
+            <option value="오전">오전</option>
+            <option value="오후">오후</option>
+            <option value="저녁">저녁</option>
+            <option value="주말">주말</option>
+          </select>
+        </div>
+        <div class="qm-field">
           <label for="qmFrom">이사 출발지 <i>*</i></label>
-          <input class="qm-input" id="qmFrom" type="text" placeholder="예) 서구 관저동 ○○아파트">
-          <p class="qm-err" data-err="from">출발지를 적어주세요. (동 이름만이라도 좋습니다)</p>
+          <div class="qm-region"><select class="qm-input" id="qmFromRegion" aria-label="출발 지역"><option value="">지역 선택</option><option>대전 서구</option><option>대전 유성구</option><option>대전 중구</option><option>대전 동구</option><option>대전 대덕구</option><option>세종</option><option>계룡</option><option>논산</option><option>기타 지역</option></select><input class="qm-input" id="qmFrom" type="text" placeholder="동·아파트만 적어주세요"></div>
+          <p class="qm-err" data-err="from">출발 지역을 고르거나 동 이름을 적어주세요.</p>
         </div>
         <div class="qm-field">
           <label for="qmTo">이사 도착지 <i>*</i></label>
-          <input class="qm-input" id="qmTo" type="text" placeholder="예) 유성구 봉명동 ○○아파트">
-          <p class="qm-err" data-err="to">도착지를 적어주세요. (동 이름만이라도 좋습니다)</p>
+          <div class="qm-region"><select class="qm-input" id="qmToRegion" aria-label="도착 지역"><option value="">지역 선택</option><option>대전 서구</option><option>대전 유성구</option><option>대전 중구</option><option>대전 동구</option><option>대전 대덕구</option><option>세종</option><option>계룡</option><option>논산</option><option>기타 지역</option></select><input class="qm-input" id="qmTo" type="text" placeholder="동·아파트만 적어주세요"></div>
+          <p class="qm-err" data-err="to">도착 지역을 고르거나 동 이름을 적어주세요.</p>
         </div>
         <div class="qm-field">
           <label for="qmDate">이사 예정일 <i>선택</i></label>
@@ -2698,16 +2726,22 @@ body.qm-lock{overflow:hidden}
             <button class="qm-any" type="button" id="qmUndecided" aria-pressed="false">미정 · 상담</button>
           </div>
         </div>
+        <div class="qm-field">
+          <label for="qmVisit">방문 희망 일시 <i>선택</i></label>
+          <input class="qm-input" id="qmVisit" type="datetime-local">
+        </div>
+        <label class="qm-checkrow" id="qmConsentRow"><input type="checkbox" id="qmConsent"><span>개인정보 수집·이용에 동의합니다. <b>(필수)</b><br>성함·연락처·이사 주소는 무료 방문견적 상담에만 사용합니다.</span></label>
+        <p class="qm-err" data-err="consent">개인정보 수집·이용 동의가 필요합니다.</p>
         <button class="qm-sub" type="button" id="qmSubmit">무료 방문견적 신청하기</button>
         <p class="qm-err" data-err="send" style="text-align:center">전송이 안 됐습니다. 잠시 후 다시 눌러주시거나 1899-2488로 전화 주세요.</p>
         <button class="qm-back" type="button" id="qmBack">← 이전 단계</button>
-        <p class="qm-note">적어주신 연락처는 방문견적 안내에만 사용합니다.</p>
+        <div class="qm-guide">신청 후 <b>김성준 대표</b>가 확인하는 대로 선택하신 방법으로 연락드립니다.<br>방문 일정은 연락 후 확정하며, 일정 변경은 <b>1899-2488</b>로 알려주세요.</div>
       </div>
 
       <div class="qm-step qm-done" data-step="3">
         <div class="qm-check" aria-hidden="true">✓</div>
         <h4>무료 방문견적 신청이<br>접수되었습니다!</h4>
-        <p>담당자(<b>GS이사 김성준 대표</b>)가 곧 연락드려<br>방문 일정을 잡아드립니다.<br>급한 문의는 <b>1899-2488</b>로 전화 주세요.</p>
+        <p><b>GS이사 김성준 대표</b>가 신청 내용을 확인한 뒤<br>선택하신 방법으로 연락드립니다.<br>방문 일정은 연락 후 함께 확정합니다.<br>연락이 늦어지거나 급하시면 <b>1899-2488</b>로 전화 주세요.</p>
         <a class="qm-call" href="tel:1899-2488">📞 1899-2488 바로 전화</a>
         <button class="qm-back" type="button" id="qmClose2">닫기</button>
       </div>
@@ -3253,7 +3287,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
 })();
 </script>
 <script>
-/* ================= 10초 간편견적 모달 (숨고 스타일) 2026-12-08 ================= */
+/* ================= 1분 간편견적 모달 (숨고 스타일) 2026-12-08 ================= */
 (function(){
   "use strict";
 
@@ -3272,6 +3306,12 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   var fromEl  = document.getElementById('qmFrom');
   var toEl    = document.getElementById('qmTo');
   var dateEl  = document.getElementById('qmDate');
+  var visitEl = document.getElementById('qmVisit');
+  var hopeEl  = document.getElementById('qmHope');
+  var fromRegionEl = document.getElementById('qmFromRegion');
+  var toRegionEl = document.getElementById('qmToRegion');
+  var consentEl = document.getElementById('qmConsent');
+  var consentRow = document.getElementById('qmConsentRow');
   var anyEl   = document.getElementById('qmUndecided');
   var subBtn  = document.getElementById('qmSubmit');
 
@@ -3287,7 +3327,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   var TYPE_LABEL = { home: '가정·포장이사', small: '원룸·소형이사', storage: '보관이사', office: '사무실·상가이사' };
   var SIZE_LABEL = ['10평 이하', '20평대', '30평대', '40평대', '40평 이상'];
 
-  var sel = { type: 'home', size: 1, undecided: false };
+  var sel = { type: 'home', size: 1, undecided: false, contact: '전화' };
   var step = 1;
   var busy = false;
   var sent = false;
@@ -3303,6 +3343,9 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     });
     picked.textContent = TYPE_LABEL[sel.type] + ' · ' + SIZE_LABEL[sel.size];
     anyEl.setAttribute('aria-pressed', sel.undecided ? 'true' : 'false');
+    qm.querySelectorAll('#qmContact .qm-chip').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-contact') === sel.contact ? 'true' : 'false');
+    });
   }
 
   qm.querySelectorAll('#qmType .qm-chip').forEach(function(b){
@@ -3310,6 +3353,9 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   });
   qm.querySelectorAll('#qmSize .qm-chip').forEach(function(b){
     b.addEventListener('click', function(){ sel.size = Number(b.getAttribute('data-size')); paint(); });
+  });
+  qm.querySelectorAll('#qmContact .qm-chip').forEach(function(b){
+    b.addEventListener('click', function(){ sel.contact = b.getAttribute('data-contact'); paint(); });
   });
 
   /* 비용계산기에서 이미 고른 종류·평수를 그대로 가져온다 */
@@ -3328,11 +3374,11 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     progEls[0].classList.toggle('on', n >= 1);
     progEls[1].classList.toggle('on', n >= 2);
     if (n === 1){
-      titleEl.textContent = '10초 간편견적';
+      titleEl.textContent = '1분 간편견적';
       subEl.textContent = '무료 방문견적 · 24시간 상담 1899-2488';
     } else if (n === 2){
       titleEl.textContent = '연락처만 남겨주세요';
-      subEl.textContent = '다섯 가지만 알려주시면 바로 연락드립니다';
+      subEl.textContent = '연락 방법까지 골라주시면 그 방법으로 연락드립니다';
     } else {
       titleEl.textContent = '신청 완료';
       subEl.textContent = 'GS이사 · 대전 세종 포장이사';
@@ -3347,6 +3393,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     if (sent){
       sent = false;
       nameEl.value = ''; telEl.value = ''; fromEl.value = ''; toEl.value = ''; dateEl.value = '';
+      visitEl.value = ''; hopeEl.value = '상관없음'; fromRegionEl.value = ''; toRegionEl.value = ''; consentEl.checked = false; sel.contact = '전화';
       sel.undecided = false;
       paint();
     }
@@ -3359,6 +3406,9 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   }
 
   function close(){
+    if (window.location.hash === '#quote' && window.history && history.replaceState){
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
     qm.classList.remove('on');
     qm.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('qm-lock');
@@ -3385,10 +3435,20 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     if (e.key === 'Escape' && qm.classList.contains('on')) close();
   });
 
+  /* 광고·문자 링크(/#quote)로 들어오면 바로 신청창 열기 */
+  function openFromHash(){
+    if (window.location.hash === '#quote' && !qm.classList.contains('on')) open();
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+
   /* ---- 입력 ---- */
   nameEl.addEventListener('input', function(){ errFor('name', false); });
   fromEl.addEventListener('input', function(){ errFor('from', false); });
   toEl.addEventListener('input', function(){ errFor('to', false); });
+  fromRegionEl.addEventListener('change', function(){ errFor('from', false); });
+  toRegionEl.addEventListener('change', function(){ errFor('to', false); });
+  consentEl.addEventListener('change', function(){ errFor('consent', false); consentRow.classList.remove('bad'); });
 
   telEl.addEventListener('input', function(){
     var d = telEl.value.replace(/[^0-9]/g, '').slice(0, 11);
@@ -3444,7 +3504,8 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     if (f) f.classList.toggle('bad', !!on);
   }
   function clearErrs(){
-    ['name', 'tel', 'from', 'to'].forEach(function(k){ errFor(k, false); });
+    ['name', 'tel', 'from', 'to', 'consent'].forEach(function(k){ errFor(k, false); });
+    consentRow.classList.remove('bad');
   }
 
   function prettyDate(v){
@@ -3459,8 +3520,8 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
 
     var name = nameEl.value.trim();
     var telD = telEl.value.replace(/[^0-9]/g, '');
-    var from = fromEl.value.trim();
-    var to   = toEl.value.trim();
+    var from = [fromRegionEl.value, fromEl.value.trim()].filter(Boolean).join(' ');
+    var to   = [toRegionEl.value, toEl.value.trim()].filter(Boolean).join(' ');
     var firstBad = null;
 
     clearErrs();
@@ -3468,6 +3529,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     if (telD.length < 9 || telD.length > 11){ errFor('tel', true); if (!firstBad) firstBad = telEl; }
     if (!from){ errFor('from', true); if (!firstBad) firstBad = fromEl; }
     if (!to){ errFor('to', true); if (!firstBad) firstBad = toEl; }
+    if (!consentEl.checked){ errFor('consent', true); consentRow.classList.add('bad'); if (!firstBad) firstBad = consentEl; }
 
     if (firstBad){
       try { firstBad.scrollIntoView({ block: 'center', behavior: 'smooth' }); firstBad.focus({ preventScroll: true }); } catch (e) {}
@@ -3476,7 +3538,9 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
       return;
     }
 
-    var dateText = (sel.undecided || !dateEl.value) ? '미정 · 전화상담 희망' : prettyDate(dateEl.value);
+    var moveText = (sel.undecided || !dateEl.value) ? '미정 · 상담 희망' : prettyDate(dateEl.value);
+    var visitText = visitEl.value ? visitEl.value.replace('T', ' ') : '미정 · 연락 후 확정';
+    var dateText = '이사 예정일: ' + moveText + ' / 방문 희망: ' + visitText + ' / 연락 방법: ' + sel.contact + ' / 희망 연락 시간: ' + hopeEl.value;
     var tag = '[' + TYPE_LABEL[sel.type] + ' / ' + SIZE_LABEL[sel.size] + '] ';
 
     var fd = new FormData();
