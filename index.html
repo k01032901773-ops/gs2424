@@ -1587,6 +1587,10 @@ body.qm-lock{overflow:hidden}
 .rv-stars small{font-size:10px;font-weight:800;color:#6B7280;letter-spacing:0;margin-left:3px}
 .rv-region{font-size:9.5px;font-weight:800;color:#BE185D;background:#FFF0F6;border:1px solid #FBCFE8;
   padding:3px 7px;border-radius:999px;white-space:nowrap}
+.rv-tags{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.rv-type{font-size:9.5px;font-weight:800;color:#4B5563;background:#F3F4F6;border:1px solid #E5E7EB;
+  padding:3px 7px;border-radius:999px;white-space:nowrap}
+.rv-type.quote{color:#9D174D;background:#FFF7FA;border-color:#FBCFE8}
 .rv-text{margin:0;font-size:12.5px;line-height:1.7;color:#374151;letter-spacing:-.01em;word-break:keep-all}
 .rv-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:9px;
   border-top:1px solid #F3F4F6;font-size:10px;font-weight:700;color:#9CA3AF}
@@ -1904,6 +1908,7 @@ body.qm-lock{overflow:hidden}
 .qc-btn:disabled{opacity:.7;cursor:default}
 .qc-err{display:none;margin:6px 2px 0;font-size:11px;font-weight:700;color:#DC2626;line-height:1.4;letter-spacing:-.01em}
 .qc-err.on{display:block}
+.hp-field{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
 .qc-check{display:flex;align-items:flex-start;gap:7px;margin-top:9px;font-size:11.5px;font-weight:700;color:#374151;line-height:1.45;cursor:pointer;letter-spacing:-.01em}
 .qc-check input{flex:0 0 auto;width:17px;height:17px;margin:1px 0 0;accent-color:#E91E63}
 .qc-check b{color:#E91E63}
@@ -2081,6 +2086,7 @@ body.qm-lock{overflow:hidden}
           <input type="hidden" id="qcFrom" value="[전화번호만 남김 · 무료상담]">
           <input type="hidden" id="qcTo" value="-">
           <input type="hidden" id="qcDate" value="빠른 전화상담 희망">
+          <input type="text" class="hp-field" id="qcWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         </form>
         <div class="qc-done" id="qcDone" role="status" aria-live="polite" tabindex="-1" hidden>
           <div class="qc-check-ic" aria-hidden="true">✓</div>
@@ -2580,7 +2586,7 @@ body.qm-lock{overflow:hidden}
       <div>
         <div class="sec-kicker">Review</div>
         <h2 id="review-title">실제 고객 후기</h2>
-        <p class="sec-desc">네이버 플레이스에 <b>이사하신 고객님이 직접 남긴 후기</b>를 그대로 옮겼습니다. 대전·세종 지점 리뷰입니다.</p>
+        <p class="sec-desc">네이버 플레이스에 <b>고객님이 직접 남긴 후기</b>를 그대로 옮겼습니다. 실제 이사 후기와 방문견적 후기를 구분해 표시했습니다. 대전·세종 지점 리뷰입니다.</p>
       </div>
     </div>
 
@@ -2605,7 +2611,7 @@ body.qm-lock{overflow:hidden}
           <span class="rv-tag">현장 · 가전 정리</span>
         </div>
         <div class="rv-body">
-        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
+        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-tags"><span class="rv-type">실제 이사 후기</span><span class="rv-region">대전 지점</span></span></div>
         <p class="rv-text">“대자연에서 관저푸르지오로 대전 포장이사 했는데 GS이사 덕분에 잘 끝냈어요. 사다리차랑 엘리베이터로 워시타워까지 조심해서 옮겨주시고 정리도 깔끔했습니다! 추천해요!”</p>
         <div class="rv-foot"><span><b class="rv-who">no****</b> · 2026.12.18</span><span class="rv-verify">영수증 인증</span></div>
         </div>
@@ -2617,7 +2623,7 @@ body.qm-lock{overflow:hidden}
           <span class="rv-tag">현장 · 가구 정리</span>
         </div>
         <div class="rv-body">
-        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
+        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-tags"><span class="rv-type">실제 이사 후기</span><span class="rv-region">대전 지점</span></span></div>
         <p class="rv-text">“가온마을에서 새뜸마을13단지로 세종 포장이사 했는데 GS이사 덕분에 잘 끝냈어요. 새집이라 바닥이랑 벽지 걱정했는데 조심해서 옮겨주시고 정리까지 깔끔하게 해주셨어요!! 감사합니다~ 다들 추천드려요!”</p>
         <div class="rv-foot"><span><b class="rv-who">하현주27</b> · 2026.11.27</span><span class="rv-verify">영수증 인증</span></div>
         </div>
@@ -2629,7 +2635,7 @@ body.qm-lock{overflow:hidden}
           <span class="rv-tag">현장 · 침구 정리</span>
         </div>
         <div class="rv-body">
-        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">세종 지점</span></div>
+        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-tags"><span class="rv-type">실제 이사 후기</span><span class="rv-region">세종 지점</span></span></div>
         <p class="rv-text">“갑자기 이사 일정이 잡혀 정신이 하나도 없었는데 포장이사를 예약해 둔 덕분에 한시름 덜었습니다!! 짐 분류부터 포장, 운반까지 체계적으로 진행해 주셔서 저는 필요한 것만 챙기면 되더라고요! 특히 큰 가구를 이동할 때도 벽이나 바닥에 흠집이 생기지 않도록 세심하게 작업하는 모습이 인상적이었고 너무 감사했어요ㅠㅠ”</p>
         <div class="rv-foot"><span><b class="rv-who">hjki****</b> · 2026.07.14</span><span class="rv-verify">예약 인증</span></div>
         </div>
@@ -2641,7 +2647,7 @@ body.qm-lock{overflow:hidden}
           <span class="rv-tag">현장 · 가구 커버 포장</span>
         </div>
         <div class="rv-body">
-        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
+        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-tags"><span class="rv-type">실제 이사 후기</span><span class="rv-region">대전 지점</span></span></div>
         <p class="rv-text">“이사 날짜가 다가올수록 짐이 너무 많아서 걱정이었는데 포장이사를 맡기길 정말 잘했다는 생각 가득가득입니당ㅎㅎ 깨지기 쉬운 그릇이나 가전제품도 꼼꼼하게 포장해 주셔서 안심이 되더라구요! 새집에 도착해서도 원하는 위치에 가구를 배치해 주시고 정리까지 도와주셔서 생각보다 훨씬 수월하게 이사를 끝냈어요!”</p>
         <div class="rv-foot"><span><b class="rv-who">redu****</b> · 2026.07.14</span><span class="rv-verify">예약 인증</span></div>
         </div>
@@ -2653,7 +2659,7 @@ body.qm-lock{overflow:hidden}
           <span class="rv-tag">현장 · 이불 비닐 포장</span>
         </div>
         <div class="rv-body">
-        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">세종 지점</span></div>
+        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-tags"><span class="rv-type">실제 이사 후기</span><span class="rv-region">세종 지점</span></span></div>
         <p class="rv-text">“가구들을 옮길 때 막 다루지않고 기스 안 생기게 신경을 많이 써주시더라구요 ! 바닥 보강작업도 잘 해주셨고 작업 속도도 생각보다 빨라서 일찍 마무리 된 것 같아요~~ 아이들 키우는 집이라 짐이 많아서 힘드셨을텐데 ㅜㅜ 더운날 고생 많으셨습니다!”</p>
         <div class="rv-foot"><span><b class="rv-who">망나뇽 포동</b> · 2026.06.25</span><span class="rv-verify">예약 인증</span></div>
         </div>
@@ -2665,7 +2671,7 @@ body.qm-lock{overflow:hidden}
           <span class="rv-tag">현장 · 주방 가전 정리</span>
         </div>
         <div class="rv-body">
-        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
+        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-tags"><span class="rv-type">실제 이사 후기</span><span class="rv-region">대전 지점</span></span></div>
         <p class="rv-text">“이사 날짜가 다가오면서 가장 걱정됐던 게 짐 옮기는 과정이었는데 전문 이사업체에 맡기길 정말 잘한 것 같아요 ㅎㅎ 큰 가구부터 자잘한 생활용품까지 체계적으로 정리해 주셔서 생각보다 훨씬 수월하게 이사를 마쳤습니다^^ 감사합니다”</p>
         <div class="rv-foot"><span><b class="rv-who">tmf****</b> · 2026.06.19</span><span class="rv-verify">예약 인증</span></div>
         </div>
@@ -2677,7 +2683,7 @@ body.qm-lock{overflow:hidden}
           <span class="rv-tag">현장 · 책장·수납 정리</span>
         </div>
         <div class="rv-body">
-        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
+        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-tags"><span class="rv-type">실제 이사 후기</span><span class="rv-region">대전 지점</span></span></div>
         <p class="rv-text">“이번이사 진짜 맘에 들어요~ 전에 이사업체는 물건도 막다루고 손상되어서 속상했는데 포장도 꼼꼼하게 이중작업 다해주시구 시간약속도 잘지켜주시네욥”</p>
         <div class="rv-foot"><span><b class="rv-who">딸기한조각</b> · 2026.06.10</span><span class="rv-verify">예약 인증</span></div>
         </div>
@@ -2689,7 +2695,7 @@ body.qm-lock{overflow:hidden}
           <span class="rv-tag">현장 · 가전 배치</span>
         </div>
         <div class="rv-body">
-        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
+        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-tags"><span class="rv-type quote">방문견적 후기</span><span class="rv-region">대전 지점</span></span></div>
         <p class="rv-text">“견적 받았어요 ~ 직접 오셔서 견적 내주셨어요 ! 다른곳은 그냥 사진 보내라고 하는데 여긴 그러지 않아서 좋은듯 ! 글고 큰집에서 작은집으로 가는거라 짐 버릴것들도 많았는데 ㅠㅠ 최대한 잘 맞춰주셔서 감사했어요”</p>
         <div class="rv-foot"><span><b class="rv-who">동그리편</b> · 2026.05.26</span><span class="rv-verify">예약 인증</span></div>
         </div>
@@ -2713,7 +2719,7 @@ body.qm-lock{overflow:hidden}
       <a href="https://m.place.naver.com/place/1171248224/review/visitor" target="_blank" rel="noopener">대전 지점 후기 전체 보기</a>
       <a href="https://m.place.naver.com/place/1304504879/review/visitor" target="_blank" rel="noopener">세종 지점 후기 전체 보기</a>
     </div>
-    <p class="rv-note">후기는 네이버 플레이스 방문자 리뷰에서 문구 그대로 옮겨 왔습니다. 닉네임은 플레이스에 표시된 형태 그대로입니다. 카드 사진은 GS이사가 실제 작업한 현장 사진입니다.</p>
+    <p class="rv-note">후기는 네이버 플레이스 방문자 리뷰에서 문구 그대로 옮겨 왔습니다. 닉네임은 플레이스에 표시된 형태 그대로입니다. 카드 사진은 GS이사가 실제로 작업한 현장 사진이며, 해당 후기를 남기신 고객님의 집에서 찍은 사진이 아닐 수 있습니다.</p>
   </section>
 
   <section class="region-sec" id="region-links" aria-labelledby="region-title">
@@ -2937,6 +2943,7 @@ body.qm-lock{overflow:hidden}
           <label for="qmVisit">방문 희망 일시 <i>선택</i></label>
           <input class="qm-input" id="qmVisit" type="datetime-local">
         </div>
+        <input type="text" class="hp-field" id="qmWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="qm-checkrow" id="qmConsentRow"><input type="checkbox" id="qmConsent"><span>개인정보 수집·이용에 동의합니다. <b>(필수)</b><br>성함·연락처·이사 주소는 무료 방문견적 상담에만 사용합니다.</span></label>
         <p class="qm-err" data-err="consent">개인정보 수집·이용 동의가 필요합니다.</p>
         <button class="qm-sub" type="button" id="qmSubmit">무료 방문견적 신청하기</button>
@@ -3519,6 +3526,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   var fromEl = document.getElementById('qcFrom');
   var toEl = document.getElementById('qcTo');
   var dateEl = document.getElementById('qcDate');
+  var websiteEl = document.getElementById('qcWebsite');
   var failEl = document.getElementById('qcFail');
   var retryEl = document.getElementById('qcRetry');
 
@@ -3616,7 +3624,8 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
       tel:  telRaw,
       from: fromEl.value || LABEL.from,
       to:   toEl.value || LABEL.to,
-      date: dateEl.value || LABEL.date
+      date: dateEl.value || LABEL.date,
+      website: websiteEl ? String(websiteEl.value || '') : ''
     };
 
     busy = true;
@@ -3633,12 +3642,22 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
       sent = true;
       btn.disabled = false;
       btn.textContent = '무료 방문견적 신청';
+      var isDup = !!(data && data.duplicate);
       if (window.GSAnalytics) window.GSAnalytics.track('quick_callback_submit_success', {
         source: 'hero_quick',
-        sms_sent: !!(data && data.smsSent)
+        sms_sent: !!(data && data.smsSent),
+        duplicate: isDup
       });
       form.hidden = true;
       if (failEl) failEl.hidden = true;
+      if (doneEl){
+        var strongEl = doneEl.querySelector('.qc-done-txt strong');
+        var spanEl = doneEl.querySelector('.qc-done-txt > span');
+        if (strongEl) strongEl.textContent = isDup ? '이미 신청이 접수되어 있어요' : '신청 완료! 담당자가 곧 전화드릴게요';
+        if (spanEl) spanEl.innerHTML = isDup
+          ? '방금 전 같은 번호로 접수되었습니다. 담당자가 곧 전화드릴게요. 급하시면 <a href="tel:1899-2488">1899-2488</a>로 바로 전화 주세요.'
+          : '급하시면 <a href="tel:1899-2488">1899-2488</a>로 바로 전화 주세요.';
+      }
       doneEl.hidden = false;
       try { doneEl.focus({preventScroll:true}); } catch (err) {}
     }
@@ -3723,6 +3742,12 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   var toRegionEl = document.getElementById('qmToRegion');
   var consentEl = document.getElementById('qmConsent');
   var consentRow = document.getElementById('qmConsentRow');
+  var websiteEl = document.getElementById('qmWebsite');
+  var doneStepEl = qm.querySelector('.qm-step[data-step="3"]');
+  var doneTitleEl = doneStepEl ? doneStepEl.querySelector('h4') : null;
+  var doneTextEl = doneStepEl ? doneStepEl.querySelector('p') : null;
+  var DONE_TITLE_DEFAULT = doneTitleEl ? doneTitleEl.innerHTML : '';
+  var DONE_TEXT_DEFAULT = doneTextEl ? doneTextEl.innerHTML : '';
   var anyEl   = document.getElementById('qmUndecided');
   var subBtn  = document.getElementById('qmSubmit');
   var failBox = document.getElementById('qmFail');
@@ -3970,7 +3995,8 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
       tel: telEl.value.trim(),
       from: tag + from,
       to: to,
-      date: dateText
+      date: dateText,
+      website: websiteEl ? String(websiteEl.value || '') : ''
     };
 
     busy = true;
@@ -3985,7 +4011,12 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
       subBtn.disabled = false;
       subBtn.textContent = '무료 방문견적 신청하기';
       qmFailOn(false);
-      if (window.GSAnalytics) window.GSAnalytics.track('detail_quote_submit_success', { type: sel.type, size: SIZE_LABEL[sel.size], contact: sel.contact, sms_sent: !!(data && data.smsSent) });
+      var isDup = !!(data && data.duplicate);
+      if (window.GSAnalytics) window.GSAnalytics.track('detail_quote_submit_success', { type: sel.type, size: SIZE_LABEL[sel.size], contact: sel.contact, sms_sent: !!(data && data.smsSent), duplicate: isDup });
+      if (doneTitleEl) doneTitleEl.innerHTML = isDup ? '이미 신청이<br>접수되어 있어요!' : DONE_TITLE_DEFAULT;
+      if (doneTextEl) doneTextEl.innerHTML = isDup
+        ? '<b>GS이사 김성준 대표</b>가 방금 전 같은 번호로 접수된 내용을 확인한 뒤<br>선택하신 방법으로 연락드립니다.<br>연락이 늦어지거나 급하시면 <b>1899-2488</b>로 전화 주세요.'
+        : DONE_TEXT_DEFAULT;
       go(3);
     }
     function fail(reason){
