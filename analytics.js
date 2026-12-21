@@ -1,13 +1,15 @@
 /* ============================================================
    GS이사 홈페이지 공통 방문·문의 분석 스크립트 (2026-12-21)
    ------------------------------------------------------------
-   기록하는 이벤트 (6가지 · 2026-12-21 간편콜백/상세견적 분리)
+   기록하는 이벤트 (8가지 · 2026-12-21 간편콜백/상세견적 분리 + 성공/실패 확인)
      - phone_click                    : 전화(tel:) 버튼 클릭
      - quote_open                     : 상세 간편견적 창 열림
      - quick_callback_submit_attempt  : 히어로 '전화번호만 남기기' 콜백 전송 시도
-     - quick_callback_submit_success  : 히어로 간편콜백 접수 완료 표시
+     - quick_callback_submit_success  : 히어로 간편콜백 실제 접수(응답 {ok:true}) 확인
+     - quick_callback_submit_error    : 히어로 간편콜백 전송 실패(네트워크·시간초과·HTTP·{ok:false})
      - detail_quote_submit_attempt    : 상세 간편견적 모달 신청(전송) 시도
-     - detail_quote_submit_success    : 상세 간편견적 모달 접수 완료 화면 도달
+     - detail_quote_submit_success    : 상세 간편견적 모달 실제 접수(응답 {ok:true}) 확인
+     - detail_quote_submit_error      : 상세 간편견적 모달 전송 실패(네트워크·시간초과·HTTP·{ok:false})
 
    동작 방식
      1) window.dataLayer 에 이벤트 객체를 쌓습니다. (GTM·GA4 호환)
@@ -20,9 +22,9 @@
 (function(){
   'use strict';
 
-  /* ▼▼ 실제 ID 발급 후 이 두 줄만 채우면 활성화됩니다 ▼▼ */
-  var MEASUREMENT_ID = '';   /* GA4 측정 ID 예: 'G-XXXXXXXXXX' */
-  var CLARITY_ID     = '';   /* Microsoft Clarity 프로젝트 ID 예: 'abcdefghij' */
+  /* ▼▼ 2026-12-21 대표님 확정 ID: GA4 `GS이사 홈페이지 (gs2424.com)`, MS Clarity `GS이사 홈페이지` ▼▼ */
+  var MEASUREMENT_ID = 'G-QVK4XS6L24';   /* GA4 측정 ID (스트림 ID 16597967773) */
+  var CLARITY_ID     = 'zwjilfdo0z';     /* Microsoft Clarity 프로젝트 ID */
   /* ▲▲ 비어 있으면 외부 호출 없음 ▲▲ */
 
   var STORE_KEY  = 'gs2424_analytics_counts_v1';
@@ -32,8 +34,10 @@
     quote_open: 1,
     quick_callback_submit_attempt: 1,
     quick_callback_submit_success: 1,
+    quick_callback_submit_error: 1,
     detail_quote_submit_attempt: 1,
-    detail_quote_submit_success: 1
+    detail_quote_submit_success: 1,
+    detail_quote_submit_error: 1
   };
 
   window.dataLayer = window.dataLayer || [];
