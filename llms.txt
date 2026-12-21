@@ -15,6 +15,11 @@
 ## 지역별 포장이사 안내
 - 대전 포장이사: https://gs2424.com/area/daejeon/
 - 세종 포장이사: https://gs2424.com/area/sejong/
+- 세종 도담동 포장이사 (도램마을): https://gs2424.com/area/sejong-dodam/
+- 세종 새롬동 포장이사 (새뜸마을): https://gs2424.com/area/sejong-saerom/
+- 세종 다정동 포장이사 (가온마을): https://gs2424.com/area/sejong-dajeong/
+- 세종 아름동 포장이사 (범지기마을): https://gs2424.com/area/sejong-areum/
+- 세종 종촌동 포장이사 (가재마을): https://gs2424.com/area/sejong-jongchon/
 - 대전 서구 포장이사: https://gs2424.com/area/seo-gu/
 - 대전 유성구 포장이사: https://gs2424.com/area/yuseong-gu/
 - 대전 중구 포장이사: https://gs2424.com/area/jung-gu/
