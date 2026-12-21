@@ -1,0 +1,147 @@
+/* ============================================================
+   GS이사 홈페이지 공통 방문·문의 분석 스크립트 (2026-12-21)
+   ------------------------------------------------------------
+   기록하는 이벤트 (4가지)
+     - phone_click           : 전화(tel:) 버튼 클릭
+     - quote_open            : 간편견적 창 열림
+     - quote_submit_attempt  : 간편견적 신청(전송) 시도
+     - quote_submit_success  : 간편견적 신청 접수 완료 화면 도달
+
+   동작 방식
+     1) window.dataLayer 에 이벤트 객체를 쌓습니다. (GTM·GA4 호환)
+     2) localStorage 에 이벤트별 누적 횟수와 최근 50건 기록을 남깁니다.
+        → GA4/Clarity ID가 없어도 홈페이지 방문자·문의 클릭 횟수를 확인 가능
+     3) 아래 MEASUREMENT_ID(GA4) / CLARITY_ID(MS Clarity)에 실제 ID를
+        넣으면 그때부터 해당 도구로도 자동 전송됩니다.
+        비어 있으면 외부 네트워크 요청을 전혀 보내지 않습니다.
+   ============================================================ */
+(function(){
+  'use strict';
+
+  /* ▼▼ 실제 ID 발급 후 이 두 줄만 채우면 활성화됩니다 ▼▼ */
+  var MEASUREMENT_ID = '';   /* GA4 측정 ID 예: 'G-XXXXXXXXXX' */
+  var CLARITY_ID     = '';   /* Microsoft Clarity 프로젝트 ID 예: 'abcdefghij' */
+  /* ▲▲ 비어 있으면 외부 호출 없음 ▲▲ */
+
+  var STORE_KEY  = 'gs2424_analytics_counts_v1';
+  var RECENT_KEY = 'gs2424_analytics_recent_v1';
+  var ALLOWED = {
+    phone_click: 1,
+    quote_open: 1,
+    quote_submit_attempt: 1,
+    quote_submit_success: 1
+  };
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  if (!window.gtag) window.gtag = gtag;
+
+  var gaReady = false;
+  var clarityReady = false;
+
+  if (MEASUREMENT_ID) {
+    var ga = document.createElement('script');
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(MEASUREMENT_ID);
+    document.head.appendChild(ga);
+    window.gtag('js', new Date());
+    window.gtag('config', MEASUREMENT_ID);
+    gaReady = true;
+  }
+
+  if (CLARITY_ID) {
+    (function(c, l, a, r, i, t, y){
+      c[a] = c[a] || function(){ (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1;
+      t.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(i);
+      y = l.getElementsByTagName(r)[0];
+      if (y && y.parentNode) y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', CLARITY_ID);
+    clarityReady = true;
+  }
+
+  function readCounts(){
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function writeCounts(c){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(c)); } catch (e) {}
+  }
+
+  function track(name, params){
+    if (!ALLOWED[name]) return null;
+    params = params || {};
+
+    var payload = {
+      event: name,
+      page_path: location.pathname,
+      page_location: location.href,
+      page_title: document.title,
+      referrer: document.referrer || ''
+    };
+    for (var k in params){
+      if (Object.prototype.hasOwnProperty.call(params, k) && params[k] !== undefined && params[k] !== null){
+        payload[k] = params[k];
+      }
+    }
+
+    /* 1) dataLayer */
+    window.dataLayer.push(payload);
+
+    /* 2) localStorage 누적 카운터 + 최근 기록(최대 50건) */
+    var counts = readCounts();
+    counts[name] = (counts[name] || 0) + 1;
+    counts.updated_at = new Date().toISOString();
+    writeCounts(counts);
+
+    try {
+      var recent = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+      if (!Array.isArray(recent)) recent = [];
+      recent.push({
+        event: name,
+        t: Date.now(),
+        path: location.pathname,
+        source: params.source || ''
+      });
+      if (recent.length > 50) recent = recent.slice(-50);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(recent));
+    } catch (e) {}
+
+    /* 3) GA4 / Clarity (ID가 설정된 경우에만 동작) */
+    if (gaReady) window.gtag('event', name, params);
+    if (clarityReady && typeof window.clarity === 'function') {
+      try { window.clarity('set', 'gs_last_event', name); } catch (e) {}
+    }
+
+    return payload;
+  }
+
+  /* 전화 버튼(tel: 링크) 클릭은 모든 페이지에서 자동 포착 */
+  document.addEventListener('click', function(e){
+    var el = e.target;
+    while (el && el !== document && !(el.tagName === 'A' && el.getAttribute && el.getAttribute('href'))){
+      el = el.parentNode;
+    }
+    if (!el || el === document || el.tagName !== 'A') return;
+    var href = el.getAttribute('href') || '';
+    if (href.indexOf('tel:') !== 0) return;
+    track('phone_click', {
+      source: el.getAttribute('data-analytics') || (typeof el.className === 'string' && el.className) || 'tel_link',
+      place: el.getAttribute('data-place') || ''
+    });
+  }, true);
+
+  /* 다른 스크립트에서 호출할 수 있도록 공개 */
+  window.GSAnalytics = {
+    track: track,
+    getCounts: readCounts,
+    getRecent: function(){
+      try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); }
+      catch (e) { return []; }
+    },
+    resetCounts: function(){
+      try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(RECENT_KEY); } catch (e) {}
+    },
+    config: { MEASUREMENT_ID: MEASUREMENT_ID, CLARITY_ID: CLARITY_ID }
+  };
+})();

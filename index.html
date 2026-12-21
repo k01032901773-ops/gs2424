@@ -34,6 +34,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261209">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=20261209">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261209">
+<script src="/analytics.js"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1327,7 +1328,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #E9
 .region-links a small{display:block;margin-top:2px;font-size:9.5px;font-weight:700;color:#6B7280}
 .region-links a::after{content:'→';flex:0 0 auto;color:#E91E63;font-size:10px}
 .region-links a:hover{border-color:#FBCFE8;background:#FFF0F6}
-.region-links a:last-child{grid-column:span 2}
+.region-links a:last-child,.region-links a.full{grid-column:span 2}
 .region-note{margin:11px 0 0;font-size:11px;line-height:1.6;color:#6B7280}
 .region-note a{color:#E91E63;font-weight:800;border-bottom:1px solid #FBCFE8}
 
@@ -2415,12 +2416,36 @@ body.qm-lock{overflow:hidden}
 
     <div class="rv-latest">
       <span class="t">가장 최근 후기</span>
-      <span>2026.11.27 방문 · 대전 · <b class="who">sin****</b>님 “친절하고 꼼꼼하게 이사 잘해주셔서 넘 감사해요^^”</span>
+      <span>2026.12.18 방문 · 대전 · <b class="who">no****</b>님 “대자연에서 관저푸르지오로 대전 포장이사 했는데 GS이사 덕분에 잘 끝냈어요. 사다리차랑 엘리베이터로 워시타워까지 조심해서 옮겨주시고 정리도 깔끔했습니다! 추천해요!”</span>
     </div>
 
     <div class="rv-carousel" id="rvCarousel">
     <div class="rv-view" id="rvView" tabindex="0">
     <div class="rv-rail" id="rvRail" role="list" aria-label="네이버 플레이스 실제 고객 후기">
+
+      <article class="rv-card" role="listitem">
+        <div class="rv-photo">
+          <img src="review-7.jpg" alt="냉장고와 가전을 나란히 정리한 GS이사 포장이사 현장" width="800" height="600" decoding="async">
+          <span class="rv-tag">현장 · 가전 정리</span>
+        </div>
+        <div class="rv-body">
+        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
+        <p class="rv-text">“대자연에서 관저푸르지오로 대전 포장이사 했는데 GS이사 덕분에 잘 끝냈어요. 사다리차랑 엘리베이터로 워시타워까지 조심해서 옮겨주시고 정리도 깔끔했습니다! 추천해요!”</p>
+        <div class="rv-foot"><span><b class="rv-who">no****</b> · 2026.12.18</span><span class="rv-verify">영수증 인증</span></div>
+        </div>
+      </article>
+
+      <article class="rv-card" role="listitem">
+        <div class="rv-photo">
+          <img src="review-8.jpg" alt="흰 붙박이장과 침대를 정리한 GS이사 포장이사 현장" width="800" height="600" decoding="async">
+          <span class="rv-tag">현장 · 가구 정리</span>
+        </div>
+        <div class="rv-body">
+        <div class="rv-top"><span class="rv-stars" aria-label="별점 5점">★★★★★<small>5.0</small></span><span class="rv-region">대전 지점</span></div>
+        <p class="rv-text">“가온마을에서 새뜸마을13단지로 세종 포장이사 했는데 GS이사 덕분에 잘 끝냈어요. 새집이라 바닥이랑 벽지 걱정했는데 조심해서 옮겨주시고 정리까지 깔끔하게 해주셨어요!! 감사합니다~ 다들 추천드려요!”</p>
+        <div class="rv-foot"><span><b class="rv-who">하현주27</b> · 2026.11.27</span><span class="rv-verify">영수증 인증</span></div>
+        </div>
+      </article>
 
       <article class="rv-card" role="listitem">
         <div class="rv-photo">
@@ -2520,12 +2545,15 @@ body.qm-lock{overflow:hidden}
     <h2 id="region-title">지역별 포장이사 안내</h2>
     <p class="sec-desc">대전 5개 구와 세종, 계룡 전 지역을 직접 방문합니다. 지역을 누르면 상세 안내로 이동합니다.</p>
     <div class="region-links">
-      <a href="#area-seogu"><span>대전 서구 포장이사<small>관저 · 도안 · 둔산 · 복수동</small></span></a>
-      <a href="#area-yuseong"><span>대전 유성구 포장이사<small>노은 · 관평 · 봉명동</small></span></a>
-      <a href="#area-junggu"><span>대전 중구 포장이사<small>태평동 · 유천동 · 산성동</small></span></a>
-      <a href="#area-donggu"><span>대전 동구 포장이사<small>가오동 · 용전동 · 판암동</small></span></a>
-      <a href="#area-daedeok"><span>대전 대덕구 포장이사<small>송촌동 · 법동 · 신탄진</small></span></a>
-      <a href="#area-sejong"><span>세종시 포장이사<small>조치원 · 한솔동 · 아름동</small></span></a>
+      <a class="full" href="/area/daejeon/"><span>대전 포장이사<small>서구 · 유성구 · 중구 · 동구 · 대덕구</small></span></a>
+      <a href="/area/seo-gu/"><span>대전 서구 포장이사<small>관저 · 도안 · 둔산 · 복수동</small></span></a>
+      <a href="/area/yuseong-gu/"><span>대전 유성구 포장이사<small>노은 · 관평 · 봉명동</small></span></a>
+      <a href="/area/jung-gu/"><span>대전 중구 포장이사<small>태평동 · 유천동 · 산성동</small></span></a>
+      <a href="/area/dong-gu/"><span>대전 동구 포장이사<small>가오동 · 용전동 · 판암동</small></span></a>
+      <a href="/area/daedeok-gu/"><span>대전 대덕구 포장이사<small>송촌동 · 법동 · 신탄진</small></span></a>
+      <a href="/area/sejong/"><span>세종시 포장이사<small>조치원 · 한솔동 · 아름동</small></span></a>
+      <a href="/area/doan/"><span>도안동 포장이사<small>도안신도시 · 관저동</small></span></a>
+      <a href="/area/dunsan/"><span>둔산동 포장이사<small>대전 서구 둔산동</small></span></a>
       <a href="#area-gyeryong"><span>계룡시 포장이사<small>엄사면 · 신도안면 · 두마면</small></span></a>
     </div>
     <p class="region-note">찾으시는 지역이 목록에 없어도 됩니다. 논산·공주·금산·옥천도 방문하며, 지역과 날짜를 알려 주시면 가능 여부를 바로 확인해 드립니다. <a href="tel:1899-2488">1899-2488</a></p>
@@ -3386,10 +3414,11 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     body.scrollTop = 0;
   }
 
-  function open(){
+  function open(src){
     lastFocus = document.activeElement;
     readCalc();
     clearErrs();
+    if (window.GSAnalytics) window.GSAnalytics.track('quote_open', { source: src || 'direct' });
     if (sent){
       sent = false;
       nameEl.value = ''; telEl.value = ''; fromEl.value = ''; toEl.value = ''; dateEl.value = '';
@@ -3419,7 +3448,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     var trigger = e.target.closest ? e.target.closest('[data-quote]') : null;
     if (trigger){
       e.preventDefault();
-      open();
+      open(trigger.getAttribute('data-quote') || 'link');
       return;
     }
     if (e.target === qm) close();
@@ -3437,7 +3466,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
 
   /* 광고·문자 링크(/#quote)로 들어오면 바로 신청창 열기 */
   function openFromHash(){
-    if (window.location.hash === '#quote' && !qm.classList.contains('on')) open();
+    if (window.location.hash === '#quote' && !qm.classList.contains('on')) open('hash');
   }
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
@@ -3553,12 +3582,14 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     busy = true;
     subBtn.disabled = true;
     subBtn.innerHTML = '<span class="qm-spin"></span>보내는 중…';
+    if (window.GSAnalytics) window.GSAnalytics.track('quote_submit_attempt', { type: sel.type, size: SIZE_LABEL[sel.size], contact: sel.contact });
 
     function ok(){
       busy = false;
       sent = true;
       subBtn.disabled = false;
       subBtn.textContent = '무료 방문견적 신청하기';
+      if (window.GSAnalytics) window.GSAnalytics.track('quote_submit_success', { type: sel.type, size: SIZE_LABEL[sel.size], contact: sel.contact });
       go(3);
     }
     function fail(){
