@@ -1,11 +1,13 @@
 /* ============================================================
    GS이사 홈페이지 공통 방문·문의 분석 스크립트 (2026-12-21)
    ------------------------------------------------------------
-   기록하는 이벤트 (4가지)
-     - phone_click           : 전화(tel:) 버튼 클릭
-     - quote_open            : 간편견적 창 열림
-     - quote_submit_attempt  : 간편견적 신청(전송) 시도
-     - quote_submit_success  : 간편견적 신청 접수 완료 화면 도달
+   기록하는 이벤트 (6가지 · 2026-12-21 간편콜백/상세견적 분리)
+     - phone_click                    : 전화(tel:) 버튼 클릭
+     - quote_open                     : 상세 간편견적 창 열림
+     - quick_callback_submit_attempt  : 히어로 '전화번호만 남기기' 콜백 전송 시도
+     - quick_callback_submit_success  : 히어로 간편콜백 접수 완료 표시
+     - detail_quote_submit_attempt    : 상세 간편견적 모달 신청(전송) 시도
+     - detail_quote_submit_success    : 상세 간편견적 모달 접수 완료 화면 도달
 
    동작 방식
      1) window.dataLayer 에 이벤트 객체를 쌓습니다. (GTM·GA4 호환)
@@ -28,8 +30,10 @@
   var ALLOWED = {
     phone_click: 1,
     quote_open: 1,
-    quote_submit_attempt: 1,
-    quote_submit_success: 1
+    quick_callback_submit_attempt: 1,
+    quick_callback_submit_success: 1,
+    detail_quote_submit_attempt: 1,
+    detail_quote_submit_success: 1
   };
 
   window.dataLayer = window.dataLayer || [];

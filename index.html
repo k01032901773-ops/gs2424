@@ -1880,6 +1880,92 @@ body.qm-lock{overflow:hidden}
   .fcta .fquote{width:58px;height:58px;padding:0;justify-content:center;border-radius:50%;font-size:0}
   .fcta .fquote::before{content:'📝';font-size:22px;line-height:1}
 }
+
+/* ================= 히어로 간편 콜백 (전화번호만 남기면 바로 전화) 2026-12-21 ================= */
+.hero-quick{margin-top:14px;max-width:100%;min-width:0}
+.qc-card{background:linear-gradient(150deg,#FFF7FA,#FFFFFF 60%,#FFF0F6);border:1.5px solid #FBCFE8;border-radius:18px;padding:14px 14px 12px;box-shadow:0 12px 28px rgba(233,30,99,.12)}
+.qc-card[hidden]{display:none}
+.qc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:10px}
+.qc-title{font-size:15px;font-weight:800;color:#111827;letter-spacing:-.03em;line-height:1.3}
+.qc-sub{font-size:10.5px;font-weight:700;color:#BE185D;letter-spacing:-.01em}
+.qc-row{display:flex;gap:8px}
+.qc-input{flex:1 1 auto;min-width:0;height:48px;border:1.5px solid #E5E7EB;border-radius:13px;padding:0 13px;font-size:15px;font-weight:700;color:#111827;background:#FFFFFF;outline:none;font-family:inherit;letter-spacing:-.01em}
+.qc-input::placeholder{color:#9CA3AF;font-weight:600}
+.qc-input:focus{border-color:#E91E63;box-shadow:0 0 0 3px rgba(233,30,99,.14)}
+.qc-input.bad{border-color:#E11D48;background:#FFF5F7}
+.qc-btn{flex:0 0 auto;height:48px;padding:0 16px;border-radius:13px;border:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;color:#fff;background:linear-gradient(140deg,#FF6FA3,#EE1E6C 55%,#C9155A);box-shadow:0 10px 22px rgba(233,30,99,.32),inset 0 1px 0 rgba(255,255,255,.35);white-space:nowrap}
+.qc-btn:active{transform:scale(.975)}
+.qc-btn:disabled{opacity:.7;cursor:default}
+.qc-err{display:none;margin:6px 2px 0;font-size:11px;font-weight:700;color:#E11D48;line-height:1.4;letter-spacing:-.01em}
+.qc-err.on{display:block}
+.qc-check{display:flex;align-items:flex-start;gap:7px;margin-top:9px;font-size:11.5px;font-weight:700;color:#374151;line-height:1.45;cursor:pointer;letter-spacing:-.01em}
+.qc-check input{flex:0 0 auto;width:17px;height:17px;margin:1px 0 0;accent-color:#E91E63}
+.qc-check b{color:#E91E63}
+.qc-check.bad{color:#E11D48}
+.qc-privacy{margin-top:5px;font-size:10.5px;color:#6B7280;line-height:1.55}
+.qc-privacy summary{display:inline-block;cursor:pointer;font-weight:700;color:#9D174D;text-decoration:underline;text-underline-offset:2px;list-style:none}
+.qc-privacy summary::-webkit-details-marker{display:none}
+.qc-privacy summary::before{content:'▸ '}
+.qc-privacy[open] summary::before{content:'▾ '}
+.qc-privacy p{margin:5px 0 0;padding:8px 10px;border-radius:10px;background:#FFFFFF;border:1px solid #FCE7F0;word-break:keep-all}
+.qc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-top:9px;padding-top:9px;border-top:1px dashed #FBCFE8}
+.qc-detail{font-size:11.5px;font-weight:800;color:#BE185D;border-bottom:1px solid rgba(233,30,99,.35);padding-bottom:1px;white-space:nowrap}
+.qc-note{font-size:10px;font-weight:700;color:#9CA3AF}
+.qc-done{display:flex;align-items:center;gap:11px;background:linear-gradient(140deg,#FFF0F6,#FFFFFF);border:1.5px solid #FBCFE8;border-radius:18px;padding:15px 14px;box-shadow:0 12px 28px rgba(233,30,99,.12);outline:none}
+.qc-done[hidden]{display:none}
+.qc-done-txt{min-width:0}
+.qc-check-ic{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#FF6FA3,#E91E63);color:#fff;font-size:20px;font-weight:900}
+.qc-done strong{display:block;font-size:14px;font-weight:800;color:#111827;letter-spacing:-.02em;line-height:1.35}
+.qc-done span{display:block;margin-top:3px;font-size:11.5px;font-weight:700;color:#4B5563}
+.qc-done span a{color:#E91E63;font-weight:800;border-bottom:1px solid rgba(233,30,99,.4)}
+.qc-again{display:inline-block;margin-top:6px;padding:0;border:0;background:none;font-family:inherit;font-size:11px;font-weight:700;color:#6B7280;text-decoration:underline;cursor:pointer}
+@media (max-width:430px){
+  .qc-card{padding:13px 12px 11px}
+  .qc-title{font-size:14px}
+  .qc-row{flex-direction:column;gap:7px}
+  .qc-btn{width:100%}
+  .qc-input{height:50px;font-size:16px}
+}
+@media (min-width:900px){
+  .hero-quick{margin-top:20px}
+}
+@media (min-width:1024px){
+  .hero-quick{margin-top:16px}
+  .qc-card{padding:13px 16px 12px;border-radius:20px}
+  .qc-head{margin-bottom:8px}
+  .qc-title{font-size:clamp(15px,1.1vw,18px)}
+  .qc-sub{font-size:clamp(10.5px,.8vw,12.5px)}
+  .qc-input{height:50px;font-size:clamp(15px,1vw,17px)}
+  .qc-btn{height:50px;padding:0 20px;font-size:clamp(14px,1vw,16px)}
+  .qc-check{margin-top:7px;font-size:clamp(12px,.9vw,13.5px)}
+  .qc-privacy{margin-top:3px}
+  .qc-detail{font-size:clamp(12px,.9vw,13.5px)}
+  .qc-foot{margin-top:7px;padding-top:7px}
+}
+/* 노트북처럼 높이가 낮은 화면에서도 간편 콜백이 첫 화면 안에 들어오게 위쪽 여백만 살짝 줄인다 */
+@media (min-width:900px) and (max-height:820px){
+  .hero-grid{margin-top:8px}
+  .eyebrow{margin:0 0 8px}
+  .hero-sub{margin-top:10px}
+  .hero-trust{margin-top:10px}
+}
+
+/* ================= 모바일 하단 고정 바 v2 (2026-12-21) ================= */
+.cta-inner{grid-template-columns:1.5fr 1.05fr .92fr .92fr}
+.cta-inner .btn-ghost b{font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#111827}
+.cta-inner .btn-ghost small{font-size:8.5px;font-weight:700;color:#6B7280;letter-spacing:-.02em;white-space:nowrap}
+.cta-inner .btn-ghost.subtle{background:#FFFFFF;border-color:#E5E7EB;color:#6B7280;font-size:11px;font-weight:700}
+.cta-inner .btn-ghost.alt{font-size:11.5px}
+@media (max-width:400px){
+  .cta-inner{grid-template-columns:1.42fr 1.02fr .9fr .86fr;gap:5px}
+  .cta-inner .btn{padding:0 3px}
+  .cta-inner .btn-call .call-num{font-size:14.5px;gap:4px}
+  .cta-inner .btn-call small{font-size:8px}
+  .cta-inner .btn-ghost b{font-size:11.5px}
+  .cta-inner .btn-ghost small{font-size:8px}
+  .cta-inner .btn-ghost.subtle{font-size:10.5px}
+  .cta-inner .btn-ghost.alt{font-size:10.5px}
+}
 </style>
 <noscript><style>.rev{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -1926,6 +2012,48 @@ body.qm-lock{overflow:hidden}
           <span><i>✓</i> 100평 보관창고</span>
           <span><i>✓</i> 500만 원 배상보험</span>
         </div>
+
+      <!-- ============ 간편 콜백: 전화번호만 남기면 바로 전화 (2026-12-21) ============ -->
+      <div class="hero-quick" id="quickCall">
+        <form class="qc-card" id="qcForm" novalidate>
+          <div class="qc-head">
+            <div class="qc-title">📞 전화번호만 남기면 바로 전화드려요</div>
+            <div class="qc-sub">무료 방문견적 상담 · 24시간 연중무휴</div>
+          </div>
+          <div class="qc-row">
+            <label class="sr-only" for="qcTel">전화번호</label>
+            <input class="qc-input" id="qcTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="전화번호 (예: 010-0000-0000)" aria-describedby="qcErrTel">
+            <button class="qc-btn" type="submit" id="qcSubmit">바로 전화받기</button>
+          </div>
+          <p class="qc-err" id="qcErrTel" data-err="tel" role="alert">전화번호를 정확히 입력해 주세요. (예: 010-0000-0000)</p>
+          <label class="qc-check" id="qcConsentRow" for="qcConsent">
+            <input type="checkbox" id="qcConsent">
+            <span>개인정보 수집·이용에 동의합니다 <b>(필수)</b></span>
+          </label>
+          <details class="qc-privacy">
+            <summary>개인정보 수집·이용 안내 보기</summary>
+            <p>수집 항목: 전화번호 / 수집·이용 목적: 전화 상담 및 무료 방문견적 안내 / 보유 기간: 상담 완료 후 지체 없이 파기 (동의 철회 시 즉시 파기). 동의를 거부할 수 있으나 거부 시 전화 상담이 어렵습니다.</p>
+          </details>
+          <p class="qc-err" data-err="consent" role="alert">개인정보 수집·이용 동의가 필요합니다.</p>
+          <p class="qc-err" data-err="send" role="alert">전송이 안 됐습니다. 잠시 후 다시 눌러주시거나 1899-2488로 전화 주세요.</p>
+          <div class="qc-foot">
+            <a class="qc-detail" href="#quote" data-quote="hero-quick">상세견적 신청 →</a>
+            <span class="qc-note">전화번호는 상담 용도로만 사용합니다</span>
+          </div>
+          <input type="hidden" id="qcName" value="[간편콜백]">
+          <input type="hidden" id="qcFrom" value="[전화번호만 남김 · 무료상담]">
+          <input type="hidden" id="qcTo" value="-">
+          <input type="hidden" id="qcDate" value="빠른 전화상담 희망">
+        </form>
+        <div class="qc-done" id="qcDone" role="status" aria-live="polite" tabindex="-1" hidden>
+          <div class="qc-check-ic" aria-hidden="true">✓</div>
+          <div class="qc-done-txt">
+            <strong>신청 완료! 담당자가 곧 전화드릴게요</strong>
+            <span>급하시면 <a href="tel:1899-2488">1899-2488</a>로 바로 전화 주세요.</span>
+            <button class="qc-again" type="button" id="qcAgain">다른 번호로 다시 남기기</button>
+          </div>
+        </div>
+      </div>
         <div class="hero-note">24시간 연중무휴 · 대표번호 <b style="color:#E91E63">1899-2488</b> · 문자 <b style="color:#E91E63">010-3290-1773</b></div>
         <a class="hero-save" href="gs2424.vcf" type="text/vcard" aria-label="GS이사 연락처를 휴대폰 주소록에 저장">📇 연락처 저장 <span>GS이사 · 1899-2488</span></a>
       </div>
@@ -2655,21 +2783,25 @@ body.qm-lock{overflow:hidden}
   </figure>
 </div>
 
+<!-- ============ 모바일 하단 고정 바 v2 (2026-12-21): 전화 상담 · 간편 상담(히어로 콜백으로 이동) · 상세견적 · 비용계산 ============ -->
 <div class="cta-bar">
   <div class="cta-inner">
-    <a class="btn btn-call" href="tel:1899-2488">
+    <a class="btn btn-call" href="tel:1899-2488" data-analytics="cta_bar_call" data-place="bottom_bar">
       <span class="call-num">
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
         1899-2488
       </span>
-      <small>24시간 전화상담</small>
+      <small>전화 상담 · 24시간</small>
     </a>
-    <a class="btn btn-ghost" href="#quote" data-quote="bar">
-      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg>
-      <span>간편견적</span>
+    <a class="btn btn-ghost" href="#quickCall" id="ctaQuick" data-quick-cta="bar">
+      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+      <b>간편 상담</b>
+      <small>번호만 남기기</small>
+    </a>
+    <a class="btn btn-ghost subtle" href="#quote" data-quote="bar">
+      <span>상세견적</span>
     </a>
     <a class="btn btn-ghost alt" href="#calc">
-      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8"/><path d="M8 12h2M14 12h2M8 16.5h2M14 16.5h2"/></svg>
       <span>비용계산</span>
     </a>
   </div>
@@ -3315,6 +3447,189 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
 })();
 </script>
 <script>
+/* ================= 히어로 간편 콜백 (전화번호만 남기면 바로 전화) 2026-12-21 ================= */
+(function(){
+  "use strict";
+
+  var box = document.getElementById('quickCall');
+  var form = document.getElementById('qcForm');
+  if (!box || !form) return;
+
+  var telEl = document.getElementById('qcTel');
+  var consentEl = document.getElementById('qcConsent');
+  var consentRow = document.getElementById('qcConsentRow');
+  var btn = document.getElementById('qcSubmit');
+  var doneEl = document.getElementById('qcDone');
+  var againEl = document.getElementById('qcAgain');
+  var nameEl = document.getElementById('qcName');
+  var fromEl = document.getElementById('qcFrom');
+  var toEl = document.getElementById('qcTo');
+  var dateEl = document.getElementById('qcDate');
+
+  /* 기존 간편견적 모달과 같은 구글 폼(formResponse) — 응답·알림(iwinv/솔라피) 설정 변경 없음 */
+  var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSce8ZCwJ5_hukpnbApM1-72e6XzD5P5O4LQ8FgviRr47IRNzg/formResponse';
+  var ENTRY = {
+    name: 'entry.211324178',
+    tel:  'entry.1413902839',
+    from: 'entry.2088338214',
+    to:   'entry.1046397212',
+    date: 'entry.1503295287'
+  };
+  var LABEL = {
+    name: '[간편콜백]',
+    from: '[전화번호만 남김 · 무료상담]',
+    to: '-',
+    date: '빠른 전화상담 희망'
+  };
+
+  var busy = false;
+  var sent = false;
+
+  function errFor(key, on){
+    var p = form.querySelector('.qc-err[data-err="' + key + '"]');
+    if (p) p.classList.toggle('on', !!on);
+    if (key === 'tel') telEl.classList.toggle('bad', !!on);
+    if (key === 'consent') consentRow.classList.toggle('bad', !!on);
+  }
+  function clearErrs(){
+    ['tel', 'consent', 'send'].forEach(function(k){ errFor(k, false); });
+  }
+
+  function formatTel(v){
+    var d = v.replace(/[^0-9]/g, '').slice(0, 11);
+    if (!d) return '';
+    if (d.length <= 3) return d;
+    if (d.slice(0, 2) === '02'){
+      if (d.length <= 5) return d.slice(0, 2) + '-' + d.slice(2);
+      if (d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4);
+      return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6, 10);
+    }
+    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(d.length - 4);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
+  }
+
+  /* 한국 전화번호 형식: 휴대폰(010·011·016·017·018·019) 또는 지역번호(02·031 등) */
+  function validTel(digits){
+    return /^01[016789]\d{7,8}$/.test(digits) || /^0[2-9]\d{7,9}$/.test(digits);
+  }
+
+  telEl.addEventListener('input', function(){
+    telEl.value = formatTel(telEl.value);
+    errFor('tel', false);
+  });
+  consentEl.addEventListener('change', function(){ errFor('consent', false); });
+  form.addEventListener('submit', function(e){ e.preventDefault(); send(); });
+
+  againEl.addEventListener('click', function(){
+    doneEl.hidden = true;
+    form.hidden = false;
+    sent = false;
+    busy = false;
+    btn.disabled = false;
+    btn.textContent = '바로 전화받기';
+    telEl.value = '';
+    consentEl.checked = false;
+    clearErrs();
+    try { telEl.focus({preventScroll:true}); } catch (err) { telEl.focus(); }
+  });
+
+  function send(){
+    if (busy || sent) return;
+
+    var telRaw = telEl.value.trim();
+    var digits = telRaw.replace(/[^0-9]/g, '');
+    var firstBad = null;
+    clearErrs();
+
+    if (!digits || !validTel(digits)){ errFor('tel', true); firstBad = telEl; }
+    if (!consentEl.checked){ errFor('consent', true); if (!firstBad) firstBad = consentEl; }
+    if (firstBad){
+      try { firstBad.focus({preventScroll:true}); } catch (err) {}
+      return;
+    }
+
+    var fd = new FormData();
+    fd.append(ENTRY.name, nameEl.value || LABEL.name);
+    fd.append(ENTRY.tel,  telRaw);
+    fd.append(ENTRY.from, fromEl.value || LABEL.from);
+    fd.append(ENTRY.to,   toEl.value || LABEL.to);
+    fd.append(ENTRY.date, dateEl.value || LABEL.date);
+
+    busy = true;
+    btn.disabled = true;
+    btn.textContent = '남기는 중…';
+    if (window.GSAnalytics) window.GSAnalytics.track('quick_callback_submit_attempt', {
+      source: 'hero_quick',
+      tel_type: /^01/.test(digits) ? 'mobile' : 'landline'
+    });
+
+    function ok(){
+      busy = false;
+      if (sent) return;
+      sent = true;
+      btn.disabled = false;
+      btn.textContent = '바로 전화받기';
+      if (window.GSAnalytics) window.GSAnalytics.track('quick_callback_submit_success', { source: 'hero_quick' });
+      form.hidden = true;
+      doneEl.hidden = false;
+      try { doneEl.focus({preventScroll:true}); } catch (err) {}
+    }
+    function fail(){
+      busy = false;
+      btn.disabled = false;
+      btn.textContent = '바로 전화받기';
+      errFor('send', true);
+    }
+
+    if (window.fetch){
+      fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: fd })
+        .then(ok)
+        .catch(function(){ fallback(fd, ok, fail); });
+    } else {
+      fallback(fd, ok, fail);
+    }
+  }
+
+  /* fetch가 막힌 브라우저에서는 숨김 iframe 폼으로 전송 (간편견적 모달과 동일 방식) */
+  function fallback(fd, ok, fail){
+    try {
+      var frameName = 'qcFrame' + Date.now();
+      var frame = document.createElement('iframe');
+      frame.name = frameName;
+      frame.style.display = 'none';
+      document.body.appendChild(frame);
+      var f = document.createElement('form');
+      f.action = FORM_URL;
+      f.method = 'POST';
+      f.target = frameName;
+      f.style.display = 'none';
+      fd.forEach(function(v, k){
+        var i = document.createElement('input');
+        i.type = 'hidden'; i.name = k; i.value = v;
+        f.appendChild(i);
+      });
+      document.body.appendChild(f);
+      f.submit();
+      setTimeout(function(){ ok(); }, 700);
+    } catch (err) { fail(); }
+  }
+
+  /* 모바일 하단 고정 바 '간편 상담' → 히어로 콜백으로 부드럽게 이동 + 전화번호 칸 포커스 */
+  var quickCta = document.getElementById('ctaQuick');
+  if (quickCta){
+    quickCta.addEventListener('click', function(e){
+      e.preventDefault();
+      if (!form.hidden){
+        try { telEl.focus({preventScroll:true}); } catch (err) { telEl.focus(); }
+      }
+      try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch (err) { box.scrollIntoView(); }
+    });
+  }
+})();
+</script>
+<script>
 /* ================= 1분 간편견적 모달 (숨고 스타일) 2026-12-08 ================= */
 (function(){
   "use strict";
@@ -3582,14 +3897,14 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     busy = true;
     subBtn.disabled = true;
     subBtn.innerHTML = '<span class="qm-spin"></span>보내는 중…';
-    if (window.GSAnalytics) window.GSAnalytics.track('quote_submit_attempt', { type: sel.type, size: SIZE_LABEL[sel.size], contact: sel.contact });
+    if (window.GSAnalytics) window.GSAnalytics.track('detail_quote_submit_attempt', { type: sel.type, size: SIZE_LABEL[sel.size], contact: sel.contact });
 
     function ok(){
       busy = false;
       sent = true;
       subBtn.disabled = false;
       subBtn.textContent = '무료 방문견적 신청하기';
-      if (window.GSAnalytics) window.GSAnalytics.track('quote_submit_success', { type: sel.type, size: SIZE_LABEL[sel.size], contact: sel.contact });
+      if (window.GSAnalytics) window.GSAnalytics.track('detail_quote_submit_success', { type: sel.type, size: SIZE_LABEL[sel.size], contact: sel.contact });
       go(3);
     }
     function fail(){
