@@ -3619,12 +3619,13 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
       return;
     }
 
+    var srcTag = (window.GSAnalytics && typeof window.GSAnalytics.getSourceTag === 'function') ? window.GSAnalytics.getSourceTag() : '';
     var payload = {
       name: nameEl.value || LABEL.name,
       tel:  telRaw,
       from: fromEl.value || LABEL.from,
       to:   toEl.value || LABEL.to,
-      date: dateEl.value || LABEL.date,
+      date: (dateEl.value || LABEL.date) + (srcTag ? ' ' + srcTag : ''),
       website: websiteEl ? String(websiteEl.value || '') : ''
     };
 
@@ -3989,13 +3990,14 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     var visitText = visitEl.value ? visitEl.value.replace('T', ' ') : '미정 · 연락 후 확정';
     var dateText = '이사 예정일: ' + moveText + ' / 방문 희망: ' + visitText + ' / 연락 방법: ' + sel.contact + ' / 희망 연락 시간: ' + hopeEl.value;
     var tag = '[' + TYPE_LABEL[sel.type] + ' / ' + SIZE_LABEL[sel.size] + '] ';
+    var srcTag = (window.GSAnalytics && typeof window.GSAnalytics.getSourceTag === 'function') ? window.GSAnalytics.getSourceTag() : '';
 
     var payload = {
       name: name,
       tel: telEl.value.trim(),
       from: tag + from,
       to: to,
-      date: dateText,
+      date: dateText + (srcTag ? ' / ' + srcTag : ''),
       website: websiteEl ? String(websiteEl.value || '') : ''
     };
 

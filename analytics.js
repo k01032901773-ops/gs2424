@@ -31,6 +31,7 @@
 
   var STORE_KEY  = 'gs2424_analytics_counts_v1';
   var RECENT_KEY = 'gs2424_analytics_recent_v1';
+  var ATTR_KEY   = 'gs2424_attr_v1';
   var ALLOWED = {
     phone_click: 1,
     quote_open: 1,
@@ -41,6 +42,73 @@
     detail_quote_submit_success: 1,
     detail_quote_submit_error: 1
   };
+
+  function readAttr(){
+    try { return JSON.parse(sessionStorage.getItem(ATTR_KEY) || 'null'); }
+    catch (e) { return null; }
+  }
+  function saveAttr(a){
+    try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(a)); } catch (e) {}
+  }
+  function detectAttribution(){
+    var q = {};
+    try {
+      var sp = new URLSearchParams(location.search || '');
+      ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','n_keyword','n_ad','n_rank','n_match','n_media'].forEach(function(k){
+        var v = sp.get(k);
+        if (v) q[k] = String(v).trim().slice(0, 80);
+      });
+    } catch (e) {}
+
+    var hasCampaign = !!(q.utm_source || q.utm_medium || q.utm_campaign || q.utm_term || q.n_keyword || q.n_ad);
+    var saved = readAttr();
+    if (hasCampaign) {
+      var fresh = {
+        utm_source: q.utm_source || (q.n_ad || q.n_keyword ? 'naver' : ''),
+        utm_medium: q.utm_medium || (q.n_ad || q.n_keyword ? 'cpc' : ''),
+        utm_campaign: q.utm_campaign || '',
+        utm_term: q.utm_term || q.n_keyword || '',
+        utm_content: q.utm_content || '',
+        n_rank: q.n_rank || '',
+        referrer: (document.referrer || '').slice(0, 120),
+        landing_path: location.pathname
+      };
+      saveAttr(fresh);
+      return fresh;
+    }
+    if (saved) return saved;
+
+    var ref = document.referrer || '';
+    var src = 'direct';
+    try {
+      if (ref) {
+        var host = (new URL(ref)).hostname.toLowerCase();
+        if (host.indexOf('place.naver.com') !== -1) src = 'naver_place';
+        else if (host.indexOf('search.naver.com') !== -1 || host.indexOf('naver.com') !== -1) src = 'naver_organic';
+        else if (host.indexOf('google.') !== -1) src = 'google_organic';
+        else if (host.indexOf('daum.net') !== -1 || host.indexOf('kakao.com') !== -1) src = 'daum_kakao';
+        else if (host.indexOf('gs2424.com') !== -1) src = 'direct';
+        else src = host.slice(0, 40);
+      }
+    } catch (e) {}
+    var fallback = { utm_source: src, utm_medium: '', utm_campaign: '', utm_term: '', utm_content: '', n_rank: '', referrer: ref.slice(0, 120), landing_path: location.pathname };
+    saveAttr(fallback);
+    return fallback;
+  }
+  var ATTR = detectAttribution();
+
+  function getSourceTag(){
+    var a = readAttr() || ATTR;
+    if (!a) return '';
+    var parts = [];
+    if (a.utm_source) parts.push(a.utm_source);
+    if (a.utm_medium) parts.push(a.utm_medium);
+    if (a.utm_campaign) parts.push(a.utm_campaign);
+    if (a.utm_term) parts.push('kw:' + a.utm_term);
+    if (a.n_rank) parts.push('r:' + a.n_rank);
+    if (!parts.length) return '';
+    return '[유입: ' + parts.join(' / ').slice(0, 120) + ']';
+  }
 
   window.dataLayer = window.dataLayer || [];
   function gtag(){ window.dataLayer.push(arguments); }
@@ -184,6 +252,8 @@
   /* 다른 스크립트에서 호출할 수 있도록 공개 */
   window.GSAnalytics = {
     track: track,
+    getAttribution: function(){ return readAttr() || ATTR; },
+    getSourceTag: getSourceTag,
     getCounts: readCounts,
     getRecent: function(){
       try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); }
