@@ -25,6 +25,8 @@
   /* ▼▼ 2026-12-21 대표님 확정 ID: GA4 `GS이사 홈페이지 (gs2424.com)`, MS Clarity `GS이사 홈페이지` ▼▼ */
   var MEASUREMENT_ID = 'G-QVK4XS6L24';   /* GA4 측정 ID (스트림 ID 16597967773) */
   var CLARITY_ID     = 'zwjilfdo0z';     /* Microsoft Clarity 프로젝트 ID */
+  /* ▼▼ 2026-12-23 네이버 검색광고 전환추적 공통 인증키 (`gs2424.com`) ▼▼ */
+  var NAVER_WA_ID    = 's_b13d4ad09bc';
   /* ▲▲ 비어 있으면 외부 호출 없음 ▲▲ */
 
   var STORE_KEY  = 'gs2424_analytics_counts_v1';
@@ -46,6 +48,8 @@
 
   var gaReady = false;
   var clarityReady = false;
+  var naverReady = false;
+  var naverQueue = [];
 
   if (MEASUREMENT_ID) {
     var ga = document.createElement('script');
@@ -66,6 +70,36 @@
       if (y && y.parentNode) y.parentNode.insertBefore(t, y);
     })(window, document, 'clarity', 'script', CLARITY_ID);
     clarityReady = true;
+  }
+
+  /* 네이버 검색광고 전환추적 (wcslog.js · 공통 + 전환) */
+  function flushNaverQueue(){
+    if (!window.wcs) return;
+    while (naverQueue.length) {
+      var ev = naverQueue.shift();
+      try {
+        window.wcs.trans(ev);
+      } catch (e) {}
+    }
+  }
+  if (NAVER_WA_ID) {
+    if (!window.wcs_add) window.wcs_add = {};
+    window.wcs_add['wa'] = NAVER_WA_ID;
+    window._nasa = window._nasa || {};
+    var nw = document.createElement('script');
+    nw.async = true;
+    nw.src = 'https://wcs.naver.net/wcslog.js';
+    nw.onload = function(){
+      try {
+        if (window.wcs) {
+          window.wcs.inflow('gs2424.com');
+          if (typeof window.wcs_do === 'function') window.wcs_do(window._nasa);
+          naverReady = true;
+          flushNaverQueue();
+        }
+      } catch (e) {}
+    };
+    document.head.appendChild(nw);
   }
 
   function readCounts(){
@@ -115,10 +149,18 @@
       localStorage.setItem(RECENT_KEY, JSON.stringify(recent));
     } catch (e) {}
 
-    /* 3) GA4 / Clarity (ID가 설정된 경우에만 동작) */
+    /* 3) GA4 / Clarity / 네이버 검색광고 전환추적 */
     if (gaReady) window.gtag('event', name, params);
     if (clarityReady && typeof window.clarity === 'function') {
       try { window.clarity('set', 'gs_last_event', name); } catch (e) {}
+    }
+    if (NAVER_WA_ID && (name === 'phone_click' || name === 'quick_callback_submit_success' || name === 'detail_quote_submit_success')) {
+      var nEv = { type: 'lead', value: '1' };
+      if (naverReady && window.wcs && typeof window.wcs.trans === 'function') {
+        try { window.wcs.trans(nEv); } catch (e) {}
+      } else {
+        naverQueue.push(nEv);
+      }
     }
 
     return payload;
@@ -150,6 +192,6 @@
     resetCounts: function(){
       try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(RECENT_KEY); } catch (e) {}
     },
-    config: { MEASUREMENT_ID: MEASUREMENT_ID, CLARITY_ID: CLARITY_ID }
+    config: { MEASUREMENT_ID: MEASUREMENT_ID, CLARITY_ID: CLARITY_ID, NAVER_WA_ID: NAVER_WA_ID }
   };
 })();
