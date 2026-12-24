@@ -1893,13 +1893,13 @@ body.qm-lock{overflow:hidden}
 
 /* ================= 히어로 간편 콜백 (전화번호만 남기면 바로 전화) 2026-12-21 ================= */
 .hero-quick{margin-top:14px;max-width:100%;min-width:0}
-.qc-card{background:linear-gradient(150deg,#FFF7FA,#FFFFFF 60%,#FFF0F6);border:1.5px solid #FBCFE8;border-radius:18px;padding:14px 14px 12px;box-shadow:0 12px 28px rgba(233,30,99,.12)}
+.qc-card{background:linear-gradient(150deg,#FFF7FA,#FFFFFF 60%,#FFF0F6);border:2px solid #E91E63;border-radius:18px;padding:14px 14px 12px;box-shadow:0 6px 18px rgba(233,30,99,.16)}
 .qc-card[hidden]{display:none}
 .qc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:10px}
 .qc-title{font-size:15px;font-weight:800;color:#111827;letter-spacing:-.03em;line-height:1.3}
 .qc-sub{font-size:10.5px;font-weight:700;color:#BE185D;letter-spacing:-.01em}
 .qc-row{display:flex;gap:8px}
-.qc-input{flex:1 1 auto;min-width:0;height:48px;border:1.5px solid #E5E7EB;border-radius:13px;padding:0 13px;font-size:15px;font-weight:700;color:#111827;background:#FFFFFF;outline:none;font-family:inherit;letter-spacing:-.01em}
+.qc-input{flex:1 1 auto;min-width:0;height:48px;border:1.5px solid #E5B8CB;border-radius:13px;padding:0 13px;font-size:15px;font-weight:700;color:#111827;background:#FFFFFF;outline:none;font-family:inherit;letter-spacing:-.01em}
 .qc-input::placeholder{color:#9CA3AF;font-weight:600}
 .qc-input:focus{border-color:#E91E63;box-shadow:0 0 0 3px rgba(233,30,99,.14)}
 .qc-input.bad{border-color:#DC2626;background:#FFF5F7}
@@ -1922,7 +1922,7 @@ body.qm-lock{overflow:hidden}
 .qc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-top:9px;padding-top:9px;border-top:1px dashed #FBCFE8}
 .qc-detail{font-size:11.5px;font-weight:800;color:#BE185D;border-bottom:1px solid rgba(233,30,99,.35);padding-bottom:1px;white-space:nowrap}
 .qc-note{font-size:10px;font-weight:700;color:#9CA3AF}
-.qc-done{display:flex;align-items:center;gap:11px;background:linear-gradient(140deg,#FFF0F6,#FFFFFF);border:1.5px solid #FBCFE8;border-radius:18px;padding:15px 14px;box-shadow:0 12px 28px rgba(233,30,99,.12);outline:none}
+.qc-done{display:flex;align-items:center;gap:11px;background:linear-gradient(140deg,#FFF0F6,#FFFFFF);border:2px solid #E91E63;border-radius:18px;padding:15px 14px;box-shadow:0 6px 18px rgba(233,30,99,.16);outline:none}
 .qc-done[hidden]{display:none}
 .qc-done-txt{min-width:0}
 .qc-check-ic{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#FF6FA3,#E91E63);color:#fff;font-size:20px;font-weight:900}
@@ -2008,6 +2008,33 @@ body.qm-lock{overflow:hidden}
   .qc-check{margin-top:7px}
   .qc-foot{margin-top:6px;padding-top:6px}
 }
+
+/* ================= 2026-12-24 초안: 사진 보내 카톡 견적 받기 CTA (히어로 간편 콜백 옆) ================= */
+.kakao-cta{display:flex;align-items:center;gap:10px;margin-top:9px;padding:12px 14px;border-radius:16px;background:#FEE500;border:2px solid #2B2100;color:#191600;box-shadow:0 10px 22px rgba(250,225,0,.24);line-height:1.25;transition:transform .12s ease,filter .2s ease}
+.kakao-cta:active{transform:scale(.985)}
+.kakao-cta:hover{filter:brightness(.98)}
+.kakao-cta .ka-ico{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#191600;color:#FEE500;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
+.kakao-cta .ka-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kakao-cta .ka-txt b{font-size:15px;font-weight:800;letter-spacing:-.03em;color:#191600}
+.kakao-cta .ka-txt small{font-size:10.5px;font-weight:700;color:#5B4A00;letter-spacing:-.01em;line-height:1.35;word-break:keep-all}
+.kakao-cta .ka-arrow{flex:0 0 auto;font-size:17px;font-weight:800;color:#191600}
+@media (max-width:430px){
+  .kakao-cta{padding:10px 12px;gap:9px}
+  .kakao-cta .ka-ico{width:32px;height:32px;font-size:15px}
+  .kakao-cta .ka-txt b{font-size:14px}
+  .kakao-cta .ka-txt small{font-size:10px}
+}
+@media (min-width:1024px){
+  .kakao-cta{padding:13px 16px}
+  .kakao-cta .ka-txt b{font-size:clamp(15px,1.05vw,17px)}
+  .kakao-cta .ka-txt small{font-size:clamp(10.5px,.78vw,12.5px)}
+}
+@media (prefers-color-scheme:dark){
+  .kakao-cta{background:#FEE500;border-color:#2B2100;color:#191600}
+  .kakao-cta .ka-txt b{color:#191600}
+  .kakao-cta .ka-txt small{color:#5B4A00}
+}
+/* 2026-12-24 초안 v2 테두리 강조 */
 </style>
 <noscript><style>.rev{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -2107,6 +2134,12 @@ body.qm-lock{overflow:hidden}
             </div>
           </div>
         </div>
+        <!-- ============ 2026-12-24 초안: 사진 보내 카톡 견적 받기 CTA ============ -->
+        <a class="kakao-cta" href="https://pf.kakao.com/_xaQeSn" target="_blank" rel="noopener" data-analytics="hero_kakao">
+          <span class="ka-ico" aria-hidden="true">💬</span>
+          <span class="ka-txt"><b>사진 보내 카톡 견적 받기</b><small>이사 사진만 보내면 카톡으로 바로 견적 · 24시간 상담</small></span>
+          <span class="ka-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
         <div class="hero-note">24시간 연중무휴 · 대표번호 <b style="color:#E91E63">1899-2488</b> · 문자 <b style="color:#E91E63">010-3290-1773</b></div>
         <a class="hero-save" href="gs2424.vcf" type="text/vcard" aria-label="GS이사 연락처를 휴대폰 주소록에 저장">📇 연락처 저장 <span>GS이사 · 1899-2488</span></a>

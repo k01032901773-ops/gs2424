@@ -365,6 +365,97 @@ h2{font-family:'Do Hyeon','Pretendard',sans-serif;font-weight:400;font-size:clam
   .check p{font-size:12.5px}
   .rv-text{font-size:13.5px}
 }
+
+/* ================= 2026-12-24 초안: 간편 콜백 + 전화·카톡 견적 CTA ================= */
+:root{color-scheme:light only}
+html{color-scheme:light only;background-color:#FFFFFF}
+body{color:#111827;background-color:#FFFFFF}
+@media (prefers-color-scheme:dark){
+  html,body{background-color:#FFFFFF;color:#111827}
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hp-field{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+.btn-kakao{background:#FEE500;border:2px solid #2B2100;color:#191600;box-shadow:0 10px 22px rgba(250,225,0,.28);line-height:1.25;word-break:keep-all;white-space:normal;font-size:13px;padding:9px 8px}
+.hero-quick{margin-top:14px;max-width:100%;min-width:0}
+.qc-card{background:linear-gradient(150deg,#FFF7FA,#FFFFFF 60%,#FFF0F6);border:2px solid #E91E63;border-radius:18px;padding:14px 14px 12px;box-shadow:0 6px 18px rgba(233,30,99,.16);color:#111827}
+.qc-card[hidden]{display:none}
+.qc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:10px}
+.qc-title{font-size:15px;font-weight:800;color:#111827;letter-spacing:-.03em;line-height:1.3}
+.qc-sub{font-size:10.5px;font-weight:700;color:#BE185D;letter-spacing:-.01em}
+.qc-row{display:flex;gap:8px}
+.qc-input{flex:1 1 auto;min-width:0;height:48px;border:1.5px solid #E5B8CB;border-radius:13px;padding:0 13px;font-size:15px;font-weight:700;color:#111827;background:#FFFFFF;outline:none;font-family:inherit;letter-spacing:-.01em}
+.qc-input::placeholder{color:#9CA3AF;font-weight:600}
+.qc-input:focus{border-color:#E91E63;box-shadow:0 0 0 3px rgba(233,30,99,.14)}
+.qc-input.bad{border-color:#DC2626;background:#FFF5F7}
+.qc-btn{flex:0 0 auto;height:48px;padding:0 16px;border-radius:13px;border:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;color:#fff;background:linear-gradient(140deg,#FF6FA3,#EE1E6C 55%,#C9155A);box-shadow:0 10px 22px rgba(233,30,99,.32),inset 0 1px 0 rgba(255,255,255,.35);white-space:nowrap}
+.qc-btn:active{transform:scale(.975)}
+.qc-btn:disabled{opacity:.7;cursor:default}
+.qc-err{display:none;margin:6px 2px 0;font-size:11px;font-weight:700;color:#DC2626;line-height:1.4;letter-spacing:-.01em}
+.qc-err.on{display:block}
+.qc-check{display:flex;align-items:flex-start;gap:7px;margin-top:9px;font-size:11.5px;font-weight:700;color:#374151;line-height:1.45;cursor:pointer;letter-spacing:-.01em}
+.qc-check input{flex:0 0 auto;width:17px;height:17px;margin:1px 0 0;accent-color:#E91E63}
+.qc-check b{color:#E91E63}
+.qc-check.bad{color:#DC2626}
+.qc-privacy{margin-top:5px;font-size:10.5px;color:#4B5563;line-height:1.55}
+.qc-privacy summary{display:inline-block;cursor:pointer;font-weight:700;color:#9D174D;text-decoration:underline;text-underline-offset:2px;list-style:none}
+.qc-privacy summary::-webkit-details-marker{display:none}
+.qc-privacy summary::before{content:'▸ '}
+.qc-privacy[open] summary::before{content:'▾ '}
+.qc-privacy p{margin:5px 0 0;padding:8px 10px;border-radius:10px;background:#FFFFFF;border:1px solid #FCE7F0;word-break:keep-all}
+.qc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-top:9px;padding-top:9px;border-top:1px dashed #FBCFE8}
+.qc-detail{font-size:11.5px;font-weight:800;color:#BE185D;border-bottom:1px solid rgba(233,30,99,.35);padding-bottom:1px;white-space:nowrap}
+.qc-note{font-size:10px;font-weight:700;color:#6B7280}
+.qc-done{display:flex;align-items:center;gap:11px;background:linear-gradient(140deg,#FFF0F6,#FFFFFF);border:2px solid #E91E63;border-radius:18px;padding:15px 14px;box-shadow:0 6px 18px rgba(233,30,99,.16);outline:none}
+.qc-done[hidden]{display:none}
+.qc-done-txt{min-width:0}
+.qc-check-ic{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#FF6FA3,#E91E63);color:#fff;font-size:20px;font-weight:900}
+.qc-done strong{display:block;font-size:14px;font-weight:800;color:#111827;letter-spacing:-.02em;line-height:1.35}
+.qc-done span{display:block;margin-top:3px;font-size:11.5px;font-weight:700;color:#4B5563}
+.qc-done span a{color:#E91E63;font-weight:800;border-bottom:1px solid rgba(233,30,99,.4)}
+.qc-again{display:inline-block;margin-top:6px;padding:0;border:0;background:none;font-family:inherit;font-size:11px;font-weight:700;color:#6B7280;text-decoration:underline;cursor:pointer}
+.qc-fail{display:flex;align-items:flex-start;gap:11px;background:linear-gradient(140deg,#FFF5F5,#FFFFFF);border:1.5px solid #FCA5A5;border-radius:18px;padding:14px;box-shadow:0 12px 28px rgba(220,38,38,.10);outline:none}
+.qc-fail[hidden]{display:none}
+.qc-fail-ic{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#FB7185,#DC2626);color:#fff;font-size:20px;font-weight:900}
+.qc-fail-txt{min-width:0;flex:1 1 auto}
+.qc-fail strong{display:block;font-size:14px;font-weight:800;color:#991B1B;letter-spacing:-.02em;line-height:1.35}
+.qc-fail span{display:block;margin-top:3px;font-size:11.5px;font-weight:700;color:#4B5563;line-height:1.45}
+.qc-fail-btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.qc-retry{flex:1 1 110px;height:42px;padding:0 14px;border:0;border-radius:12px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;color:#fff;background:linear-gradient(140deg,#FF6FA3,#EE1E6C 55%,#C9155A);box-shadow:0 8px 18px rgba(233,30,99,.26)}
+.qc-retry:active{transform:scale(.98)}
+.qc-fail-btns .qc-call{flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 12px;margin:0;border-radius:12px;border:1.5px solid #E5E7EB;background:#FFFFFF;font-size:13px;font-weight:800;letter-spacing:-.02em;color:#111827;text-decoration:none;white-space:nowrap}
+@media (max-width:430px){
+  .qc-card{padding:13px 12px 11px}
+  .qc-title{font-size:14px}
+  .qc-row{flex-direction:column;gap:7px}
+  .qc-btn{width:100%}
+  .qc-input{height:50px;font-size:16px}
+}
+@media (min-width:720px){
+  .hero-quick{margin-top:16px}
+  .qc-card{padding:14px 16px 12px}
+  .qc-title{font-size:16px}
+  .qc-sub{font-size:11.5px}
+}
+/* 중간 CTA 카드: 카톡(노란색) */
+.cta-num.kakao{background:#FEE500;border:2px solid #2B2100;color:#191600}
+.cta-num.kakao span{color:#6B5200}
+@media (min-width:720px){
+  .cta-nums{grid-template-columns:repeat(4,1fr)}
+}
+/* 모바일 하단 고정 바: 전화 · 사진 보내 카톡 견적 받기 · 간편견적 */
+.fcta-in{grid-template-columns:1.12fr 1.3fr .82fr;gap:7px;max-width:640px}
+.fcta a{height:52px;flex-direction:column;gap:1px;line-height:1.12;font-size:13px;padding:4px 5px;text-align:center;white-space:normal;word-break:keep-all}
+.fcta .fcall b{display:flex;align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.fcta .fcall small{font-size:9px;font-weight:700;opacity:.92}
+.fcta .fkakao{background:#FEE500;color:#191600;border:2px solid #2B2100}
+.fcta .fkakao small{font-size:9.5px;font-weight:800;line-height:1.1}
+.fcta .fkakao b{font-size:13px;font-weight:800;line-height:1.15}
+.fcta .fquick{background:#fff;color:#BE185D;border:1.5px solid #F9A8D4;font-size:12px}
+@media (min-width:720px){
+  .fcta-in{grid-template-columns:1.1fr 1.25fr .85fr;max-width:620px}
+  .fcta a{height:48px}
+}
+/* 2026-12-24 초안 v2 테두리 강조 */
 </style>
 </head>
 <body>
@@ -398,7 +489,60 @@ h2{font-family:'Do Hyeon','Pretendard',sans-serif;font-weight:400;font-size:clam
     </div>
     <div class="hero-cta">
       <a class="btn btn-call" href="tel:1899-2488" data-analytics="area_hero_call">📞 1899-2488 바로 전화</a>
-      <a class="btn btn-ghost" href="https://gs2424.com/#quote">📝 1분 간편견적</a>
+      <a class="btn btn-kakao" href="https://pf.kakao.com/_xaQeSn" target="_blank" rel="noopener" data-analytics="area_hero_kakao">💬 사진 보내 카톡 견적 받기</a>
+    </div>
+    <!-- ============ 2026-12-24 초안: 간편 콜백(연락처 + 개인정보 동의 2칸) — 메인 index.html 로직·엔드포인트 그대로 재사용 ============ -->
+    <div class="hero-quick" id="quickCall">
+      <form class="qc-card" id="qcForm" novalidate>
+        <div class="qc-head">
+          <div class="qc-title">📞 전화번호만 남기면 바로 전화드려요</div>
+          <div class="qc-sub">무료 방문견적 상담 · 24시간 연중무휴</div>
+        </div>
+        <div class="qc-row">
+          <label class="sr-only" for="qcTel">전화번호</label>
+          <input class="qc-input" id="qcTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="전화번호 (예: 010-0000-0000)" aria-describedby="qcErrTel">
+          <button class="qc-btn" type="submit" id="qcSubmit">무료 방문견적 신청</button>
+        </div>
+        <p class="qc-err" id="qcErrTel" data-err="tel" role="alert">전화번호를 정확히 입력해 주세요. (예: 010-0000-0000)</p>
+        <label class="qc-check" id="qcConsentRow" for="qcConsent">
+          <input type="checkbox" id="qcConsent">
+          <span>개인정보 수집·이용에 동의합니다 <b>(필수)</b></span>
+        </label>
+        <details class="qc-privacy">
+          <summary>개인정보 수집·이용 안내 보기</summary>
+          <p>수집 항목: 전화번호 / 수집·이용 목적: 전화 상담 및 무료 방문견적 안내 / 보유 기간: 상담 완료 후 지체 없이 파기 (동의 철회 시 즉시 파기). 동의를 거부할 수 있으나 거부 시 전화 상담이 어렵습니다.</p>
+        </details>
+        <p class="qc-err" data-err="consent" role="alert">개인정보 수집·이용 동의가 필요합니다.</p>
+        <p class="qc-err" data-err="send" role="alert">전송이 안 됐습니다. 잠시 후 다시 눌러주시거나 1899-2488로 전화 주세요.</p>
+        <div class="qc-foot">
+          <a class="qc-detail" href="https://gs2424.com/#quote">상세견적 신청 →</a>
+          <span class="qc-note">전화번호는 상담 용도로만 사용합니다</span>
+        </div>
+        <input type="hidden" id="qcName" value="[간편콜백]">
+        <input type="hidden" id="qcFrom" value="[전화번호만 남김 · 무료상담]">
+        <input type="hidden" id="qcTo" value="-">
+        <input type="hidden" id="qcDate" value="빠른 전화상담 희망">
+        <input type="text" class="hp-field" id="qcWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </form>
+      <div class="qc-done" id="qcDone" role="status" aria-live="polite" tabindex="-1" hidden>
+        <div class="qc-check-ic" aria-hidden="true">✓</div>
+        <div class="qc-done-txt">
+          <strong>신청 완료! 담당자가 곧 전화드릴게요</strong>
+          <span>급하시면 <a href="tel:1899-2488">1899-2488</a>로 바로 전화 주세요.</span>
+          <button class="qc-again" type="button" id="qcAgain">다른 번호로 다시 남기기</button>
+        </div>
+      </div>
+      <div class="qc-fail" id="qcFail" role="alert" aria-live="assertive" tabindex="-1" hidden>
+        <div class="qc-fail-ic" aria-hidden="true">!</div>
+        <div class="qc-fail-txt">
+          <strong>신청이 접수되지 않았습니다</strong>
+          <span>전화번호와 입력 내용을 확인하시거나 잠시 후 다시 시도해 주세요.</span>
+          <div class="qc-fail-btns">
+            <button class="qc-retry" type="button" id="qcRetry">다시 시도</button>
+            <a class="qc-call" href="tel:1899-2488" data-analytics="area_quick_call_fallback" data-place="quick_fail">📞 1899-2488 바로 전화</a>
+          </div>
+        </div>
+      </div>
     </div>
     <p class="hero-note">24시간 연중무휴 상담 · 무료 방문견적 · 대표번호 <b>1899-2488</b></p>
   </header>
@@ -469,7 +613,8 @@ h2{font-family:'Do Hyeon','Pretendard',sans-serif;font-weight:400;font-size:clam
       <p>방문 견적은 무료입니다. 지금 연락 주시면 일정에 맞춰 찾아뵙겠습니다.<br>24시간 연중무휴 상담</p>
       <div class="cta-nums">
         <a class="cta-num primary" href="tel:1899-2488" data-analytics="area_cta_call"><span>대표번호 · 24시간</span><b>1899-2488</b></a>
-        <a class="cta-num" href="https://gs2424.com/#quote"><span>1분 간편견적</span><b>무료 방문견적 신청</b></a>
+        <a class="cta-num kakao" href="https://pf.kakao.com/_xaQeSn" target="_blank" rel="noopener" data-analytics="area_cta_kakao"><span>사진 보내 카톡 견적</span><b>카톡 상담하기</b></a>
+        <a class="cta-num" href="#quickCall"><span>1분 간편견적</span><b>전화번호만 남기기</b></a>
         <a class="cta-num" href="https://m.place.naver.com/place/1171248224/home" target="_blank" rel="noopener"><span>대전 플레이스</span><b>지도 · 리뷰 보기</b></a>
       </div>
       <div class="company">
@@ -506,11 +651,223 @@ h2{font-family:'Do Hyeon','Pretendard',sans-serif;font-weight:400;font-size:clam
   </footer>
 </div>
 
+<!-- ============ 2026-12-24 초안: 모바일 하단 고정 바 (전화 · 사진 보내 카톡 견적 받기 · 간편견적) ============ -->
 <div class="fcta" aria-label="빠른 상담">
   <div class="fcta-in">
-    <a class="fcall" href="tel:1899-2488" data-analytics="area_float_call">☎ 1899-2488 전화상담</a>
-    <a class="fquote" href="https://gs2424.com/#quote">📝 무료 방문견적</a>
+    <a class="fcall" href="tel:1899-2488" data-analytics="area_float_call"><b>☎ 1899-2488</b><small>전화상담 · 24시간</small></a>
+    <a class="fkakao" href="https://pf.kakao.com/_xaQeSn" target="_blank" rel="noopener" data-analytics="area_float_kakao" aria-label="사진 보내 카톡 견적 받기"><small>사진 보내</small><b>카톡 견적 받기</b></a>
+    <a class="fquick" id="ctaQuick" href="#quickCall" data-analytics="area_float_quick" data-quick-cta="bar"><span>📝 간편견적</span></a>
   </div>
 </div>
+<script>
+/* ================= 초안(2026-12-24): 지역 페이지 간편 콜백 — 메인 index.html 로직 그대로 재사용 ================= */
+(function(){
+  "use strict";
+
+  var box = document.getElementById('quickCall');
+  var form = document.getElementById('qcForm');
+  if (!box || !form) return;
+
+  var telEl = document.getElementById('qcTel');
+  var consentEl = document.getElementById('qcConsent');
+  var consentRow = document.getElementById('qcConsentRow');
+  var btn = document.getElementById('qcSubmit');
+  var doneEl = document.getElementById('qcDone');
+  var againEl = document.getElementById('qcAgain');
+  var nameEl = document.getElementById('qcName');
+  var fromEl = document.getElementById('qcFrom');
+  var toEl = document.getElementById('qcTo');
+  var dateEl = document.getElementById('qcDate');
+  var websiteEl = document.getElementById('qcWebsite');
+  var failEl = document.getElementById('qcFail');
+  var retryEl = document.getElementById('qcRetry');
+
+  /* 2026-12-21 P0#2: 구글 폼 no-cors 대신 Apps Script 웹앱(JSON 응답 확인)으로 전송 — 응답 시트·iwinv/솔라피 문자는 기존과 동일 */
+  var CALLBACK_URL = 'https://script.google.com/macros/s/AKfycbzk3YaYPuCNVXRUO_xhSJVGfkzA690LeeaGpImWvpIIo1FeIvR1-PPy7up93L8Yuwxf/exec';
+  var CALLBACK_TIMEOUT_MS = 20000;
+  var LABEL = {
+    name: '[간편콜백]',
+    from: '[전화번호만 남김 · 무료상담]',
+    to: '-',
+    date: '빠른 전화상담 희망'
+  };
+
+  var busy = false;
+  var sent = false;
+
+  function errFor(key, on){
+    var p = form.querySelector('.qc-err[data-err="' + key + '"]');
+    if (p) p.classList.toggle('on', !!on);
+    if (key === 'tel') telEl.classList.toggle('bad', !!on);
+    if (key === 'consent') consentRow.classList.toggle('bad', !!on);
+  }
+  function clearErrs(){
+    ['tel', 'consent', 'send'].forEach(function(k){ errFor(k, false); });
+  }
+
+  function formatTel(v){
+    var d = v.replace(/[^0-9]/g, '').slice(0, 11);
+    if (!d) return '';
+    if (d.length <= 3) return d;
+    if (d.slice(0, 2) === '02'){
+      if (d.length <= 5) return d.slice(0, 2) + '-' + d.slice(2);
+      if (d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4);
+      return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6, 10);
+    }
+    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(d.length - 4);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
+  }
+
+  /* 한국 전화번호 형식: 휴대폰(010·011·016·017·018·019) 또는 지역번호(02·031 등) */
+  function validTel(digits){
+    return /^01[016789]\d{7,8}$/.test(digits) || /^0[2-9]\d{7,9}$/.test(digits);
+  }
+
+  telEl.addEventListener('input', function(){
+    telEl.value = formatTel(telEl.value);
+    errFor('tel', false);
+  });
+  consentEl.addEventListener('change', function(){ errFor('consent', false); });
+  form.addEventListener('submit', function(e){ e.preventDefault(); send(); });
+
+  againEl.addEventListener('click', function(){
+    doneEl.hidden = true;
+    form.hidden = false;
+    sent = false;
+    busy = false;
+    btn.disabled = false;
+    btn.textContent = '무료 방문견적 신청';
+    telEl.value = '';
+    consentEl.checked = false;
+    clearErrs();
+    try { telEl.focus({preventScroll:true}); } catch (err) { telEl.focus(); }
+  });
+
+  /* 전송 실패 화면의 '다시 시도' → 입력값 유지한 채 폼으로 복귀 */
+  if (retryEl && failEl){
+    retryEl.addEventListener('click', function(){
+      failEl.hidden = true;
+      form.hidden = false;
+      busy = false;
+      btn.disabled = false;
+      btn.textContent = '무료 방문견적 신청';
+      try { telEl.focus({preventScroll:true}); } catch (err) { telEl.focus(); }
+    });
+  }
+
+  function send(){
+    if (busy || sent) return;
+
+    var telRaw = telEl.value.trim();
+    var digits = telRaw.replace(/[^0-9]/g, '');
+    var firstBad = null;
+    clearErrs();
+
+    if (!digits || !validTel(digits)){ errFor('tel', true); firstBad = telEl; }
+    if (!consentEl.checked){ errFor('consent', true); if (!firstBad) firstBad = consentEl; }
+    if (firstBad){
+      try { firstBad.focus({preventScroll:true}); } catch (err) {}
+      return;
+    }
+
+    var srcTag = (window.GSAnalytics && typeof window.GSAnalytics.getSourceTag === 'function') ? window.GSAnalytics.getSourceTag() : '';
+    var payload = {
+      name: nameEl.value || LABEL.name,
+      tel:  telRaw,
+      from: fromEl.value || LABEL.from,
+      to:   toEl.value || LABEL.to,
+      date: (dateEl.value || LABEL.date) + (srcTag ? ' ' + srcTag : ''),
+      website: websiteEl ? String(websiteEl.value || '') : ''
+    };
+
+    busy = true;
+    btn.disabled = true;
+    btn.textContent = '남기는 중…';
+    if (window.GSAnalytics) window.GSAnalytics.track('quick_callback_submit_attempt', {
+      source: 'area_quick',
+      tel_type: /^01/.test(digits) ? 'mobile' : 'landline'
+    });
+
+    function ok(data){
+      busy = false;
+      if (sent) return;
+      sent = true;
+      btn.disabled = false;
+      btn.textContent = '무료 방문견적 신청';
+      var isDup = !!(data && data.duplicate);
+      if (window.GSAnalytics) window.GSAnalytics.track('quick_callback_submit_success', {
+        source: 'area_quick',
+        sms_sent: !!(data && data.smsSent),
+        duplicate: isDup
+      });
+      form.hidden = true;
+      if (failEl) failEl.hidden = true;
+      if (doneEl){
+        var strongEl = doneEl.querySelector('.qc-done-txt strong');
+        var spanEl = doneEl.querySelector('.qc-done-txt > span');
+        if (strongEl) strongEl.textContent = isDup ? '이미 신청이 접수되어 있어요' : '신청 완료! 담당자가 곧 전화드릴게요';
+        if (spanEl) spanEl.innerHTML = isDup
+          ? '방금 전 같은 번호로 접수되었습니다. 담당자가 곧 전화드릴게요. 급하시면 <a href="tel:1899-2488">1899-2488</a>로 바로 전화 주세요.'
+          : '급하시면 <a href="tel:1899-2488">1899-2488</a>로 바로 전화 주세요.';
+      }
+      doneEl.hidden = false;
+      try { doneEl.focus({preventScroll:true}); } catch (err) {}
+    }
+    function fail(reason){
+      busy = false;
+      btn.disabled = false;
+      btn.textContent = '무료 방문견적 신청';
+      if (window.GSAnalytics) window.GSAnalytics.track('quick_callback_submit_error', {
+        source: 'area_quick',
+        reason: reason || 'error'
+      });
+      if (failEl){
+        form.hidden = true;
+        failEl.hidden = false;
+        try { failEl.focus({preventScroll:true}); } catch (err) {}
+      } else {
+        errFor('send', true);
+      }
+    }
+
+    if (!window.fetch || !window.JSON){ fail('unsupported'); return; }
+
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch (err) {} }, CALLBACK_TIMEOUT_MS) : null;
+
+    fetch(CALLBACK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res || !res.ok) { fail('http_' + (res ? res.status : 'error')); return null; }
+      return res.json().then(function(data){
+        if (data && data.ok === true) ok(data);
+        else fail((data && data.error) ? String(data.error).toLowerCase() : 'rejected');
+      }, function(){ fail('bad_json'); });
+    }).catch(function(err){
+      if (timer) clearTimeout(timer);
+      fail((err && err.name === 'AbortError') ? 'timeout' : 'network');
+    });
+  }
+
+  /* 모바일 하단 고정 바 '간편 상담' → 히어로 콜백으로 부드럽게 이동 + 전화번호 칸 포커스 */
+  var quickCta = document.getElementById('ctaQuick');
+  if (quickCta){
+    quickCta.addEventListener('click', function(e){
+      e.preventDefault();
+      if (!form.hidden){
+        try { telEl.focus({preventScroll:true}); } catch (err) { telEl.focus(); }
+      }
+      try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch (err) { box.scrollIntoView(); }
+    });
+  }
+})();
+</script>
 </body>
 </html>
