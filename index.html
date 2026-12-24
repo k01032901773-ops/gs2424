@@ -2035,6 +2035,66 @@ body.qm-lock{overflow:hidden}
   .kakao-cta .ka-txt small{color:#5B4A00}
 }
 /* 2026-12-24 초안 v2 테두리 강조 */
+
+/* ================= 2026-12-24 초안: 계산기 번호입력 잠금(리드 게이트) =================
+   - .qc-card(2px solid #E91E63) · .qc-input(1.5px solid #E5B8CB) 스타일을 그대로 사용
+   - 전송 전: 금액 ??? 잠금 + 안내문 / 전송 성공: 금액 즉시 공개 + 완료 안내 + 전화·카톡 버튼 */
+/* 결과 카드도 v2 간편콜백(.qc-card)과 같은 핫핑크 2px 테두리로 통일 */
+.calc-result{border:2px solid #E91E63;box-shadow:0 6px 18px rgba(233,30,99,.16)}
+#calcNote{color:#4B5563;font-weight:700;font-size:10.5px}
+.cg-lockbar{display:inline-flex;align-items:center;gap:5px;margin:1px 0 6px;padding:4px 10px;border-radius:999px;background:#FFF0F6;border:1.5px solid #FBCFE8;font-size:11.5px;font-weight:800;color:#BE185D;letter-spacing:-.02em;line-height:1.3}
+.cg-lockbar[hidden]{display:none}
+.cg-lockbar .cg-lock-ic{font-size:12px;line-height:1}
+.calc-result.is-unlocked .cg-lockbar{display:none}
+.calc-break .cg-break-lock{color:#9D174D;background:#FFF0F6;border:1px dashed #F3A6C6;font-weight:800}
+.cg-site{margin-top:15px}
+.cg-fields{display:grid;gap:7px}
+.cg-field{display:flex;align-items:center;gap:8px;min-width:0}
+.cg-field > span{flex:0 0 58px;font-size:11px;font-weight:800;color:#374151;letter-spacing:-.02em}
+.cg-input{height:44px;font-size:14px;border-radius:12px;padding:0 11px;min-width:0;width:100%}
+.cg-input::placeholder{font-size:12px;font-weight:600}
+.cg-date{padding-right:8px}
+.cg-form{margin-top:12px;padding-top:12px;border-top:1px dashed #FBCFE8}
+.cg-form[hidden]{display:none}
+.cg-row{display:flex;gap:8px}
+.cg-row .qc-input{height:50px;font-size:16px}
+.cg-btn{width:100%;height:52px;margin-top:10px;font-size:15px;border-radius:14px}
+.cg-btn:disabled{opacity:.7;cursor:default}
+.cg-done{margin-top:12px;padding-top:12px;border-top:1px dashed #FBCFE8}
+.cg-done[hidden]{display:none}
+.cg-done-head{display:flex;align-items:center;gap:10px}
+.cg-done-txt{min-width:0}
+.cg-done-txt strong{display:block;font-size:14.5px;font-weight:800;color:#111827;letter-spacing:-.02em;line-height:1.35}
+.cg-done-txt small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#4B5563;line-height:1.45}
+.cg-done-actions{display:grid;grid-template-columns:1.15fr 1fr;gap:8px;margin-top:11px}
+.cg-done-actions .btn{min-height:50px;border-radius:13px;font-size:13px;padding:0 8px}
+.btn-kakao{background:#FEE500;border:2px solid #2B2100;color:#191600;box-shadow:0 8px 18px rgba(250,225,0,.24);line-height:1.25;white-space:nowrap}
+@media (max-width:430px){
+  .cg-input{height:46px;font-size:16px}
+  .cg-input::placeholder{font-size:13px}
+  .cg-field > span{flex-basis:62px}
+}
+@media (max-width:340px){
+  .cg-field{flex-direction:column;align-items:stretch;gap:3px}
+  .cg-field > span{flex:0 0 auto}
+  .cg-done-actions{grid-template-columns:1fr}
+}
+@media (min-width:900px){
+  .cg-fields{gap:8px}
+  .cg-input{height:46px;font-size:14.5px}
+  .cg-field > span{flex-basis:66px;font-size:12px}
+  .cg-btn{height:56px;font-size:16px}
+  .cg-done-txt strong{font-size:clamp(15px,1.05vw,17px)}
+  .cg-done-txt small{font-size:clamp(11.5px,.85vw,13px)}
+  .cg-done-actions .btn{min-height:54px;font-size:clamp(13.5px,1vw,15px)}
+}
+@media (min-width:1200px){
+  #calcNote{font-size:11.5px}
+  .cg-btn{height:60px;font-size:clamp(15px,1.1vw,17px);border-radius:15px}
+  .cg-input{height:50px;font-size:clamp(14px,1vw,15.5px)}
+  .cg-field > span{flex-basis:72px;font-size:clamp(12px,.9vw,13.5px)}
+  .cg-done-actions .btn{min-height:60px;border-radius:15px}
+}
 </style>
 <noscript><style>.rev{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -2235,7 +2295,7 @@ body.qm-lock{overflow:hidden}
       <div>
         <div class="sec-kicker">Calculator</div>
         <h2>간편 이사비용 계산기</h2>
-        <p class="sec-desc">평수와 조건만 누르면 <b>예상 시세가 바로</b> 나옵니다. 휴대폰 인증 없이 확인하세요.</p>
+        <p class="sec-desc">조건 고르고 전화번호 입력하면 <b>예상 견적 범위가 바로 공개</b>됩니다.</p>
       </div>
     </div>
     <div class="calc">
@@ -2268,23 +2328,61 @@ body.qm-lock{overflow:hidden}
               <button class="chip" type="button" data-access="ladder" aria-pressed="false">15층 이상<small>사다리차 별도</small></button>
             </div>
           </div>
+          <div class="calc-group cg-site">
+            <div class="calc-label">현장 정보 <span>선택 입력</span></div>
+            <div class="cg-fields">
+              <label class="cg-field" for="cgFrom"><span>출발지</span><input class="qc-input cg-input" id="cgFrom" type="text" maxlength="40" autocomplete="off" placeholder="동·아파트명 (예: 관저동)"></label>
+              <label class="cg-field" for="cgTo"><span>도착지</span><input class="qc-input cg-input" id="cgTo" type="text" maxlength="40" autocomplete="off" placeholder="동·아파트명 (예: 둔산동)"></label>
+              <label class="cg-field" for="cgDate"><span>이사 예정일</span><input class="qc-input cg-input cg-date" id="cgDate" type="date" aria-label="이사 예정일 (선택)"></label>
+            </div>
+          </div>
         </div>
 
-        <div class="calc-result">
-          <div class="calc-cap"><span class="calc-live"><i></i>즉시 확인</span> · 예상 시세</div>
+        <div class="calc-result" id="calcResult">
+          <div class="calc-cap"><span class="calc-live"><i></i><span id="calcCapTxt">전화번호 입력 후 공개</span></span> · 예상 시세</div>
           <div class="calc-amount">
-            <span class="calc-num" id="cMin">120</span>
+            <span class="calc-num" id="cMin">???</span>
             <span class="calc-tilde">~</span>
-            <span class="calc-num" id="cMax">130</span>
+            <span class="calc-num" id="cMax">???</span>
             <span class="calc-unit">만원</span>
           </div>
-          <div class="calc-sub" id="cSub">5톤 가정·포장이사 · 20평대(20~28평) · 엘리베이터 있음</div>
-          <div class="calc-break" id="cList"></div>
-          <div class="calc-actions">
-            <a class="btn btn-call" href="tel:1899-2488">이 조건으로 전화상담</a>
-            <a class="btn btn-ghost" href="#quote" data-quote="calc">간편 견적</a>
+          <div class="cg-lockbar" id="cgLockbar"><span class="cg-lock-ic" aria-hidden="true">🔒</span>전화번호 입력 시 즉시 공개</div>
+          <div class="calc-sub" id="cSub">5톤 가정·포장 · 20평대(20~28평) · 엘리베이터 있음</div>
+          <div class="calc-break" id="cList"><span class="cg-break-lock">🔒 상세 내역은 전화번호 입력 후 공개</span></div>
+
+          <!-- 2026-12-24 초안: 전화번호 입력 게이트(전송 전에는 예상 금액 잠금) -->
+          <form class="cg-form" id="cgForm" novalidate>
+            <div class="cg-row">
+              <label class="sr-only" for="cgTel">휴대폰 번호 (필수)</label>
+              <input class="qc-input" id="cgTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="휴대폰 번호 (예: 010-0000-0000)" aria-describedby="cgErrTel">
+            </div>
+            <label class="qc-check" id="cgConsentRow" for="cgConsent">
+              <input type="checkbox" id="cgConsent">
+              <span>개인정보 수집·이용에 동의합니다 <b>(필수)</b></span>
+            </label>
+            <details class="qc-privacy">
+              <summary>개인정보 수집·이용 안내 보기</summary>
+              <p>수집 항목: 휴대폰 번호, 출발지·도착지, 이사 예정일(선택 입력한 경우) / 수집·이용 목적: 예상 견적 안내 및 무료 방문견적 전화 상담 / 보유 기간: 상담 완료 후 지체 없이 파기 (동의 철회 시 즉시 파기). 동의를 거부할 수 있으나 거부 시 예상 금액 확인과 전화 상담이 어렵습니다.</p>
+            </details>
+            <p class="qc-err" id="cgErrTel" data-err="tel" role="alert">휴대폰 번호를 정확히 입력해 주세요. (예: 010-0000-0000)</p>
+            <p class="qc-err" data-err="consent" role="alert">개인정보 수집·이용 동의가 필요합니다.</p>
+            <p class="qc-err" data-err="send" role="alert">전송이 안 됐습니다. 잠시 후 다시 눌러주시거나 1899-2488로 전화 주세요.</p>
+            <button class="qc-btn cg-btn" type="submit" id="cgSubmit">예상 금액 바로 보기</button>
+            <input type="text" class="hp-field" id="cgWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </form>
+
+          <div class="cg-done" id="cgDone" hidden>
+            <div class="cg-done-head">
+              <span class="qc-check-ic" aria-hidden="true">✓</span>
+              <span class="cg-done-txt"><strong>방문 견적 무료 신청 완료</strong><small>담당자가 곧 전화드려요 · 급하시면 바로 전화 주세요</small></span>
+            </div>
+            <div class="cg-done-actions">
+              <a class="btn btn-call" href="tel:1899-2488" data-analytics="calc_gate_call">📞 1899-2488 전화상담</a>
+              <a class="btn btn-kakao" href="https://pf.kakao.com/_xaQeSn" target="_blank" rel="noopener" data-analytics="calc_gate_kakao">💬 카톡 사진 견적</a>
+            </div>
           </div>
-          <div class="calc-note">휴대폰 인증 없이 바로 보여드립니다 · 실제 금액은 무료 방문견적에서 확정</div>
+
+          <div class="calc-note" id="calcNote">실제 금액은 무료 방문견적에서 확정 · 입력한 번호는 상담 용도로만 사용합니다</div>
         </div>
       </div>
     </div>
@@ -3303,7 +3401,10 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   var cList = document.getElementById('cList');
   if (!cMin || !cMax) return;
 
-  var state = { type: 'home', size: 1, access: 'elevator' };
+  var state = { type: 'home', size: 1, access: 'elevator', unlocked: false };
+  var calcResult = document.getElementById('calcResult');
+  var calcCapTxt = document.getElementById('calcCapTxt');
+  var LOCKED_BREAK = '<span class="cg-break-lock">🔒 상세 내역은 전화번호 입력 후 공개</span>';
 
   function animateNum(node, to){
     var from = parseInt(node.textContent, 10) || 0;
@@ -3325,10 +3426,17 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
 
   function renderCalc(){
     var r = calcRange();
-    animateNum(cMin, r.min);
-    animateNum(cMax, r.max);
     var sub = CAL.ton[state.type] + ' ' + CAL.label[state.type] + ' · ' + CAL.sizes[state.size] + ' · ' + CAL.access[state.access];
     cSub.textContent = sub;
+    /* 2026-12-24 초안: 전화번호 입력 전에는 실제 금액·상세 내역을 화면(DOM)에 내보내지 않는다 */
+    if (!state.unlocked){
+      cMin.textContent = '???';
+      cMax.textContent = '???';
+      cList.innerHTML = LOCKED_BREAK;
+      return;
+    }
+    animateNum(cMin, r.min);
+    animateNum(cMax, r.max);
     var chips = [
       '<span>기본 운반·포장 ' + r.base[0] + '~' + r.base[1] + '만</span>'
     ];
@@ -3341,6 +3449,15 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     }
     chips.push('<span>주말·손없는날 +10~20% 상담</span>');
     cList.innerHTML = chips.join('');
+  }
+
+  /* 전화번호 제출 성공 시 잠금 해제 → 현재 조건의 예상 금액 범위를 크게 공개 */
+  function unlockCalc(){
+    if (state.unlocked) return;
+    state.unlocked = true;
+    if (calcResult) calcResult.classList.add('is-unlocked');
+    if (calcCapTxt) calcCapTxt.textContent = '즉시 확인';
+    renderCalc();
   }
 
   function syncChips(){
@@ -3379,6 +3496,24 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   document.querySelectorAll('.svc').forEach(function(b){
     b.addEventListener('click', function(){ setType(b.getAttribute('data-type'), true); });
   });
+
+  /* 계산기 번호입력 게이트 스크립트가 현재 조건·금액과 잠금 해제를 읽을 수 있게 공개 */
+  window.GSCalc = {
+    isUnlocked: function(){ return state.unlocked; },
+    unlock: unlockCalc,
+    summary: function(){
+      var r = calcRange();
+      return {
+        type: state.type,
+        tonLabel: CAL.ton[state.type],
+        sizeLabel: CAL.sizes[state.size],
+        accessLabel: CAL.access[state.access],
+        min: r.min,
+        max: r.max,
+        condText: CAL.ton[state.type] + ' ' + CAL.label[state.type] + '이사 / ' + CAL.sizes[state.size] + ' / ' + CAL.access[state.access]
+      };
+    }
+  };
   syncChips();
   renderCalc();
 
@@ -3746,6 +3881,183 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
       }
       try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       catch (err) { box.scrollIntoView(); }
+    });
+  }
+})();
+</script>
+<script>
+/* ================= 2026-12-24 초안: 계산기 번호입력 잠금(리드 게이트) =================
+   - '예상 금액 바로 보기' 클릭: 휴대폰 번호 형식 검증 → 개인정보 동의 체크 확인 → busy || sent 중복 제출 방지
+   - 기존 간편콜백과 같은 Apps Script 웹앱(CALLBACK_URL)으로 전송. name='[계산기견적]', date 메모에 선택 조건·출발/도착/예정일·[유입: ...]
+   - 응답 {ok:true} 확인 후에만 잠금을 풀고 계산된 예상 금액 범위를 공개 */
+(function(){
+  "use strict";
+
+  var form = document.getElementById('cgForm');
+  if (!form || !window.GSCalc) return;
+
+  var telEl = document.getElementById('cgTel');
+  var consentEl = document.getElementById('cgConsent');
+  var consentRow = document.getElementById('cgConsentRow');
+  var btn = document.getElementById('cgSubmit');
+  var doneEl = document.getElementById('cgDone');
+  var fromEl = document.getElementById('cgFrom');
+  var toEl = document.getElementById('cgTo');
+  var dateEl = document.getElementById('cgDate');
+  var websiteEl = document.getElementById('cgWebsite');
+
+  /* 기존 히어로 간편콜백·상세 간편견적 모달과 동일한 엔드포인트(응답 시트·iwinv/솔라피 문자는 기존과 동일) */
+  var CALLBACK_URL = 'https://script.google.com/macros/s/AKfycbzk3YaYPuCNVXRUO_xhSJVGfkzA690LeeaGpImWvpIIo1FeIvR1-PPy7up93L8Yuwxf/exec';
+  var CALLBACK_TIMEOUT_MS = 20000;
+  var NAME_LABEL = '[계산기견적]';
+  var BTN_TEXT = '예상 금액 바로 보기';
+
+  var busy = false;
+  var sent = false;
+
+  function errFor(key, on){
+    var p = form.querySelector('.qc-err[data-err="' + key + '"]');
+    if (p) p.classList.toggle('on', !!on);
+    if (key === 'tel') telEl.classList.toggle('bad', !!on);
+    if (key === 'consent') consentRow.classList.toggle('bad', !!on);
+  }
+  function clearErrs(){
+    ['tel', 'consent', 'send'].forEach(function(k){ errFor(k, false); });
+  }
+
+  function formatTel(v){
+    var d = v.replace(/[^0-9]/g, '').slice(0, 11);
+    if (!d) return '';
+    if (d.length <= 3) return d;
+    if (d.slice(0, 2) === '02'){
+      if (d.length <= 5) return d.slice(0, 2) + '-' + d.slice(2);
+      if (d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4);
+      return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6, 10);
+    }
+    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(d.length - 4);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
+  }
+
+  /* 휴대폰(010·011·016·017·018·019) 우선, 지역번호도 허용 — 기존 간편콜백과 같은 기준 */
+  function validTel(digits){
+    return /^01[016789]\d{7,8}$/.test(digits) || /^0[2-9]\d{7,9}$/.test(digits);
+  }
+
+  function prettyDate(v){
+    var d = new Date(v + 'T00:00:00');
+    if (isNaN(d.getTime())) return v;
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + wd + ')';
+  }
+
+  telEl.addEventListener('input', function(){
+    telEl.value = formatTel(telEl.value);
+    errFor('tel', false);
+  });
+  consentEl.addEventListener('change', function(){ errFor('consent', false); });
+  form.addEventListener('submit', function(e){ e.preventDefault(); send(); });
+
+  /* 이사 예정일은 오늘부터 고를 수 있게 */
+  if (dateEl){
+    var now = new Date();
+    var iso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    dateEl.setAttribute('min', iso);
+  }
+
+  function send(){
+    if (busy || sent) return;
+    if (window.GSCalc.isUnlocked()) return;
+
+    var telRaw = telEl.value.trim();
+    var digits = telRaw.replace(/[^0-9]/g, '');
+    var firstBad = null;
+    clearErrs();
+
+    if (!digits || !validTel(digits)){ errFor('tel', true); firstBad = telEl; }
+    if (!consentEl.checked){ errFor('consent', true); if (!firstBad) firstBad = consentEl; }
+    if (firstBad){
+      try { firstBad.focus({preventScroll:true}); } catch (err) { firstBad.focus(); }
+      return;
+    }
+
+    var sum = window.GSCalc.summary();
+    var fromTxt = fromEl ? fromEl.value.trim() : '';
+    var toTxt = toEl ? toEl.value.trim() : '';
+    var dateTxt = (dateEl && dateEl.value) ? prettyDate(dateEl.value) : '미정';
+    var srcTag = (window.GSAnalytics && typeof window.GSAnalytics.getSourceTag === 'function') ? window.GSAnalytics.getSourceTag() : '';
+
+    var payload = {
+      name: NAME_LABEL,
+      tel: telRaw,
+      from: NAME_LABEL + ' ' + (fromTxt || '출발지 미입력'),
+      to: toTxt || '-',
+      date: NAME_LABEL + ' ' + sum.condText + ' / 예상 ' + sum.min + '~' + sum.max + '만원 / 출발: ' + (fromTxt || '미입력') + ' / 도착: ' + (toTxt || '미입력') + ' / 이사 예정일: ' + dateTxt + (srcTag ? ' / ' + srcTag : ''),
+      website: websiteEl ? String(websiteEl.value || '') : ''
+    };
+
+    busy = true;
+    btn.disabled = true;
+    btn.textContent = '확인 중…';
+    if (window.GSAnalytics) window.GSAnalytics.track('quick_callback_submit_attempt', {
+      source: 'calc_gate',
+      type: sum.type,
+      tel_type: /^01/.test(digits) ? 'mobile' : 'landline'
+    });
+
+    function ok(data){
+      busy = false;
+      if (sent) return;
+      sent = true;
+      btn.disabled = false;
+      btn.textContent = BTN_TEXT;
+      if (window.GSAnalytics) window.GSAnalytics.track('quick_callback_submit_success', {
+        source: 'calc_gate',
+        type: sum.type,
+        sms_sent: !!(data && data.smsSent),
+        duplicate: !!(data && data.duplicate)
+      });
+      form.hidden = true;
+      window.GSCalc.unlock();
+      if (doneEl){
+        doneEl.hidden = false;
+        doneEl.setAttribute('tabindex', '-1');
+        try { doneEl.focus({preventScroll:true}); } catch (err) {}
+      }
+    }
+    function fail(reason){
+      busy = false;
+      btn.disabled = false;
+      btn.textContent = BTN_TEXT;
+      if (window.GSAnalytics) window.GSAnalytics.track('quick_callback_submit_error', {
+        source: 'calc_gate',
+        type: sum.type,
+        reason: reason || 'error'
+      });
+      errFor('send', true);
+    }
+
+    if (!window.fetch || !window.JSON){ fail('unsupported'); return; }
+
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch (err) {} }, CALLBACK_TIMEOUT_MS) : null;
+
+    fetch(CALLBACK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res || !res.ok) { fail('http_' + (res ? res.status : 'error')); return null; }
+      return res.json().then(function(data){
+        if (data && data.ok === true) ok(data);
+        else fail((data && data.error) ? String(data.error).toLowerCase() : 'rejected');
+      }, function(){ fail('bad_json'); });
+    }).catch(function(err){
+      if (timer) clearTimeout(timer);
+      fail((err && err.name === 'AbortError') ? 'timeout' : 'network');
     });
   }
 })();

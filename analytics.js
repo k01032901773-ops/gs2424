@@ -110,6 +110,107 @@
     return '[유입: ' + parts.join(' / ').slice(0, 120) + ']';
   }
 
+  /* ================= 2026-12-24 부정클릭(광고 반복클릭) 감시 비콘 =================
+     - 광고 유입(네이버 파워링크 등)으로 판단되는 방문(URL 파라미터)에서만 동작합니다.
+     - 서버(iwinv sms.gs2424.com/api/ad-visit)가 요청자의 실제 IP를 읽어 JSONL로 기록하고,
+       같은 IP가 24시간 내 광고클릭 3회 이상 & 견적 0건이면 노출제한 후보 IP로 보고합니다.
+     - 화면 동작에는 전혀 관여하지 않는 비동기 전송입니다. */
+  var FRAUD_ENDPOINT = 'https://sms.gs2424.com/api/ad-visit';
+  var FRAUD_KEY = 'gs2424_fraud_v1';
+  var FRAUD_AD_KEYS = ['n_media','n_keyword','n_ad','n_rank','n_query','utm_source','utm_medium','utm_campaign','NaPm'];
+
+  function fraudRead(){
+    try { return JSON.parse(sessionStorage.getItem(FRAUD_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function fraudWrite(v){
+    try { sessionStorage.setItem(FRAUD_KEY, JSON.stringify(v)); } catch (e) {}
+  }
+  function fraudNewVid(){
+    var s = '';
+    try {
+      var c = window.crypto || window.msCrypto;
+      if (c && c.getRandomValues){
+        var a = new Uint8Array(12);
+        c.getRandomValues(a);
+        for (var i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2);
+      }
+    } catch (e) {}
+    if (!s) s = Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+    return 'v' + s;
+  }
+
+  var fraud = null;
+  try {
+    var sp2 = new URLSearchParams(location.search || '');
+    var adKeys = [], kw = '';
+    for (var ai = 0; ai < FRAUD_AD_KEYS.length; ai++){
+      var k = FRAUD_AD_KEYS[ai], val = sp2.get(k);
+      if (val !== null && String(val).trim() !== ''){ adKeys.push(k); if (!kw) kw = String(val).trim().slice(0, 60); }
+    }
+    var kq = sp2.get('n_keyword') || sp2.get('utm_term') || '';
+    if (kq) kw = String(kq).trim().slice(0, 60);
+    var saved = fraudRead();
+    var nowMs = Date.now();
+    if (adKeys.length){
+      fraud = { vid: fraudNewVid(), t0: nowMs, ad: true, kw: kw, submitted: false, interacted: false };
+      fraudWrite(fraud);
+    } else if (saved && saved.ad && saved.vid && (nowMs - (saved.t0 || 0) < 30 * 60 * 1000)){
+      fraud = saved;
+      fraud.submitted = !!saved.submitted;
+      fraud.interacted = !!saved.interacted;
+    }
+  } catch (e) { fraud = null; }
+
+  function fraudPayload(stayMs){
+    return {
+      vid: fraud.vid,
+      url: String(location.href || '').slice(0, 500),
+      ref: String(document.referrer || '').slice(0, 280),
+      ts: Date.now(),
+      stay_ms: Math.max(0, Math.min(43200000, Math.round(stayMs || 0))),
+      interacted: !!fraud.interacted,
+      submitted_quote: !!fraud.submitted,
+      kw: fraud.kw || '',
+      page: String(location.pathname || '/').slice(0, 150)
+    };
+  }
+  function fraudSend(stayMs, useBeacon){
+    if (!fraud) return;
+    try {
+      var body = JSON.stringify(fraudPayload(stayMs));
+      if (useBeacon && navigator.sendBeacon){
+        var blob = new Blob([body], { type: 'text/plain;charset=utf-8' });
+        if (navigator.sendBeacon(FRAUD_ENDPOINT, blob)) return;
+      }
+      if (window.fetch){
+        fetch(FRAUD_ENDPOINT, {
+          method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body
+        }).catch(function(){});
+      }
+    } catch (e) {}
+  }
+  function fraudStay(){ return fraud ? (Date.now() - (fraud.t0 || Date.now())) : 0; }
+
+  if (fraud){
+    /* 1) 진입 비콘: 렌더링을 막지 않도록 잠시 뒤 전송 */
+    setTimeout(function(){ fraudSend(0, false); }, 1200);
+    /* 2) 상호작용 표시 */
+    var markInteract = function(){
+      if (!fraud || fraud.interacted) return;
+      fraud.interacted = true; fraudWrite(fraud);
+    };
+    ['scroll','keydown','touchstart','pointerdown','mousedown'].forEach(function(ev){
+      try { window.addEventListener(ev, markInteract, { passive: true, once: true }); } catch (e) { window.addEventListener(ev, markInteract); }
+    });
+    /* 3) 페이지를 떠날 때 체류시간 최종 전송 */
+    var sendFinal = function(){ if (fraud) fraudSend(fraudStay(), true); };
+    try {
+      window.addEventListener('pagehide', sendFinal);
+      document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') sendFinal(); });
+    } catch (e) {}
+  }
+
   window.dataLayer = window.dataLayer || [];
   function gtag(){ window.dataLayer.push(arguments); }
   if (!window.gtag) window.gtag = gtag;
@@ -221,6 +322,11 @@
     if (gaReady) window.gtag('event', name, params);
     if (clarityReady && typeof window.clarity === 'function') {
       try { window.clarity('set', 'gs_last_event', name); } catch (e) {}
+    }
+    /* 부정클릭 감시: 견적 접수 성공 → 같은 광고 방문(vid)에 '견적 1건' 표시 */
+    if (fraud && (name === 'quick_callback_submit_success' || name === 'detail_quote_submit_success')) {
+      fraud.submitted = true; fraud.interacted = true; fraudWrite(fraud);
+      fraudSend(fraudStay(), true);
     }
     if (NAVER_WA_ID && (name === 'phone_click' || name === 'quick_callback_submit_success' || name === 'detail_quote_submit_success')) {
       var nEv = { type: 'lead', value: '1' };
