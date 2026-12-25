@@ -383,6 +383,8 @@ body{color:#111827;background-color:#FFFFFF}
 .qc-title{font-size:15px;font-weight:800;color:#111827;letter-spacing:-.03em;line-height:1.3}
 .qc-sub{font-size:10.5px;font-weight:700;color:#BE185D;letter-spacing:-.01em}
 .qc-row{display:flex;gap:8px}
+.qc-safe{display:flex;align-items:flex-start;gap:5px;margin:0 0 8px;font-size:11px;font-weight:800;color:#9D174D;line-height:1.45;letter-spacing:-.02em;word-break:keep-all}
+.qc-safe::before{content:'🔒';flex:0 0 auto;line-height:1.45}
 .qc-input{flex:1 1 auto;min-width:0;height:48px;border:1.5px solid #E5B8CB;border-radius:13px;padding:0 13px;font-size:15px;font-weight:700;color:#111827;background:#FFFFFF;outline:none;font-family:inherit;letter-spacing:-.01em}
 .qc-input::placeholder{color:#9CA3AF;font-weight:600}
 .qc-input:focus{border-color:#E91E63;box-shadow:0 0 0 3px rgba(233,30,99,.14)}
@@ -498,6 +500,7 @@ body{color:#111827;background-color:#FFFFFF}
           <div class="qc-title">📞 전화번호만 남기면 바로 전화드려요</div>
           <div class="qc-sub">무료 방문견적 상담 · 24시간 연중무휴</div>
         </div>
+        <p class="qc-safe">GS이사 직영 1곳만 상담 · 제3자 번호 공유 없음 · 정식 허가/적재물 보험</p>
         <div class="qc-row">
           <label class="sr-only" for="qcTel">전화번호</label>
           <input class="qc-input" id="qcTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="전화번호 (예: 010-0000-0000)" aria-describedby="qcErrTel">

@@ -1899,6 +1899,8 @@ body.qm-lock{overflow:hidden}
 .qc-title{font-size:15px;font-weight:800;color:#111827;letter-spacing:-.03em;line-height:1.3}
 .qc-sub{font-size:10.5px;font-weight:700;color:#BE185D;letter-spacing:-.01em}
 .qc-row{display:flex;gap:8px}
+.qc-safe{display:flex;align-items:flex-start;gap:5px;margin:0 0 8px;font-size:11px;font-weight:800;color:#9D174D;line-height:1.45;letter-spacing:-.02em;word-break:keep-all}
+.qc-safe::before{content:'🔒';flex:0 0 auto;line-height:1.45}
 .qc-input{flex:1 1 auto;min-width:0;height:48px;border:1.5px solid #E5B8CB;border-radius:13px;padding:0 13px;font-size:15px;font-weight:700;color:#111827;background:#FFFFFF;outline:none;font-family:inherit;letter-spacing:-.01em}
 .qc-input::placeholder{color:#9CA3AF;font-weight:600}
 .qc-input:focus{border-color:#E91E63;box-shadow:0 0 0 3px rgba(233,30,99,.14)}
@@ -2149,6 +2151,7 @@ body.qm-lock{overflow:hidden}
             <div class="qc-title">📞 전화번호만 남기면 바로 전화드려요</div>
             <div class="qc-sub">무료 방문견적 상담 · 24시간 연중무휴</div>
           </div>
+          <p class="qc-safe">GS이사 직영 1곳만 상담 · 제3자 번호 공유 없음 · 정식 허가/적재물 보험</p>
           <div class="qc-row">
             <label class="sr-only" for="qcTel">전화번호</label>
             <input class="qc-input" id="qcTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="전화번호 (예: 010-0000-0000)" aria-describedby="qcErrTel">
@@ -2352,6 +2355,7 @@ body.qm-lock{overflow:hidden}
 
           <!-- 2026-12-24 초안: 전화번호 입력 게이트(전송 전에는 예상 금액 잠금) -->
           <form class="cg-form" id="cgForm" novalidate>
+            <p class="qc-safe">GS이사 직영 1곳만 상담 · 제3자 번호 공유 없음 · 정식 허가/적재물 보험</p>
             <div class="cg-row">
               <label class="sr-only" for="cgTel">휴대폰 번호 (필수)</label>
               <input class="qc-input" id="cgTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="휴대폰 번호 (예: 010-0000-0000)" aria-describedby="cgErrTel">
@@ -3503,6 +3507,8 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     unlock: unlockCalc,
     summary: function(){
       var r = calcRange();
+      var typeLabel = CAL.label[state.type];
+      if (typeLabel.slice(-2) !== '이사') typeLabel += '이사';
       return {
         type: state.type,
         tonLabel: CAL.ton[state.type],
@@ -3510,7 +3516,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
         accessLabel: CAL.access[state.access],
         min: r.min,
         max: r.max,
-        condText: CAL.ton[state.type] + ' ' + CAL.label[state.type] + '이사 / ' + CAL.sizes[state.size] + ' / ' + CAL.access[state.access]
+        condText: CAL.ton[state.type] + ' ' + typeLabel + ' / ' + CAL.sizes[state.size] + ' / ' + CAL.access[state.access]
       };
     }
   };
