@@ -97,6 +97,21 @@
   }
   var ATTR = detectAttribution();
 
+  /* 2026-12-25: 실제 첫 접속 페이지 경로(landing_path)를 `page:/storage/` 형태로 꼬리표 끝에 붙입니다.
+     - 예) [유입: google_organic / page:/storage/]
+     - 예) [유입: naver / cpc / powerlink_daejeon / page:/area/seo-gu/]
+     - 예) [유입: direct / page:/]
+     기존 UTM·direct·검색유입 꼬리표 앞부분은 그대로 유지합니다. */
+  function landingPathOf(a){
+    var lp = (a && typeof a.landing_path === 'string') ? a.landing_path : '';
+    if (!lp) { try { lp = location.pathname || '/'; } catch (e) { lp = ''; } }
+    lp = String(lp || '').split('?')[0].split('#')[0];
+    if (!lp) return '';
+    if (lp.charAt(0) !== '/') lp = '/' + lp;
+    lp = lp.replace(/\/index\.html?$/i, '/');
+    return lp.slice(0, 80);
+  }
+
   function getSourceTag(){
     var a = readAttr() || ATTR;
     if (!a) return '';
@@ -107,7 +122,15 @@
     if (a.utm_term) parts.push('kw:' + a.utm_term);
     if (a.n_rank) parts.push('r:' + a.n_rank);
     if (!parts.length) return '';
-    return '[유입: ' + parts.join(' / ').slice(0, 120) + ']';
+    var core = parts.join(' / ').slice(0, 120);
+    var lp = landingPathOf(a);
+    if (!lp) return '[유입: ' + core + ']';
+    var pagePart = 'page:' + lp;
+    /* 전체 120자 제한 안에서 page 꼬리표는 잘리지 않게 앞부분만 줄입니다. */
+    var maxCore = 120 - pagePart.length - 3; /* ' / ' */
+    if (maxCore < 1) maxCore = 1;
+    if (core.length > maxCore) core = core.slice(0, maxCore);
+    return '[유입: ' + (core + ' / ' + pagePart).slice(0, 120) + ']';
   }
 
   /* ================= 2026-12-24 부정클릭(광고 반복클릭) 감시 비콘 =================
