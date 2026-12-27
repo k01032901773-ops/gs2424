@@ -2048,6 +2048,9 @@ body.qm-lock{overflow:hidden}
 .cg-lockbar[hidden]{display:none}
 .cg-lockbar .cg-lock-ic{font-size:12px;line-height:1}
 .calc-result.is-unlocked .cg-lockbar{display:none}
+.calc-result.is-long-distance .calc-amount{min-height:auto;align-items:baseline;flex-wrap:wrap;margin:8px 0 6px}
+.calc-result.is-long-distance .calc-num{font-family:'Pretendard',sans-serif;font-size:clamp(20px,4.8vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.calc-result.is-long-distance .calc-tilde,.calc-result.is-long-distance .calc-unit,.calc-result.is-long-distance #cMax{display:none}
 .calc-break .cg-break-lock{color:#9D174D;background:#FFF0F6;border:1px dashed #F3A6C6;font-weight:800}
 .cg-site{margin-top:15px}
 .cg-fields{display:grid;gap:7px}
@@ -3410,6 +3413,15 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   var calcResult = document.getElementById('calcResult');
   var calcCapTxt = document.getElementById('calcCapTxt');
   var LOCKED_BREAK = '<span class="cg-break-lock">🔒 상세 내역은 전화번호 입력 후 공개</span>';
+  var cgFromEl = document.getElementById('cgFrom');
+  var cgToEl = document.getElementById('cgTo');
+  var OUTSIDE_REGION_RE = /서울|부산|대구|인천|광주|울산|제주|경기|강원|충북|충청북|충남(?!대|대학교)|충청남|전북|전라북|전남|전라남|경북|경상북|경남|경상남|기타\s*지역|타\s*지역|수원|성남|용인|고양|화성|부천|안산|안양|남양주|평택|시흥|파주|의정부|김포|광명|군포|하남|오산|이천|양주|구리|안성|포천|의왕|여주|동두천|과천|분당|판교|일산|동탄|천안|아산|서산|당진|홍성|보령|태안|논산|공주|부여|서천|청양|금산|청주|충주|제천|음성|진천|괴산|옥천|영동|증평|단양|전주|익산|군산|정읍|남원|김제|목포|여수|순천|나주|광양|포항|경주|구미|경산|안동|김천|영주|영천|문경|창원|김해|진주|양산|거제|통영|사천|밀양|춘천|원주|강릉|속초|동해|태백|삼척|서귀포/;
+
+  function isLongDistance(){
+    var f = cgFromEl ? cgFromEl.value.trim() : '';
+    var t = cgToEl ? cgToEl.value.trim() : '';
+    return OUTSIDE_REGION_RE.test(f) || OUTSIDE_REGION_RE.test(t);
+  }
 
   function animateNum(node, to){
     var from = parseInt(node.textContent, 10) || 0;
@@ -3435,11 +3447,26 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     cSub.textContent = sub;
     /* 2026-12-24 초안: 전화번호 입력 전에는 실제 금액·상세 내역을 화면(DOM)에 내보내지 않는다 */
     if (!state.unlocked){
+      if (calcResult) calcResult.classList.remove('is-long-distance');
       cMin.textContent = '???';
       cMax.textContent = '???';
       cList.innerHTML = LOCKED_BREAK;
       return;
     }
+    var longDist = isLongDistance();
+    if (calcResult) calcResult.classList.toggle('is-long-distance', longDist);
+    if (longDist){
+      if (calcCapTxt) calcCapTxt.textContent = '별도 안내';
+      cMin.textContent = '장거리 이사 · 거리별 별도 안내';
+      cMax.textContent = '';
+      cList.innerHTML = [
+        '<span class="hi">대전·세종·계룡 외 지역</span>',
+        '<span>거리·물량 확인 후 안내</span>',
+        '<span>무료 방문·전화 견적</span>'
+      ].join('');
+      return;
+    }
+    if (calcCapTxt) calcCapTxt.textContent = '즉시 확인';
     animateNum(cMin, r.min);
     animateNum(cMax, r.max);
     var chips = [
@@ -3517,6 +3544,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
         accessLabel: CAL.access[state.access],
         min: r.min,
         max: r.max,
+        longDistance: isLongDistance(),
         condText: CAL.ton[state.type] + ' ' + typeLabel + ' / ' + CAL.sizes[state.size] + ' / ' + CAL.access[state.access]
       };
     }
@@ -3994,12 +4022,13 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     var dateTxt = (dateEl && dateEl.value) ? prettyDate(dateEl.value) : '미정';
     var srcTag = (window.GSAnalytics && typeof window.GSAnalytics.getSourceTag === 'function') ? window.GSAnalytics.getSourceTag() : '';
 
+    var priceSummary = sum.longDistance ? '장거리 이사 · 거리별 별도 안내' : ('예상 ' + sum.min + '~' + sum.max + '만원');
     var payload = {
       name: NAME_LABEL,
       tel: telRaw,
       from: NAME_LABEL + ' ' + (fromTxt || '출발지 미입력'),
       to: toTxt || '-',
-      date: NAME_LABEL + ' ' + sum.condText + ' / 예상 ' + sum.min + '~' + sum.max + '만원 / 출발: ' + (fromTxt || '미입력') + ' / 도착: ' + (toTxt || '미입력') + ' / 이사 예정일: ' + dateTxt + (srcTag ? ' / ' + srcTag : ''),
+      date: NAME_LABEL + ' ' + sum.condText + ' / ' + priceSummary + ' / 출발: ' + (fromTxt || '미입력') + ' / 도착: ' + (toTxt || '미입력') + ' / 이사 예정일: ' + dateTxt + (srcTag ? ' / ' + srcTag : ''),
       website: websiteEl ? String(websiteEl.value || '') : ''
     };
 
