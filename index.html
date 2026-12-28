@@ -1974,13 +1974,13 @@ body.qm-lock{overflow:hidden}
 }
 
 /* ================= 모바일 하단 고정 바 v2 (2026-12-21) ================= */
-.cta-inner{grid-template-columns:1.5fr 1.05fr .92fr .92fr}
+.cta-inner{grid-template-columns:1.6fr 1fr 1fr}
 .cta-inner .btn-ghost b{font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#111827}
 .cta-inner .btn-ghost small{font-size:8.5px;font-weight:700;color:#6B7280;letter-spacing:-.02em;white-space:nowrap}
 .cta-inner .btn-ghost.subtle{background:#FFFFFF;border-color:#E5E7EB;color:#6B7280;font-size:11px;font-weight:700}
 .cta-inner .btn-ghost.alt{font-size:11.5px}
 @media (max-width:400px){
-  .cta-inner{grid-template-columns:1.42fr 1.02fr .9fr .86fr;gap:5px}
+  .cta-inner{grid-template-columns:1.55fr 1fr 1fr;gap:5px}
   .cta-inner .btn{padding:0 3px}
   .cta-inner .btn-call .call-num{font-size:14.5px;gap:4px}
   .cta-inner .btn-call small{font-size:8px}
@@ -2003,12 +2003,26 @@ body.qm-lock{overflow:hidden}
   .hero-copy > .hero-trust{order:5}
   .hero-copy > .hero-note{order:6}
   .hero-copy > .hero-save{order:7;align-self:flex-start}
+  .hero-copy > .hero-facts{order:8}
   h1 .h1-line{margin-top:4px;font-size:clamp(17px,5.1vw,30px)}
   .hero-quick{margin-top:8px}
   .qc-card{padding:11px 12px 10px}
   .qc-head{margin-bottom:7px}
   .qc-check{margin-top:7px}
   .qc-foot{margin-top:6px;padding-top:6px}
+}
+
+/* ================= 2026-12-29 모바일 첫 화면 간소화 (상단 한 줄 · 견적 칸 · 카톡 버튼 · 신뢰 한 줄) ================= */
+.topbar .brand-txt{display:flex;align-items:baseline;gap:5px;flex-wrap:nowrap;white-space:nowrap;min-width:0}
+.topbar .brand-name{font-family:'Do Hyeon','Pretendard',sans-serif;font-size:19px;line-height:1.15;letter-spacing:-.3px;white-space:nowrap}
+.topbar .brand-tag{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;font-size:13px;font-weight:800;color:#374151;letter-spacing:-.03em;white-space:nowrap}
+.hero-facts{margin:12px 0 0;text-align:center;font-size:12px;font-weight:800;color:#4B5563;letter-spacing:-.02em;line-height:1.5;word-break:keep-all;max-width:100%}
+@media (max-width:899px){
+  .hero-quick{margin-top:2px}
+  .hero-facts{margin-top:9px;font-size:11.5px;padding:0 2px}
+  .kakao-cta{margin-top:8px}
+  .qc-head{margin-bottom:7px}
+  .qc-title{font-size:14.5px}
 }
 
 /* ================= 2026-12-24 초안: 사진 보내 카톡 견적 받기 CTA (히어로 간편 콜백 옆) ================= */
@@ -2106,55 +2120,28 @@ body.qm-lock{overflow:hidden}
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand">
+    <h1 class="brand">
       <img class="brand-mark brand-house" src="/logo-house.png?v=20261209" alt="GS이사 로고" width="44" height="44">
-      <div class="brand-txt">
-        <div class="brand-name">GS이사 <span style="font-size:11px;color:#6B7280;font-weight:700">지에스이사</span></div>
-        <div class="brand-sub">대전 · 세종 포장이사 · 보관이사</div>
-      </div>
-    </div>
+      <span class="brand-txt">
+        <span class="brand-name">GS이사</span>
+        <span class="brand-tag">· 대전·세종 포장이사</span>
+      </span>
+    </h1>
     <div class="top-actions">
       <a class="head-call" href="tel:1899-2488">☎ 1899-2488</a>
-      <div class="region-chip"><i></i>24시간 상담</div>
     </div>
   </div>
-
-  <nav class="qnav" aria-label="페이지 바로가기">
-    <div class="qnav-inner">
-      <a class="hot" href="#calc">비용계산기</a>
-      <a href="#zero">추가요금 0원</a>
-      <a href="#service">이사 종류</a>
-      <a href="#goodday">손없는날</a>
-      <a href="#area">지역별 안내</a>
-      <a href="#review">고객 후기</a>
-      <a href="#price">기준 요금</a>
-      <a href="#contact">상담 문의</a>
-      <a href="#faq">자주 묻는 질문</a>
-    </div>
-  </nav>
-
 
   <header class="hero-grid">
     <div class="hero-left">
       <div class="hero-copy">
-        <div class="eyebrow">하청 없는 100% 직영 · 365일 무료 방문견적</div>
-        <h1><span class="h1-brand">GS이사</span><span class="h1-line">대전·세종 <span class="hl">포장이사 · 보관이사</span></span></h1>
-        <p class="hero-sub">하청 없이 <b>직영 차량 8대</b>·<b>사다리차 5대</b>·<b>100평 보관창고</b>를 직접 운영합니다. 포장부터 정리까지 GS이사가 끝까지 책임집니다.</p>
-        <div class="hero-trust">
-          <span><i>✓</i> 직영 차량 8대</span>
-          <span><i>✓</i> 직영 사다리차 5대 · 최대 20층</span>
-          <span><i>✓</i> 100평 보관창고</span>
-          <span><i>✓</i> 500만 원 배상보험</span>
-        </div>
-
+      <!-- ============ 2026-12-29 첫 화면 간소화: 상단 한 줄 + 견적 칸 + 카톡 버튼 + 신뢰 한 줄 ============ -->
       <!-- ============ 간편 콜백: 전화번호만 남기면 바로 전화 (2026-12-21) ============ -->
       <div class="hero-quick" id="quickCall">
         <form class="qc-card" id="qcForm" novalidate>
           <div class="qc-head">
             <div class="qc-title">📞 전화번호만 남기면 바로 전화드려요</div>
-            <div class="qc-sub">무료 방문견적 상담 · 24시간 연중무휴</div>
           </div>
-          <p class="qc-safe">GS이사 직영 1곳만 상담 · 제3자 번호 공유 없음 · 정식 허가/적재물 보험</p>
           <div class="qc-row">
             <label class="sr-only" for="qcTel">전화번호</label>
             <input class="qc-input" id="qcTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="전화번호 (예: 010-0000-0000)" aria-describedby="qcErrTel">
@@ -2173,7 +2160,6 @@ body.qm-lock{overflow:hidden}
           <p class="qc-err" data-err="send" role="alert">전송이 안 됐습니다. 잠시 후 다시 눌러주시거나 1899-2488로 전화 주세요.</p>
           <div class="qc-foot">
             <a class="qc-detail" href="#quote" data-quote="hero-quick">상세견적 신청 →</a>
-            <span class="qc-note">전화번호는 상담 용도로만 사용합니다</span>
           </div>
           <input type="hidden" id="qcName" value="[간편콜백]">
           <input type="hidden" id="qcFrom" value="[전화번호만 남김 · 무료상담]">
@@ -2203,12 +2189,11 @@ body.qm-lock{overflow:hidden}
         <!-- ============ 2026-12-24 초안: 사진 보내 카톡 견적 받기 CTA ============ -->
         <a class="kakao-cta" href="https://pf.kakao.com/_xaQeSn" target="_blank" rel="noopener" data-analytics="hero_kakao">
           <span class="ka-ico" aria-hidden="true">💬</span>
-          <span class="ka-txt"><b>사진 보내 카톡 견적 받기</b><small>이사 사진만 보내면 카톡으로 바로 견적 · 24시간 상담</small></span>
+          <span class="ka-txt"><b>카톡 사진 견적 받기</b></span>
           <span class="ka-arrow" aria-hidden="true">→</span>
         </a>
       </div>
-        <div class="hero-note">24시간 연중무휴 · 대표번호 <b style="color:#E91E63">1899-2488</b> · 문자 <b style="color:#E91E63">010-3290-1773</b></div>
-        <a class="hero-save" href="gs2424.vcf" type="text/vcard" aria-label="GS이사 연락처를 휴대폰 주소록에 저장">📇 연락처 저장 <span>GS이사 · 1899-2488</span></a>
+        <p class="hero-facts">직영 8대 · 사다리차 5대 · 100평 창고 · 배상보험</p>
       </div>
 
       <div class="hero-cta">
@@ -2254,6 +2239,19 @@ body.qm-lock{overflow:hidden}
     <div class="live-foot">365일 방문견적 · 전화상담 받고 있습니다 · <b>사다리차 14층 이하 포함</b> · 대표번호 <b>1899-2488</b></div>
   </div>
 
+  <nav class="qnav" aria-label="페이지 바로가기">
+    <div class="qnav-inner">
+      <a class="hot" href="#calc">비용계산기</a>
+      <a href="#zero">추가요금 0원</a>
+      <a href="#service">이사 종류</a>
+      <a href="#goodday">손없는날</a>
+      <a href="#area">지역별 안내</a>
+      <a href="#review">고객 후기</a>
+      <a href="#price">기준 요금</a>
+      <a href="#contact">상담 문의</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+  </nav>
 
   <section class="rev sec-tint" id="service">
     <div class="sec-head">
@@ -2986,12 +2984,8 @@ body.qm-lock{overflow:hidden}
       </span>
       <small>전화 상담 · 24시간</small>
     </a>
-    <a class="btn btn-ghost" href="#quickCall" id="ctaQuick" data-quick-cta="bar">
-      <b>간편 상담</b>
-      <small>번호만 남기기</small>
-    </a>
-    <a class="btn btn-ghost subtle" href="#quote" data-quote="bar">
-      <span>상세견적</span>
+    <a class="btn btn-ghost" href="#quote" data-quote="bar">
+      <b>간편견적</b>
     </a>
     <a class="btn btn-ghost alt" href="#calc">
       <span>비용계산</span>
