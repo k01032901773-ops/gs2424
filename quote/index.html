@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>GS이사 무료 간편견적 | 우리집 이사비용 알아보기</title>
-  <meta name="description" content="대전·세종·계룡 포장이사·보관이사·원룸이사 GS이사 1분 무료 간편견적. 이사종류, 이사일, 출발지, 도착지, 연락처만 남기시면 바로 안내해 드립니다.">
+  <meta name="description" content="대전·세종·계룡 포장이사·보관이사·원룸이사 GS이사 1분 무료 간편견적. 휴대폰 번호만 남기시면 바로 전화로 안내해 드립니다.">
   <meta property="og:title" content="GS이사 무료 간편견적 | 우리집 이사비용 알아보기">
   <meta property="og:description" content="대전·세종·계룡 직영 GS이사. 30초 만에 무료 방문견적 신청하세요.">
   <meta property="og:type" content="website">
@@ -45,6 +45,16 @@
       background: var(--bg);
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
     /* 상단 바 */
     .topbar {
@@ -97,7 +107,7 @@
     .hero {
       background: linear-gradient(135deg, #ec008c 0%, #c80076 100%);
       color: #fff;
-      padding: 20px 18px 26px;
+      padding: 18px 18px 24px;
       text-align: center;
     }
     .hero-tag {
@@ -117,33 +127,133 @@
       letter-spacing: -0.03em;
       line-height: 1.25;
     }
-    .hero p {
-      margin: 6px 0 0;
-      font-size: 14px;
-      opacity: 0.94;
-      font-weight: 500;
+    .trust-badge {
+      display: inline-block;
+      margin-top: 9px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.38);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
     }
-    /* 메인 폼 카드 */
+    .trust-badge .star { color: #ffe14d; }
+    /* 메인 카드 */
     .card {
       background: var(--card);
       margin: -14px 12px 16px;
       border-radius: 18px;
-      padding: 20px 16px 22px;
+      padding: 14px 14px 20px;
       box-shadow: 0 8px 28px rgba(17, 24, 39, 0.08);
       position: relative;
       z-index: 2;
     }
-    .card-title {
+    /* 현장 사진 */
+    .field-photo {
+      margin: 0 0 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #e5e7eb;
+    }
+    .field-photo img {
+      display: block;
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 12px;
+    }
+    /* 계산기 버튼 */
+    .calc-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 52px;
+      border-radius: 12px;
+      border: 1.5px solid var(--pink);
+      background: #fff;
+      color: var(--pink-dark);
+      text-decoration: none;
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      box-shadow: 0 3px 10px rgba(236, 0, 140, 0.1);
+      transition: background 0.15s, transform 0.08s;
+    }
+    .calc-btn:hover { background: var(--pink-soft); }
+    .calc-btn:active { transform: scale(0.99); }
+    /* 빠른 콜백 (번호 1칸) */
+    .quick-box {
+      margin-top: 12px;
+      padding: 14px 12px 14px;
+      border-radius: 14px;
+      background: var(--pink-soft);
+      border: 1px solid #fbcfe8;
+    }
+    .quick-title {
       text-align: center;
-      font-size: 21px;
+      margin: 0 0 10px;
+      font-size: 17px;
       font-weight: 900;
       letter-spacing: -0.03em;
-      margin: 0 0 18px;
       color: var(--ink);
     }
-    .card-title span {
-      color: var(--pink);
+    .quick-title span { color: var(--pink); }
+    .quick-tel {
+      height: 50px !important;
+      font-size: 17px !important;
+      font-weight: 800 !important;
+      text-align: center;
+      letter-spacing: 0.01em;
+      border-radius: 12px !important;
+      border-color: #f3a6c6 !important;
+      background: #fff;
     }
+    .quick-consent {
+      margin: 10px 0 10px;
+      background: #fff;
+    }
+    /* 상세 폼 접기 */
+    details.more {
+      margin-top: 14px;
+      border-top: 1px dashed var(--line);
+      padding-top: 4px;
+    }
+    details.more summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 12px 4px 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #4b5563;
+      cursor: pointer;
+      user-select: none;
+    }
+    details.more summary::-webkit-details-marker { display: none; }
+    details.more summary .chev {
+      display: inline-block;
+      font-size: 12px;
+      transition: transform 0.15s;
+    }
+    details.more[open] summary .chev { transform: rotate(180deg); }
+    details.more[open] summary { color: var(--pink-dark); }
+    .card-title {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin: 10px 0 14px;
+      color: var(--ink);
+    }
+    .card-title span { color: var(--pink); }
     .field-row {
       display: grid;
       grid-template-columns: 76px minmax(0, 1fr);
@@ -251,7 +361,7 @@
       margin: 0;
     }
     .consent-row {
-      margin: 14px 0 12px;
+      margin: 10px 0 10px;
       padding: 10px 12px;
       border-radius: 10px;
       background: #f9fafb;
@@ -259,7 +369,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: #374151;
       cursor: pointer;
@@ -278,7 +388,7 @@
     }
     .err-msg {
       display: none;
-      margin: -6px 0 10px;
+      margin: 2px 0 8px;
       padding: 0 2px;
       font-size: 12.5px;
       font-weight: 700;
@@ -304,6 +414,7 @@
     .submit-btn:hover { background: var(--pink-dark); }
     .submit-btn:active { transform: scale(0.99); }
     .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .submit-btn.small { height: 52px; font-size: 17px; margin-top: 13px; }
     .spin {
       display: inline-block;
       width: 16px;
@@ -324,7 +435,7 @@
       padding: 18px 8px 10px;
     }
     .done-box.on { display: block; }
-    .form-box.off { display: none; }
+    .cta-area.off { display: none; }
     .done-icon {
       width: 58px;
       height: 58px;
@@ -418,102 +529,139 @@
     <section class="hero">
       <div class="hero-tag">대전·세종·계룡 직영 · 무료 방문견적</div>
       <h1>우리집 이사비용 알아보기</h1>
-      <p>복잡한 가입 없이 30초면 접수 끝</p>
+      <div class="trust-badge"><span class="star">★</span> 4.89 · 리뷰 93건 · 직영 8대 · 배상보험</div>
     </section>
 
     <main class="card">
-      <div class="form-box" id="formBox">
-        <h2 class="card-title">간편 <span>무료견적</span> 신청</h2>
+      <figure class="field-photo">
+        <img src="/field-ladder.jpg" alt="대전 아파트 현장에서 사다리차와 GS이사 탑차로 작업 중인 실제 모습" width="675" height="900" loading="eager" decoding="async">
+      </figure>
 
-        <div class="field-row">
-          <label class="field-label" for="qType">이사종류</label>
-          <select id="qType">
-            <option value="가정·포장이사">포장이사 (가정이사)</option>
-            <option value="보관이사">보관이사 (자체 창고)</option>
-            <option value="원룸·소형이사">원룸·소형이사</option>
-            <option value="사무실·상가이사">사무실·상가이사</option>
-          </select>
-        </div>
+      <div class="cta-area" id="ctaArea">
+        <a class="calc-btn" id="calcBtn" href="/#calc">🧮 30초 이사비용 계산기 열기</a>
 
-        <div class="field-row">
-          <label class="field-label" for="qDate">이사일</label>
-          <div class="date-wrap">
-            <input type="date" id="qDate" aria-label="이사 예정일">
-            <label class="undecided-lbl"><input type="checkbox" id="qUndecided">미정</label>
+        <div class="quick-box" id="quickBox">
+          <h2 class="quick-title">번호만 남기면 <span>바로 전화드려요</span></h2>
+
+          <label class="sr-only" for="qkTel">휴대폰 번호</label>
+          <input type="tel" id="qkTel" class="quick-tel" placeholder="휴대폰 번호 (010-0000-0000)" inputmode="numeric" maxlength="13" autocomplete="tel">
+
+          <div class="hp" aria-hidden="true">
+            <label>Website<input type="text" id="qkWebsite" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <label class="consent-row quick-consent" id="qkConsentRow">
+            <input type="checkbox" id="qkConsent" checked>
+            <span>견적 상담을 위한 개인정보 수집·이용에 동의합니다.</span>
+          </label>
+
+          <p class="err-msg" id="qkErr"></p>
+
+          <button type="button" class="submit-btn" id="qkSubmit">번호 남기고 빠른 상담받기</button>
+
+          <div class="fail-box" id="qkFail">
+            전송이 잠시 지연됐습니다. 다시 눌러주시거나<br>
+            <a href="tel:1899-2488">1899-2488</a>로 바로 전화 주세요.
           </div>
         </div>
 
-        <div class="field-row">
-          <label class="field-label" for="qFromDetail">출발지</label>
-          <div class="pair">
-            <select id="qFromRegion" aria-label="출발 지역">
-              <option value="대전">대전</option>
-              <option value="세종">세종</option>
-              <option value="계룡">계룡</option>
-              <option value="충남">충남</option>
-              <option value="충북">충북</option>
-              <option value="서울">서울</option>
-              <option value="경기">경기</option>
-              <option value="기타">기타</option>
-            </select>
-            <input type="text" id="qFromDetail" placeholder="동/아파트 (예: 관저동)" autocomplete="off">
+        <details class="more" id="moreDetails">
+          <summary>상세 조건까지 같이 남기기<span class="chev" aria-hidden="true">▾</span></summary>
+
+          <div class="form-box" id="formBox">
+            <h2 class="card-title">상세 <span>무료견적</span> 신청</h2>
+
+            <div class="field-row">
+              <label class="field-label" for="qType">이사종류</label>
+              <select id="qType">
+                <option value="가정·포장이사">포장이사 (가정이사)</option>
+                <option value="보관이사">보관이사 (자체 창고)</option>
+                <option value="원룸·소형이사">원룸·소형이사</option>
+                <option value="사무실·상가이사">사무실·상가이사</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="qDate">이사일</label>
+              <div class="date-wrap">
+                <input type="date" id="qDate" aria-label="이사 예정일">
+                <label class="undecided-lbl"><input type="checkbox" id="qUndecided">미정</label>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="qFromDetail">출발지</label>
+              <div class="pair">
+                <select id="qFromRegion" aria-label="출발 지역">
+                  <option value="대전">대전</option>
+                  <option value="세종">세종</option>
+                  <option value="계룡">계룡</option>
+                  <option value="충남">충남</option>
+                  <option value="충북">충북</option>
+                  <option value="서울">서울</option>
+                  <option value="경기">경기</option>
+                  <option value="기타">기타</option>
+                </select>
+                <input type="text" id="qFromDetail" placeholder="동/아파트 (예: 관저동)" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="qToDetail">도착지</label>
+              <div class="pair">
+                <select id="qToRegion" aria-label="도착 지역">
+                  <option value="대전">대전</option>
+                  <option value="세종">세종</option>
+                  <option value="계룡">계룡</option>
+                  <option value="충남">충남</option>
+                  <option value="충북">충북</option>
+                  <option value="서울">서울</option>
+                  <option value="경기">경기</option>
+                  <option value="대구">대구</option>
+                  <option value="부산">부산</option>
+                  <option value="기타">기타</option>
+                </select>
+                <input type="text" id="qToDetail" placeholder="동/아파트 (예: 도안동)" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="qTel">연락처</label>
+              <input type="tel" id="qTel" placeholder="010-0000-0000" inputmode="numeric" maxlength="13" autocomplete="tel">
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="qName">성함</label>
+              <input type="text" id="qName" placeholder="성함 (선택 입력)" autocomplete="name">
+            </div>
+
+            <div class="field-row">
+              <span class="field-label top">추가선택</span>
+              <div class="opts">
+                <label class="opt-lbl"><input type="checkbox" id="qLadder">사다리차 필요</label>
+                <label class="opt-lbl"><input type="checkbox" id="qStorage">보관 상담</label>
+              </div>
+            </div>
+
+            <label class="consent-row" id="consentRow">
+              <input type="checkbox" id="qConsent" checked>
+              <span>견적 상담을 위한 개인정보 수집·이용에 동의합니다.</span>
+            </label>
+
+            <div class="hp" aria-hidden="true">
+              <label>Website<input type="text" id="qWebsite" tabindex="-1" autocomplete="off"></label>
+            </div>
+
+            <p class="err-msg" id="errMsg"></p>
+
+            <button type="button" class="submit-btn small" id="qSubmit">무료견적 신청하기</button>
+
+            <div class="fail-box" id="failBox">
+              전송이 잠시 지연됐습니다. 다시 눌러주시거나<br>
+              <a href="tel:1899-2488">1899-2488</a>로 바로 전화 주세요.
+            </div>
           </div>
-        </div>
-
-        <div class="field-row">
-          <label class="field-label" for="qToDetail">도착지</label>
-          <div class="pair">
-            <select id="qToRegion" aria-label="도착 지역">
-              <option value="대전">대전</option>
-              <option value="세종">세종</option>
-              <option value="계룡">계룡</option>
-              <option value="충남">충남</option>
-              <option value="충북">충북</option>
-              <option value="서울">서울</option>
-              <option value="경기">경기</option>
-              <option value="대구">대구</option>
-              <option value="부산">부산</option>
-              <option value="기타">기타</option>
-            </select>
-            <input type="text" id="qToDetail" placeholder="동/아파트 (예: 도안동)" autocomplete="off">
-          </div>
-        </div>
-
-        <div class="field-row">
-          <label class="field-label" for="qTel">연락처</label>
-          <input type="tel" id="qTel" placeholder="010-0000-0000" inputmode="numeric" maxlength="13" autocomplete="tel">
-        </div>
-
-        <div class="field-row">
-          <label class="field-label" for="qName">성함</label>
-          <input type="text" id="qName" placeholder="성함 (선택 입력)" autocomplete="name">
-        </div>
-
-        <div class="field-row">
-          <span class="field-label top">추가선택</span>
-          <div class="opts">
-            <label class="opt-lbl"><input type="checkbox" id="qLadder">사다리차 필요</label>
-            <label class="opt-lbl"><input type="checkbox" id="qStorage">보관 상담</label>
-          </div>
-        </div>
-
-        <label class="consent-row" id="consentRow">
-          <input type="checkbox" id="qConsent" checked>
-          <span>견적 상담을 위한 개인정보 수집·이용에 동의합니다.</span>
-        </label>
-
-        <div class="hp" aria-hidden="true">
-          <label>Website<input type="text" id="qWebsite" tabindex="-1" autocomplete="off"></label>
-        </div>
-
-        <p class="err-msg" id="errMsg"></p>
-
-        <button type="button" class="submit-btn" id="qSubmit">무료견적 신청하기</button>
-
-        <div class="fail-box" id="failBox">
-          전송이 잠시 지연됐습니다. 다시 눌러주시거나<br>
-          <a href="tel:1899-2488">1899-2488</a>로 바로 전화 주세요.
-        </div>
+        </details>
       </div>
 
       <div class="done-box" id="doneBox">
@@ -539,27 +687,175 @@
     var CALLBACK_URL = 'https://script.google.com/macros/s/AKfycbzk3YaYPuCNVXRUO_xhSJVGfkzA690LeeaGpImWvpIIo1FeIvR1-PPy7up93L8Yuwxf/exec';
     var TIMEOUT_MS = 20000;
 
-    var typeEl = document.getElementById('qType');
-    var dateEl = document.getElementById('qDate');
-    var undecidedEl = document.getElementById('qUndecided');
-    var fromRegEl = document.getElementById('qFromRegion');
-    var fromDetEl = document.getElementById('qFromDetail');
-    var toRegEl = document.getElementById('qToRegion');
-    var toDetEl = document.getElementById('qToDetail');
-    var telEl = document.getElementById('qTel');
-    var nameEl = document.getElementById('qName');
-    var ladderEl = document.getElementById('qLadder');
-    var storageEl = document.getElementById('qStorage');
-    var consentEl = document.getElementById('qConsent');
-    var consentRow = document.getElementById('consentRow');
-    var websiteEl = document.getElementById('qWebsite');
-    var errMsg = document.getElementById('errMsg');
-    var submitBtn = document.getElementById('qSubmit');
-    var failBox = document.getElementById('failBox');
-    var formBox = document.getElementById('formBox');
-    var doneBox = document.getElementById('doneBox');
-    var doneTitle = document.getElementById('doneTitle');
-    var doneText = document.getElementById('doneText');
+    function $(id){ return document.getElementById(id); }
+
+    var calcBtn = $('calcBtn');
+    var ctaArea = $('ctaArea');
+    var doneBox = $('doneBox');
+    var doneTitle = $('doneTitle');
+    var doneText = $('doneText');
+
+    /* 계산기 버튼: 지금 페이지의 UTM·쿼리 문자열을 그대로 붙여 홈페이지 계산기(#calc)로 이동 */
+    try {
+      calcBtn.setAttribute('href', '/' + (window.location.search || '') + '#calc');
+    } catch (e) {}
+
+    function getSrcTag(){
+      return (window.GSAnalytics && typeof window.GSAnalytics.getSourceTag === 'function')
+        ? window.GSAnalytics.getSourceTag() : '';
+    }
+
+    function track(name, params){
+      if (window.GSAnalytics && typeof window.GSAnalytics.track === 'function') {
+        try { window.GSAnalytics.track(name, params || {}); } catch (e) {}
+      }
+    }
+
+    /* 전화번호 자동 하이픈 */
+    function attachTelFormat(el){
+      el.addEventListener('input', function(){
+        var d = el.value.replace(/[^0-9]/g, '').slice(0, 11);
+        if (d.length > 7) el.value = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+        else if (d.length > 3) el.value = d.slice(0, 3) + '-' + d.slice(3);
+        else el.value = d;
+      });
+    }
+
+    function isValidTel(v){
+      var d = v.replace(/[^0-9]/g, '');
+      return d.length >= 9 && d.length <= 11;
+    }
+
+    /* 공통 전송: 기존 CALLBACK_URL로 POST 후 JSON 응답 */
+    function send(payload){
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch (e) {} }, TIMEOUT_MS) : null;
+      return fetch(CALLBACK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      })
+      .then(function(res){ return res.json(); })
+      .then(function(data){
+        if (timer) clearTimeout(timer);
+        return data;
+      })
+      .catch(function(err){
+        if (timer) clearTimeout(timer);
+        throw err;
+      });
+    }
+
+    /* 완료 화면 (중복 안내 포함) */
+    function showDone(data){
+      if (data && data.duplicate) {
+        doneTitle.textContent = '이미 접수되어 있어요!';
+        doneText.innerHTML = '<strong>GS이사 김성준 대표</strong>가 방금 같은 번호로 접수된 내용을 확인하고 연락드리겠습니다.';
+      } else {
+        doneTitle.textContent = '신청이 완료됐습니다!';
+        doneText.innerHTML = '<strong>GS이사 김성준 대표</strong>가 내용 확인 후<br>빠르게 연락드리겠습니다.<br>급하신 경우 바로 전화 주세요.';
+      }
+      ctaArea.classList.add('off');
+      doneBox.classList.add('on');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ================= 1) 번호 1칸 빠른 콜백 ================= */
+    var qkTelEl = $('qkTel');
+    var qkConsentEl = $('qkConsent');
+    var qkConsentRow = $('qkConsentRow');
+    var qkWebsite = $('qkWebsite');
+    var qkErr = $('qkErr');
+    var qkSubmit = $('qkSubmit');
+    var qkFail = $('qkFail');
+    var qkBusy = false;
+
+    attachTelFormat(qkTelEl);
+
+    qkTelEl.addEventListener('input', function(){
+      qkTelEl.classList.remove('bad');
+      qkErr.textContent = ''; qkErr.classList.remove('on');
+    });
+    qkConsentEl.addEventListener('change', function(){
+      qkConsentRow.classList.remove('bad');
+      qkErr.textContent = ''; qkErr.classList.remove('on');
+    });
+
+    function quickErr(msg, el){
+      qkErr.textContent = msg;
+      qkErr.classList.add('on');
+      if (el) { el.classList.add('bad'); try { el.focus(); } catch (e) {} }
+    }
+
+    qkSubmit.addEventListener('click', function(){
+      if (qkBusy) return;
+      qkErr.textContent = ''; qkErr.classList.remove('on');
+      qkFail.classList.remove('on');
+      qkTelEl.classList.remove('bad');
+      qkConsentRow.classList.remove('bad');
+
+      if (!isValidTel(qkTelEl.value)) { quickErr('휴대폰 번호를 정확히 입력해 주세요.', qkTelEl); return; }
+      if (!qkConsentEl.checked) {
+        qkConsentRow.classList.add('bad');
+        qkErr.textContent = '개인정보 수집·이용에 동의해 주세요.';
+        qkErr.classList.add('on');
+        return;
+      }
+
+      var srcTag = getSrcTag();
+      var payload = {
+        name: '[간편콜백]',
+        tel: qkTelEl.value.trim(),
+        from: '[전화번호만 남김 · /quote/]',
+        to: '-',
+        date: '빠른 전화상담 희망 / 경로: /quote/' + (srcTag ? ' / ' + srcTag : ''),
+        website: qkWebsite ? String(qkWebsite.value || '') : ''
+      };
+
+      qkBusy = true;
+      qkSubmit.disabled = true;
+      qkSubmit.innerHTML = '<span class="spin"></span>신청 중…';
+      track('quick_callback_submit_attempt', { source: 'quote_landing' });
+
+      send(payload).then(function(data){
+        qkBusy = false;
+        qkSubmit.disabled = false;
+        qkSubmit.textContent = '번호 남기고 빠른 상담받기';
+        if (data && data.ok !== false) {
+          track('quick_callback_submit_success', { source: 'quote_landing', duplicate: !!(data && data.duplicate) });
+          showDone(data);
+        } else {
+          track('quick_callback_submit_error', { source: 'quote_landing', reason: 'not_ok' });
+          qkFail.classList.add('on');
+        }
+      }).catch(function(){
+        qkBusy = false;
+        qkSubmit.disabled = false;
+        qkSubmit.textContent = '번호 남기고 빠른 상담받기';
+        track('quick_callback_submit_error', { source: 'quote_landing', reason: 'network' });
+        qkFail.classList.add('on');
+      });
+    });
+
+    /* ================= 2) 상세 조건 폼 (기존 로직 유지) ================= */
+    var typeEl = $('qType');
+    var dateEl = $('qDate');
+    var undecidedEl = $('qUndecided');
+    var fromRegEl = $('qFromRegion');
+    var fromDetEl = $('qFromDetail');
+    var toRegEl = $('qToRegion');
+    var toDetEl = $('qToDetail');
+    var telEl = $('qTel');
+    var nameEl = $('qName');
+    var ladderEl = $('qLadder');
+    var storageEl = $('qStorage');
+    var consentEl = $('qConsent');
+    var consentRow = $('consentRow');
+    var websiteEl = $('qWebsite');
+    var errMsg = $('errMsg');
+    var submitBtn = $('qSubmit');
+    var failBox = $('failBox');
 
     var busy = false;
 
@@ -574,13 +870,7 @@
       if (undecidedEl.checked) dateEl.value = '';
     });
 
-    /* 전화번호 자동 하이픈 */
-    telEl.addEventListener('input', function(){
-      var d = telEl.value.replace(/[^0-9]/g, '').slice(0, 11);
-      if (d.length > 7) telEl.value = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
-      else if (d.length > 3) telEl.value = d.slice(0, 3) + '-' + d.slice(3);
-      else telEl.value = d;
-    });
+    attachTelFormat(telEl);
 
     function clearErr(){
       errMsg.textContent = '';
@@ -629,8 +919,7 @@
       if (ladderEl.checked) extras.push('사다리차 필요');
       if (storageEl.checked) extras.push('보관 상담');
       var nameVal = nameEl.value.trim() || '[간편견적]';
-      var srcTag = (window.GSAnalytics && typeof window.GSAnalytics.getSourceTag === 'function')
-        ? window.GSAnalytics.getSourceTag() : '';
+      var srcTag = getSrcTag();
 
       var payload = {
         name: nameVal,
@@ -644,41 +933,24 @@
       busy = true;
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<span class="spin"></span>신청 중…';
-      if (window.GSAnalytics) window.GSAnalytics.track('quote_landing_submit_attempt', { type: typeEl.value });
+      track('detail_quote_submit_attempt', { type: typeEl.value, source: 'quote_landing' });
 
-      var ctrl = window.AbortController ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch (e) {} }, TIMEOUT_MS) : null;
-
-      fetch(CALLBACK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
-        signal: ctrl ? ctrl.signal : undefined
-      })
-      .then(function(res){ return res.json(); })
-      .then(function(data){
-        if (timer) clearTimeout(timer);
+      send(payload).then(function(data){
         busy = false;
         submitBtn.disabled = false;
         submitBtn.textContent = '무료견적 신청하기';
         if (data && data.ok !== false) {
-          if (window.GSAnalytics) window.GSAnalytics.track('quote_landing_submit_success', { type: typeEl.value, duplicate: !!(data && data.duplicate) });
-          if (data.duplicate) {
-            doneTitle.textContent = '이미 접수되어 있어요!';
-            doneText.innerHTML = '<strong>GS이사 김성준 대표</strong>가 방금 같은 번호로 접수된 내용을 확인하고 연락드리겠습니다.';
-          }
-          formBox.classList.add('off');
-          doneBox.classList.add('on');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          track('detail_quote_submit_success', { type: typeEl.value, source: 'quote_landing', duplicate: !!(data && data.duplicate) });
+          showDone(data);
         } else {
+          track('detail_quote_submit_error', { type: typeEl.value, source: 'quote_landing', reason: 'not_ok' });
           failBox.classList.add('on');
         }
-      })
-      .catch(function(){
-        if (timer) clearTimeout(timer);
+      }).catch(function(){
         busy = false;
         submitBtn.disabled = false;
         submitBtn.textContent = '무료견적 신청하기';
+        track('detail_quote_submit_error', { type: typeEl.value, source: 'quote_landing', reason: 'network' });
         failBox.classList.add('on');
       });
     });
