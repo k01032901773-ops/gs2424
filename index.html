@@ -2127,20 +2127,45 @@ body.qm-lock{overflow:hidden}
 .hero-call-txt b{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:30px;font-weight:700;letter-spacing:.01em}
 .hero-call-txt small{margin-top:3px;font-size:11.5px;font-weight:700;opacity:.94;letter-spacing:.01em}
 
-.hq-card{margin-top:0;background:linear-gradient(150deg,#FFF7FA,#FFFFFF 60%,#FFF0F6);border:2px solid #E91E63;border-radius:18px;padding:12px 12px 12px;
+.hq-card{margin-top:0;background:linear-gradient(150deg,#FFF7FA,#FFFFFF 60%,#FFF0F6);border:2px solid #E91E63;border-radius:18px;padding:11px 12px 11px;
   box-shadow:0 6px 18px rgba(233,30,99,.16)}
 .hq-card[hidden]{display:none}
-.hq-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.hq-head{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
 .hq-title{font-size:16px;font-weight:800;color:#111827;letter-spacing:-.03em;line-height:1.25}
 .hq-title span{font-size:12px;font-weight:800;color:#E91E63;letter-spacing:-.02em}
+.hq-promise{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 0 8px;padding:6px 8px;border-radius:10px;background:#FFE4EF;border:1px solid #FBCFE8;color:#BE185D;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;text-align:center;word-break:keep-all}
+.hq-promise b{color:#C9155A}
 .hq-fields{display:grid;gap:7px}
 .hq-row{display:flex;align-items:center;gap:8px;min-width:0;margin:0}
 .hq-lb{flex:0 0 64px;font-size:11.5px;font-weight:800;color:#374151;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
 .hq-row .qc-input{flex:1 1 auto;width:100%;min-width:0;height:46px;font-size:16px;border-radius:12px;padding:0 12px}
-.hq-row .hq-date{padding-right:8px}
-.hq-card .qc-check{margin-top:9px}
+.hq-grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}
+.hq-grid2.hq-grid-date{grid-template-columns:.82fr 1.18fr}
+.hq-cell{display:flex;flex-direction:column;gap:3px;min-width:0;margin:0}
+.hq-cell-top{display:flex;align-items:center;gap:4px;min-height:20px;min-width:0}
+.hq-cell-lb{font-size:11.5px;font-weight:800;color:#374151;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.hq-cell .qc-input{width:100%;min-width:0;height:44px;font-size:16px;border-radius:12px;padding:0 10px}
+.hq-cell .hq-date{padding:0 4px 0 8px;font-size:15px}
+.hq-select{appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23E91E63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 7px center;background-size:11px 7px;text-overflow:ellipsis}
+.hq-cell .hq-select{padding:0 20px 0 8px}
+.hq-select.is-empty{color:#9CA3AF;font-weight:600}
+.hq-select option{color:#111827;font-weight:700}
+.hq-kind{display:inline-flex;margin-left:4px;border:1px solid #F3B6CE;border-radius:7px;overflow:hidden;background:#fff;flex:0 0 auto}
+.hq-kind button{border:0;background:transparent;padding:2px 6px;font-family:inherit;font-size:10.5px;font-weight:800;color:#6B7280;letter-spacing:-.03em;line-height:1.35;cursor:pointer}
+.hq-kind button + button{border-left:1px solid #F3B6CE}
+.hq-kind button[aria-pressed="true"]{background:#E91E63;color:#fff}
+.hq-visitrow{align-items:flex-start}
+.hq-visitrow .hq-lb{flex:0 0 58px;white-space:normal;line-height:1.2;padding-top:9px}
+.hq-chips{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:5px;min-width:0}
+.hq-chip{height:33px;padding:0 4px;border-radius:9px;border:1.5px solid #E5B8CB;background:#FFFFFF;color:#374151;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;cursor:pointer;line-height:1}
+.hq-chip[aria-checked="true"]{background:#FDE7F0;border-color:#E91E63;color:#BE185D;box-shadow:inset 0 0 0 1px #E91E63}
+.hq-card .qc-check{margin-top:8px}
 .hq-card .qc-err{margin-top:5px}
-.hq-btn{display:block;width:100%;height:52px;margin-top:10px;border-radius:14px;font-size:16px}
+.hq-btn{display:block;width:100%;height:50px;margin-top:9px;border-radius:14px;font-size:16px}
+.hq-sms{margin:8px 0 0;text-align:center;font-size:11px;font-weight:700;color:#6B7280;letter-spacing:-.02em;line-height:1.45;word-break:keep-all}
+.hq-sms a{color:#E91E63;font-weight:800;text-decoration:underline;text-underline-offset:2px}
 .hero-copy .hero-quick{margin-top:10px}
 .hero-copy .hero-facts{margin-top:10px}
 .hero-facts{letter-spacing:-.01em}
@@ -2152,11 +2177,14 @@ body.qm-lock{overflow:hidden}
   .hero-copy > #quickCall{order:2}
   .hero-copy > .hero-facts{order:3}
   .hero-copy > .kakao-cta{display:none}
-  .hero-copy .hero-quick{margin-top:9px}
+  .hero-copy .hero-quick{margin-top:8px}
   .hero-copy .hero-facts{margin-top:9px}
 }
 @media (max-width:359px){
   .hq-lb{flex-basis:60px;font-size:11px}
+  .hq-visitrow .hq-lb{flex-basis:52px}
+  .hq-chip{font-size:11.5px}
+  .hq-grid2.hq-grid-date{grid-template-columns:1fr}
   .hero-call-txt b{font-size:27px}
   .hero-call{gap:10px}
 }
@@ -2174,6 +2202,13 @@ body.qm-lock{overflow:hidden}
   .hq-fields{gap:8px}
   .hq-lb{flex-basis:70px;font-size:12.5px}
   .hq-row .qc-input{height:50px}
+  .hq-promise{font-size:14px;padding:8px 10px;margin-bottom:10px}
+  .hq-grid2{gap:10px}
+  .hq-cell .qc-input{height:50px}
+  .hq-cell .hq-date{font-size:16px}
+  .hq-visitrow .hq-lb{flex-basis:72px;font-size:12.5px}
+  .hq-chip{height:38px;font-size:13px}
+  .hq-sms{font-size:12px;margin-top:10px}
   .hq-card .qc-check{margin-top:10px}
   .hq-btn{height:56px;font-size:17px}
   .hero-copy .hero-quick{margin-top:14px}
@@ -2227,38 +2262,76 @@ body.qm-lock{overflow:hidden}
         </a>
 
         <div class="hero-quick" id="quickCall">
+          <!-- 2026-12-31 진성 방문견적 필터: 신청 후 10분 내 확인 전화 · 출발/도착 동 · 이사 날짜(확정/예정) · 평수·톤수 · 방문 가능 시간 -->
           <form class="hq-card" id="qcForm" novalidate>
             <div class="hq-head">
               <div class="hq-title">무료 방문견적 <span>10초 간편견적</span></div>
             </div>
+            <p class="hq-promise"><span aria-hidden="true">📞</span> 신청 후 <b>10분 내</b> 확인 전화드립니다</p>
             <div class="hq-fields">
               <label class="hq-row" for="qcTel"><span class="hq-lb">연락처</span>
                 <input class="qc-input" id="qcTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" aria-describedby="qcErrTel">
               </label>
-              <label class="hq-row" for="qcFrom"><span class="hq-lb">출발지</span>
-                <input class="qc-input" id="qcFrom" type="text" maxlength="40" autocomplete="off" placeholder="예: 대전 관저동" aria-describedby="qcErrFrom">
-              </label>
-              <label class="hq-row" for="qcTo"><span class="hq-lb">도착지</span>
-                <input class="qc-input" id="qcTo" type="text" maxlength="40" autocomplete="off" placeholder="예: 세종 아름동" aria-describedby="qcErrTo">
-              </label>
-              <label class="hq-row" for="qcDate"><span class="hq-lb">이사 예정일</span>
-                <input class="qc-input hq-date" id="qcDate" type="date" aria-label="이사 예정일 (선택 · 모르면 비워두세요)">
-              </label>
+              <div class="hq-grid2">
+                <label class="hq-cell" for="qcFrom">
+                  <span class="hq-cell-lb">출발 동</span>
+                  <input class="qc-input" id="qcFrom" type="text" maxlength="40" autocomplete="off" placeholder="예: 대전 관저동" aria-describedby="qcErrFrom">
+                </label>
+                <label class="hq-cell" for="qcTo">
+                  <span class="hq-cell-lb">도착 동</span>
+                  <input class="qc-input" id="qcTo" type="text" maxlength="40" autocomplete="off" placeholder="예: 세종 아름동" aria-describedby="qcErrTo">
+                </label>
+              </div>
+              <div class="hq-grid2 hq-grid-date">
+                <div class="hq-cell">
+                  <div class="hq-cell-top">
+                    <label class="hq-cell-lb" for="qcDate">이사 날짜</label>
+                    <span class="hq-kind" id="qcDateKind" role="group" aria-label="이사 날짜 확정 여부">
+                      <button type="button" data-kind="확정" aria-pressed="true">확정</button>
+                      <button type="button" data-kind="예정" aria-pressed="false">예정</button>
+                    </span>
+                  </div>
+                  <input class="qc-input hq-date" id="qcDate" type="date" aria-label="이사 날짜 (확정이면 고르고, 미정이면 예정을 누르세요)" aria-describedby="qcErrDate">
+                </div>
+                <label class="hq-cell" for="qcSize">
+                  <span class="hq-cell-lb">평수·톤수</span>
+                  <select class="qc-input hq-select is-empty" id="qcSize" aria-describedby="qcErrSize">
+                    <option value="">선택해 주세요</option>
+                    <option value="10평대/1~2.5톤">10평대/1~2.5톤</option>
+                    <option value="20평대/5톤">20평대/5톤</option>
+                    <option value="30평대/5~6톤">30평대/5~6톤</option>
+                    <option value="40평대+/7.5톤 이상">40평대+/7.5톤 이상</option>
+                    <option value="사무실·보관·기타">사무실·보관·기타</option>
+                  </select>
+                </label>
+              </div>
+              <div class="hq-row hq-visitrow">
+                <span class="hq-lb" id="qcVisitLb">방문 가능 시간</span>
+                <div class="hq-chips" id="qcVisit" role="radiogroup" aria-labelledby="qcVisitLb">
+                  <button type="button" class="hq-chip" role="radio" data-visit="언제든 가능" aria-checked="true">언제든 가능</button>
+                  <button type="button" class="hq-chip" role="radio" data-visit="오전(09~12시)" aria-checked="false">오전 09~12시</button>
+                  <button type="button" class="hq-chip" role="radio" data-visit="오후(12~18시)" aria-checked="false">오후 12~18시</button>
+                  <button type="button" class="hq-chip" role="radio" data-visit="저녁(18~21시)" aria-checked="false">저녁 18~21시</button>
+                </div>
+              </div>
             </div>
             <p class="qc-err" id="qcErrTel" data-err="tel" role="alert">연락처를 정확히 입력해 주세요. (예: 010-0000-0000)</p>
-            <p class="qc-err" id="qcErrFrom" data-err="from" role="alert">출발지를 입력해 주세요. (동·아파트명)</p>
-            <p class="qc-err" id="qcErrTo" data-err="to" role="alert">도착지를 입력해 주세요. (동·아파트명)</p>
+            <p class="qc-err" id="qcErrFrom" data-err="from" role="alert">출발 동을 입력해 주세요. (예: 대전 관저동)</p>
+            <p class="qc-err" id="qcErrTo" data-err="to" role="alert">도착 동을 입력해 주세요. (예: 세종 아름동)</p>
+            <p class="qc-err" id="qcErrDate" data-err="date" role="alert">이사 날짜를 고르시거나 '예정'을 눌러 주세요.</p>
+            <p class="qc-err" id="qcErrSize" data-err="size" role="alert">평수·톤수를 선택해 주세요.</p>
             <label class="qc-check" id="qcConsentRow" for="qcConsent">
               <input type="checkbox" id="qcConsent">
               <span>개인정보 수집·이용에 동의합니다 <b>(필수)</b></span>
             </label>
             <details class="qc-privacy">
               <summary>개인정보 수집·이용 안내 보기</summary>
-              <p>수집 항목: 연락처·출발지·도착지·이사 예정일 / 수집·이용 목적: 전화 상담 및 무료 방문견적 안내 / 보유 기간: 상담 완료 후 지체 없이 파기 (동의 철회 시 즉시 파기). 동의를 거부할 수 있으나 거부 시 전화 상담이 어렵습니다.</p>
+              <p>수집 항목: 연락처·출발 동·도착 동·이사 날짜·평수·방문 가능 시간 / 수집·이용 목적: 전화 상담 및 무료 방문견적 안내 / 보유 기간: 상담 완료 후 지체 없이 파기 (동의 철회 시 즉시 파기). 동의를 거부할 수 있으나 거부 시 전화 상담이 어렵습니다.</p>
             </details>
             <p class="qc-err" data-err="consent" role="alert">개인정보 수집·이용 동의가 필요합니다.</p>
             <p class="qc-err" data-err="send" role="alert">전송이 안 됐습니다. 잠시 후 다시 눌러주시거나 1899-2488로 전화 주세요.</p>
             <button class="qc-btn hq-btn" type="submit" id="qcSubmit">무료 방문견적 신청</button>
+            <p class="hq-sms">단순 시세 문의는 <a href="sms:01032901773" data-analytics="hero_sms">문자</a> · <a href="https://talk.naver.com/ct/wm5zlzi" target="_blank" rel="noopener">톡톡</a> · <a href="https://pf.kakao.com/_xaQeSn" target="_blank" rel="noopener">카톡</a>으로 편하게 물어보세요</p>
             <input type="text" class="hp-field" id="qcWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           </form>
           <div class="qc-done" id="qcDone" role="status" aria-live="polite" tabindex="-1" hidden>
@@ -3801,7 +3874,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
 })();
 </script>
 <script>
-/* ================= 2026-12-31 히어로 간편견적 (연락처·출발지·도착지·이사 예정일 4칸) ================= */
+/* ================= 2026-12-31 히어로 간편견적 (진성 방문견적 필터: 연락처·출발/도착 동·이사 날짜(확정/예정)·평수·톤수·방문 가능 시간) ================= */
 (function(){
   "use strict";
 
@@ -3813,6 +3886,13 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   var fromEl = document.getElementById('qcFrom');
   var toEl = document.getElementById('qcTo');
   var dateEl = document.getElementById('qcDate');
+  var sizeEl = document.getElementById('qcSize');
+  var kindWrap = document.getElementById('qcDateKind');
+  var kindBtns = kindWrap ? [].slice.call(kindWrap.querySelectorAll('button')) : [];
+  var visitWrap = document.getElementById('qcVisit');
+  var visitBtns = visitWrap ? [].slice.call(visitWrap.querySelectorAll('.hq-chip')) : [];
+  var dateKind = '확정';
+  var visitVal = '언제든 가능';
   var consentEl = document.getElementById('qcConsent');
   var consentRow = document.getElementById('qcConsentRow');
   var btn = document.getElementById('qcSubmit');
@@ -3842,10 +3922,12 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     if (key === 'tel') telEl.classList.toggle('bad', !!on);
     if (key === 'from' && fromEl) fromEl.classList.toggle('bad', !!on);
     if (key === 'to' && toEl) toEl.classList.toggle('bad', !!on);
+    if (key === 'date' && dateEl) dateEl.classList.toggle('bad', !!on);
+    if (key === 'size' && sizeEl) sizeEl.classList.toggle('bad', !!on);
     if (key === 'consent') consentRow.classList.toggle('bad', !!on);
   }
   function clearErrs(){
-    ['tel', 'from', 'to', 'consent', 'send'].forEach(function(k){ errFor(k, false); });
+    ['tel', 'from', 'to', 'date', 'size', 'consent', 'send'].forEach(function(k){ errFor(k, false); });
   }
 
   function formatTel(v){
@@ -3880,8 +3962,31 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   });
   if (fromEl) fromEl.addEventListener('input', function(){ errFor('from', false); });
   if (toEl) toEl.addEventListener('input', function(){ errFor('to', false); });
+  if (dateEl) dateEl.addEventListener('change', function(){ errFor('date', false); });
+  if (sizeEl) sizeEl.addEventListener('change', function(){ sizeEl.classList.toggle('is-empty', !sizeEl.value); errFor('size', false); });
+  kindBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      dateKind = b.getAttribute('data-kind') || '확정';
+      kindBtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      errFor('date', false);
+    });
+  });
+  visitBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      visitVal = b.getAttribute('data-visit') || '언제든 가능';
+      visitBtns.forEach(function(x){ x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+    });
+  });
   consentEl.addEventListener('change', function(){ errFor('consent', false); });
   form.addEventListener('submit', function(e){ e.preventDefault(); send(); });
+
+  function resetExtra(){
+    if (sizeEl){ sizeEl.value = ''; sizeEl.classList.add('is-empty'); }
+    dateKind = '확정';
+    kindBtns.forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-kind') === '확정' ? 'true' : 'false'); });
+    visitVal = '언제든 가능';
+    visitBtns.forEach(function(x){ x.setAttribute('aria-checked', x.getAttribute('data-visit') === '언제든 가능' ? 'true' : 'false'); });
+  }
 
   againEl.addEventListener('click', function(){
     doneEl.hidden = true;
@@ -3895,6 +4000,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     if (fromEl) fromEl.value = '';
     if (toEl) toEl.value = '';
     if (dateEl) dateEl.value = '';
+    resetExtra();
     consentEl.checked = false;
     clearErrs();
     try { telEl.focus({preventScroll:true}); } catch (err) { telEl.focus(); }
@@ -3919,12 +4025,15 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     var digits = telRaw.replace(/[^0-9]/g, '');
     var fromVal = fromEl ? fromEl.value.trim() : '';
     var toVal = toEl ? toEl.value.trim() : '';
+    var sizeVal = sizeEl ? sizeEl.value : '';
     var firstBad = null;
     clearErrs();
 
     if (!digits || !validTel(digits)){ errFor('tel', true); firstBad = telEl; }
     if (!fromVal){ errFor('from', true); if (!firstBad) firstBad = fromEl; }
     if (!toVal){ errFor('to', true); if (!firstBad) firstBad = toEl; }
+    if (dateKind === '확정' && !(dateEl && dateEl.value)){ errFor('date', true); if (!firstBad) firstBad = dateEl; }
+    if (!sizeVal){ errFor('size', true); if (!firstBad) firstBad = sizeEl; }
     if (!consentEl.checked){ errFor('consent', true); if (!firstBad) firstBad = consentEl; }
     if (firstBad){
       try { firstBad.focus({preventScroll:true}); } catch (err) {}
@@ -3932,13 +4041,15 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     }
 
     var srcTag = (window.GSAnalytics && typeof window.GSAnalytics.getSourceTag === 'function') ? window.GSAnalytics.getSourceTag() : '';
-    var moveText = (dateEl && dateEl.value) ? prettyDate(dateEl.value) : '미정 · 상담 희망';
+    var moveText;
+    if (dateEl && dateEl.value) moveText = prettyDate(dateEl.value) + (dateKind === '예정' ? ' (예정)' : ' (확정)');
+    else moveText = '예정 · 날짜 조율';
     var payload = {
       name: NAME_LABEL,
       tel:  telRaw,
       from: fromVal,
       to:   toVal,
-      date: '이사 예정일: ' + moveText + (srcTag ? ' / ' + srcTag : ''),
+      date: '이사 예정일: ' + moveText + ' / 평수·톤수: ' + sizeVal + ' / 방문 가능: ' + visitVal + (srcTag ? ' / ' + srcTag : ''),
       website: websiteEl ? String(websiteEl.value || '') : ''
     };
 
@@ -3947,7 +4058,10 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     btn.textContent = '남기는 중…';
     if (window.GSAnalytics) window.GSAnalytics.track('quick_callback_submit_attempt', {
       source: 'hero_quick',
-      tel_type: /^01/.test(digits) ? 'mobile' : 'landline'
+      tel_type: /^01/.test(digits) ? 'mobile' : 'landline',
+      date_kind: dateKind,
+      size: sizeVal,
+      visit: visitVal
     });
 
     function ok(data){
