@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="color-scheme" content="light only">
+<meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
 <title>지에스(GS)이사 | 대전·세종 포장이사·보관이사·사무실이사 전문</title>
 <meta name="description" content="대전·세종 포장이사·보관이사·사무실이사·기업이전 전문 GS이사. 신축입주·100평 보관이사, 365일 무료 방문견적 1899-2488">
@@ -335,7 +335,7 @@
     --shadow-pink:0 12px 30px rgba(233,30,99,.13);
     --radius:20px;
     --max:1040px;
-    color-scheme:light only;
+    color-scheme:only light;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -1379,11 +1379,14 @@ h1,h1 .h1-brand,h1 .h1-line,.topbar,.brand,.brand-txt{max-width:100%;min-width:0
 
 /* ================= 화이트 + 핫핑크 테마 (2026-12-08) ================= */
 /* 삼성 인터넷 등 기기 다크모드에서도 흰 배경·진한 글씨 유지 */
-:root{color-scheme:light only}
-html{color-scheme:light only;background-color:#FFFFFF}
+/* 2026-12-31: 표준 표기 'only light'로 통일 + 폼 컨트롤에도 적용 */
+:root{color-scheme:only light}
+html{color-scheme:only light;background-color:#FFFFFF}
 body{background-color:#FFFFFF;color:#111827}
+input,select,textarea,button{color-scheme:only light}
 @media (prefers-color-scheme:dark){
   html,body{background-color:#FFFFFF;color:#111827}
+  :root,input,select,textarea,button{color-scheme:only light}
 }
 /* 섹션 교차 배경: 아주 은은한 화이트 핑크 / 화이트 그레이 */
 .sec-tint{background:#FFF7FA;border:1px solid #FCE7F0;border-radius:26px}
@@ -2145,6 +2148,24 @@ body.qm-lock{overflow:hidden}
 .hq-cell-top{display:flex;align-items:center;gap:4px;min-height:20px;min-width:0}
 .hq-cell-lb{font-size:11.5px;font-weight:800;color:#374151;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
 .hq-cell .qc-input{width:100%;min-width:0;height:44px;font-size:16px;border-radius:12px;padding:0 10px}
+/* 2026-12-31 이사 날짜 빈 칸: 삼성 인터넷(다크모드)에서도 보이도록 '날짜 선택' 안내를 오버레이로 직접 그림 */
+.hq-date-wrap{position:relative;display:block;min-width:0}
+.hq-date-wrap .hq-date{display:block;width:100%}
+.hq-date-ph{display:none;position:absolute;left:9px;top:50%;transform:translateY(-50%);align-items:center;gap:4px;pointer-events:none;font-size:13px;font-weight:700;color:#6B7280;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.hq-date-ph svg{flex:0 0 auto;width:14px;height:14px;display:block}
+.hq-date-wrap.has-hint .hq-date-ph{display:flex}
+.hq-date-wrap.bad .hq-date-ph{color:#DC2626}
+@media (max-width:380px){
+  .hq-date-ph{left:8px;gap:3px;font-size:12.5px}
+  .hq-date-ph svg{width:13px;height:13px}
+}
+.hq-date.is-empty{color:transparent}
+.hq-date.is-empty::-webkit-datetime-edit,
+.hq-date.is-empty::-webkit-datetime-edit-fields-wrapper,
+.hq-date.is-empty::-webkit-datetime-edit-text,
+.hq-date.is-empty::-webkit-datetime-edit-month-field,
+.hq-date.is-empty::-webkit-datetime-edit-day-field,
+.hq-date.is-empty::-webkit-datetime-edit-year-field{color:transparent}
 .hq-cell .hq-date{padding:0 4px 0 8px;font-size:15px}
 .hq-select{appearance:none;-webkit-appearance:none;-moz-appearance:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23E91E63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -2291,7 +2312,10 @@ body.qm-lock{overflow:hidden}
                       <button type="button" data-kind="예정" aria-pressed="false">예정</button>
                     </span>
                   </div>
-                  <input class="qc-input hq-date" id="qcDate" type="date" aria-label="이사 날짜 (확정이면 고르고, 미정이면 예정을 누르세요)" aria-describedby="qcErrDate">
+                  <div class="hq-date-wrap has-hint" id="qcDateWrap">
+                    <input class="qc-input hq-date is-empty" id="qcDate" type="date" aria-label="이사 날짜 (확정이면 고르고, 미정이면 예정을 누르세요)" aria-describedby="qcErrDate">
+                    <span class="hq-date-ph" id="qcDatePh" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span id="qcDatePhTxt">날짜 선택</span></span>
+                  </div>
                 </div>
                 <label class="hq-cell" for="qcSize">
                   <span class="hq-cell-lb">평수·톤수</span>
@@ -3886,6 +3910,8 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   var fromEl = document.getElementById('qcFrom');
   var toEl = document.getElementById('qcTo');
   var dateEl = document.getElementById('qcDate');
+  var dateWrap = document.getElementById('qcDateWrap');
+  var datePhTxt = document.getElementById('qcDatePhTxt');
   var sizeEl = document.getElementById('qcSize');
   var kindWrap = document.getElementById('qcDateKind');
   var kindBtns = kindWrap ? [].slice.call(kindWrap.querySelectorAll('button')) : [];
@@ -3916,13 +3942,26 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
   if (dateEl) dateEl.setAttribute('min', iso);
 
+  /* 2026-12-31 이사 날짜 빈 칸 안내: 값이 없으면 '날짜 선택'(확정) / '미정 가능'(예정) 오버레이 표시
+     - 휴대폰(거친 포인터): 포커스 상태(달력 피커를 취소해 돌아온 경우 포함)에서도 계속 표시
+     - PC(마우스): 포커스하면 네이티브 날짜 입력 세그먼트가 보이도록 오버레이 숨김 */
+  var coarsePtr = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  function syncDateHint(){
+    if (!dateEl || !dateWrap) return;
+    var focused = (document.activeElement === dateEl);
+    var hintOn = !dateEl.value && (!focused || coarsePtr);
+    dateWrap.classList.toggle('has-hint', hintOn);
+    dateEl.classList.toggle('is-empty', hintOn);
+    if (datePhTxt) datePhTxt.textContent = (dateKind === '예정') ? '미정 가능' : '날짜 선택';
+  }
+
   function errFor(key, on){
     var p = form.querySelector('.qc-err[data-err="' + key + '"]');
     if (p) p.classList.toggle('on', !!on);
     if (key === 'tel') telEl.classList.toggle('bad', !!on);
     if (key === 'from' && fromEl) fromEl.classList.toggle('bad', !!on);
     if (key === 'to' && toEl) toEl.classList.toggle('bad', !!on);
-    if (key === 'date' && dateEl) dateEl.classList.toggle('bad', !!on);
+    if (key === 'date' && dateEl){ dateEl.classList.toggle('bad', !!on); if (dateWrap) dateWrap.classList.toggle('bad', !!on); }
     if (key === 'size' && sizeEl) sizeEl.classList.toggle('bad', !!on);
     if (key === 'consent') consentRow.classList.toggle('bad', !!on);
   }
@@ -3962,13 +4001,20 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   });
   if (fromEl) fromEl.addEventListener('input', function(){ errFor('from', false); });
   if (toEl) toEl.addEventListener('input', function(){ errFor('to', false); });
-  if (dateEl) dateEl.addEventListener('change', function(){ errFor('date', false); });
+  if (dateEl){
+    dateEl.addEventListener('change', function(){ errFor('date', false); syncDateHint(); });
+    dateEl.addEventListener('input', function(){ errFor('date', false); syncDateHint(); });
+    dateEl.addEventListener('focus', syncDateHint);
+    dateEl.addEventListener('blur', syncDateHint);
+  }
+  syncDateHint();
   if (sizeEl) sizeEl.addEventListener('change', function(){ sizeEl.classList.toggle('is-empty', !sizeEl.value); errFor('size', false); });
   kindBtns.forEach(function(b){
     b.addEventListener('click', function(){
       dateKind = b.getAttribute('data-kind') || '확정';
       kindBtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       errFor('date', false);
+      syncDateHint();
     });
   });
   visitBtns.forEach(function(b){
@@ -4001,6 +4047,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     if (toEl) toEl.value = '';
     if (dateEl) dateEl.value = '';
     resetExtra();
+    syncDateHint();
     consentEl.checked = false;
     clearErrs();
     try { telEl.focus({preventScroll:true}); } catch (err) { telEl.focus(); }
