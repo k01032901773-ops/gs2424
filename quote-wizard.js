@@ -229,8 +229,22 @@
         var box = closest(root, '.qwm-box');
         if (box) box.scrollTop = 0;
       } else if (!noScroll){
-        try { root.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+        snapIntoView();
       }
+    }
+    /* 2027-01-01 단계 전환 때 부드러운 스크롤을 걸지 않는다(다음 탭이 스크롤 취소로 씹힘).
+       위저드 윗부분이 화면 위로 벗어났을 때만 즉시(애니메이션 없이) 맨 위로 맞춘다. */
+    function snapIntoView(){
+      try {
+        var top = root.getBoundingClientRect().top;
+        if (top >= 0) return;
+        var y = Math.max(0, (window.pageYOffset || document.documentElement.scrollTop || 0) + top - 8);
+        var de = document.documentElement;
+        var prev = de.style.scrollBehavior;
+        de.style.scrollBehavior = 'auto';
+        window.scrollTo(0, y);
+        de.style.scrollBehavior = prev;
+      } catch (e) {}
     }
     function isModal(){ return root.getAttribute('data-qw-modal') === '1'; }
 

@@ -24,6 +24,8 @@
 }
 .qw *{box-sizing:border-box}
 .qw button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* 2027-01-01 탭 1회 즉시 반응(삼성 인터넷 등 모바일 탭 지연·씹힘 방지) */
+.qw button,.qw input,.qw label{touch-action:manipulation}
 .qw .qw-headrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .qw .qw-headr{display:inline-flex;align-items:center;gap:8px;min-width:0}
 /* 2027-01-01 홈 팝업 모드(data-qw-modal="1")에서만 닫기 X 버튼을 보여준다 · /quote/ · /ad/ 는 그대로 */
@@ -37,16 +39,15 @@
 .qw .qw-prog i{flex:1 1 0;height:5px;border-radius:99px;background:#FCE1EC;transition:background .15s}
 .qw .qw-prog i.on{background:var(--qw-pink)}
 .qw .qw-pane{display:none}
-.qw .qw-pane.on{display:block;animation:qwfade .16s ease}
-@keyframes qwfade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+.qw .qw-pane.on{display:block}
 .qw .qw-q{margin:10px 0 2px;font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.3;color:var(--qw-ink);word-break:keep-all}
 .qw .qw-sub{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--qw-mut);letter-spacing:-.02em;line-height:1.45;word-break:keep-all}
 .qw .qw-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--qw-pink);vertical-align:1px;margin:0 1px}
 
 /* 1단계 · 이사 종류 큰 카드 4개 */
 .qw .qw-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
-.qw .qw-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:92px;padding:10px 6px;border-radius:14px;border:1.5px solid var(--qw-pink-b);background:#fff;color:var(--qw-ink);text-align:center;transition:transform .08s,background .15s,border-color .15s}
-.qw .qw-card:active{transform:scale(.98)}
+.qw .qw-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:92px;padding:10px 6px;border-radius:14px;border:1.5px solid var(--qw-pink-b);background:#fff;color:var(--qw-ink);text-align:center;transition:background .15s,border-color .15s}
+.qw .qw-card:active{background:#FFF0F6;border-color:var(--qw-pink)}
 .qw .qw-card .ic{font-size:22px;line-height:1.2}
 .qw .qw-card b{font-size:15px;font-weight:900;letter-spacing:-.03em;word-break:keep-all}
 .qw .qw-card small{font-size:11px;font-weight:700;color:var(--qw-mut);margin-top:1px;word-break:keep-all}
@@ -75,7 +76,7 @@
 /* 3·4단계 · 지역 버튼 */
 .qw .qw-regions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .qw .qw-region{height:46px;border-radius:12px;border:1.5px solid var(--qw-pink-b);background:#fff;font-family:inherit;font-size:15px;font-weight:800;color:var(--qw-ink);letter-spacing:-.02em;padding:0 4px;white-space:nowrap}
-.qw .qw-region:active{transform:scale(.98)}
+.qw .qw-region:active{background:#FFF0F6;border-color:var(--qw-pink)}
 .qw .qw-region.sel{border-color:var(--qw-pink);background:#FFE4EF;color:var(--qw-pink-d);box-shadow:inset 0 0 0 1.5px var(--qw-pink)}
 
 /* 5단계 · 연락처 */
@@ -96,8 +97,8 @@
 .qw .qw-err{display:none;margin:5px 0 0;font-size:12px;font-weight:700;color:#DC2626;text-align:center;line-height:1.4;word-break:keep-all}
 .qw .qw-err.on{display:block}
 .qw .qw-err a{color:#B91C1C;font-weight:800;text-decoration:underline}
-.qw .qw-submit{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:56px;margin-top:10px;border:0;border-radius:14px;background:var(--qw-pink);color:#fff;font-family:inherit;font-size:18px;font-weight:900;letter-spacing:-.02em;box-shadow:0 8px 18px rgba(233,30,99,.28);transition:transform .08s}
-.qw .qw-submit:active{transform:scale(.99)}
+.qw .qw-submit{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:56px;margin-top:10px;border:0;border-radius:14px;background:var(--qw-pink);color:#fff;font-family:inherit;font-size:18px;font-weight:900;letter-spacing:-.02em;box-shadow:0 8px 18px rgba(233,30,99,.28);transition:background .15s}
+.qw .qw-submit:active{background:var(--qw-pink-d)}
 .qw .qw-submit:disabled{opacity:.65;cursor:default}
 .qw .qw-spin{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:qwsp .7s linear infinite}
 @keyframes qwsp{to{transform:rotate(360deg)}}
@@ -156,7 +157,6 @@
   .qw .qw-submit{height:60px;font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){
-  .qw .qw-pane.on{animation:none}
   .qw.qw-flash{animation:none}
   .qw .qw-spin{animation-duration:1.4s}
 }
