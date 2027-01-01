@@ -163,3 +163,28 @@
   .qw.qw-flash{animation:none}
   .qw .qw-spin{animation-duration:1.4s}
 }
+
+/* ================= 2027-01-01 홈(/) 3/5·4/5 전용: 24번가 스타일 정보 바 + 2열 지역 버튼 =================
+   홈 위저드(root[data-qw-home="1"])에만 적용 — /quote/ · /ad/ 는 기존 3열 그대로 */
+.qw .qw-info{display:none}
+.qw[data-qw-home="1"] .qw-info{display:flex;align-items:center;gap:4px;height:44px;margin:-2px 0 0;border-bottom:1px solid #FCE1EC}
+.qw[data-qw-home="1"] .qw-info-back{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:-8px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--qw-ink);line-height:1;flex:0 0 40px;touch-action:manipulation}
+.qw[data-qw-home="1"] .qw-info-back svg{display:block;width:26px;height:26px}
+.qw[data-qw-home="1"] .qw-info-back:active{background:#FFF0F6;color:var(--qw-pink)}
+.qw[data-qw-home="1"] .qw-info-title{flex:1 1 auto;text-align:center;font-size:21px;font-weight:900;letter-spacing:-.03em;line-height:1.2;color:var(--qw-ink)}
+.qw[data-qw-home="1"] .qw-info-sp{flex:0 0 32px;width:32px;height:1px}
+
+/* 3/5·4/5 에서는 기존 배지·진행 막대·질문 문구·하단 이전 버튼을 숨기고 위 정보 바만 보여준다 */
+.qw[data-qw-home="1"][data-qw-step="3"] .qw-head,
+.qw[data-qw-home="1"][data-qw-step="4"] .qw-head,
+.qw[data-qw-home="1"][data-qw-step="3"] .qw-q,
+.qw[data-qw-home="1"][data-qw-step="4"] .qw-q,
+.qw[data-qw-home="1"][data-qw-step="3"] .qw-sub,
+.qw[data-qw-home="1"][data-qw-step="4"] .qw-sub,
+.qw[data-qw-home="1"][data-qw-step="4"] .qw-foot,
+.qw[data-qw-home="1"][data-qw-step="3"] .qw-foot{display:none}
+.qw[data-qw-home="1"][data-qw-step="3"] .qw-regions,
+.qw[data-qw-home="1"][data-qw-step="4"] .qw-regions{grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.qw[data-qw-home="1"] .qw-region{height:48px;border-radius:6px;border:1px solid #F3C6D8;border-left:6px solid #E91E63;background:#fff;text-align:left;padding:0 12px 0 14px;font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:var(--qw-ink);white-space:nowrap;touch-action:manipulation;transform:none}
+.qw[data-qw-home="1"] .qw-region:active{background:#FFF0F6;border-color:var(--qw-pink);border-left-color:#E91E63}
+.qw[data-qw-home="1"] .qw-region.sel{border-color:var(--qw-pink);border-left-color:#E91E63;background:#FFE4EF;color:var(--qw-pink-d);box-shadow:inset 0 0 0 1.5px var(--qw-pink)}

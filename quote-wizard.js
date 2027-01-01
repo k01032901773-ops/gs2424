@@ -44,6 +44,7 @@
     '2027-12': [6, 7, 16, 17, 26, 27]
   };
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function isoOf(y, m, d){ return y + '-' + pad(m) + '-' + pad(d); }
@@ -99,6 +100,11 @@
 
     /* 3 · 출발 지역 */
     h += '<div class="qw-pane" data-pane="3">';
+    h +=   '<div class="qw-info">';
+    h +=     '<button type="button" class="qw-info-back" data-backtop aria-label="이전 단계">' + CHEV + '</button>';
+    h +=     '<strong class="qw-info-title">출발지 정보</strong>';
+    h +=     '<span class="qw-info-sp" aria-hidden="true"></span>';
+    h +=   '</div>';
     h +=   '<h3 class="qw-q">1) 출발지 — 어디서 이사하세요?</h3>';
     h +=   '<p class="qw-sub">출발 지역을 눌러주세요</p>';
     h +=   '<div class="qw-regions" data-regions="from">';
@@ -108,6 +114,11 @@
 
     /* 4 · 도착 지역 */
     h += '<div class="qw-pane" data-pane="4">';
+    h +=   '<div class="qw-info">';
+    h +=     '<button type="button" class="qw-info-back" data-backtop aria-label="이전 단계">' + CHEV + '</button>';
+    h +=     '<strong class="qw-info-title">도착지 정보</strong>';
+    h +=     '<span class="qw-info-sp" aria-hidden="true"></span>';
+    h +=   '</div>';
     h +=   '<div class="qw-fromchip" data-from-chip></div>';
     h +=   '<h3 class="qw-q">2) 도착지 — 어디로 이사하세요?</h3>';
     h +=   '<p class="qw-sub">도착 지역을 눌러주세요</p>';
@@ -154,6 +165,8 @@
   function init(root){
     if (root.getAttribute('data-qw-ready') === '1') return;
     root.setAttribute('data-qw-ready', '1');
+    /* 2027-01-01 홈(/) 3/5·4/5 전용 정보 바·2열 지역 버튼 스타일은 홈 위저드에만 적용 */
+    if (root.getAttribute('data-qw-source') === 'home_hero') root.setAttribute('data-qw-home', '1');
     root.innerHTML = template();
 
     var source = root.getAttribute('data-qw-source') || 'quote_wizard';
@@ -215,6 +228,7 @@
     /* ---------- 단계 이동 ---------- */
     function show(step, noScroll){
       state.step = step;
+      root.setAttribute('data-qw-step', String(step));
       var i;
       for (i = 0; i < panes.length; i++){
         panes[i].classList.toggle('on', panes[i].getAttribute('data-pane') === String(step));
@@ -359,7 +373,7 @@
       if ((el = closest(e.target, '[data-from]'))){ state.from = el.getAttribute('data-from'); state.to = ''; fillSummary(); show(4); return; }
       if ((el = closest(e.target, '[data-to]'))){ state.to = el.getAttribute('data-to'); show(5); return; }
       if ((el = closest(e.target, '[data-edit]'))){ show(1); return; }
-      if ((el = closest(e.target, '[data-back]'))){
+      if ((el = closest(e.target, '[data-back], [data-backtop]'))){
         if (state.step > 1) show(state.step - 1);
         return;
       }
