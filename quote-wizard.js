@@ -431,6 +431,29 @@
       if (first){ try { first.focus({ preventScroll: true }); } catch (e) {} }
     };
 
+    /* 2027-01-01 홈 첫 화면 6칸 카드에서 이사종류를 미리 고른 채로 위저드를 열 때(→ 2단계 날짜부터)
+       TYPES 에 없는 값(해외이사·이사청소 등)이면 1단계부터 연다. */
+    root.qwStart = function(typeVal){
+      var known = false, i;
+      for (i = 0; i < TYPES.length; i++){ if (TYPES[i].v === typeVal) known = true; }
+      if (known){
+        state.type = typeVal;
+        var cards = root.querySelectorAll('[data-type]');
+        for (i = 0; i < cards.length; i++){
+          cards[i].classList.toggle('sel', cards[i].getAttribute('data-type') === typeVal);
+        }
+        show(2, true);
+      } else {
+        show(1, true);
+      }
+      root.classList.remove('qw-flash');
+      void root.offsetWidth;
+      root.classList.add('qw-flash');
+      setTimeout(function(){ root.classList.remove('qw-flash'); }, 1100);
+      var first = root.querySelector('.qw-pane.on .qw-day:not([disabled])') || root.querySelector('.qw-pane.on button:not([disabled])');
+      if (first){ try { first.focus({ preventScroll: true }); } catch (e) {} }
+    };
+
     show(1);
   }
 
