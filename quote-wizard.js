@@ -143,6 +143,7 @@
 
     h += '</div>'; /* /qw-body */
     h += '<div class="qw-foot"><button type="button" class="qw-back" data-back hidden>← 이전</button></div>';
+    h += '<div class="qw-promise">무료 방문견적 · 24시간 상담 <a href="tel:1899-2488">1899-2488</a></div>';
     return h;
   }
 
@@ -208,7 +209,7 @@
     }
 
     /* ---------- 단계 이동 ---------- */
-    function show(step){
+    function show(step, noScroll){
       state.step = step;
       var i;
       for (i = 0; i < panes.length; i++){
@@ -220,7 +221,7 @@
       backBtn.hidden = isDone || step === 1;
       if (step === 2) renderCal();
       if (step === 5){ fillSummary(); }
-      try { root.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      if (!noScroll){ try { root.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
     }
 
     function renderCal(){
@@ -418,6 +419,17 @@
         fail((err && err.name === 'AbortError') ? 'timeout' : 'network');
       });
     }
+
+    /* 2027-01-01 외부 버튼(홈 data-quote 등)에서 위저드를 열 때: 1단계로 되돌리고 첫 선택지를 포커스·강조 */
+    root.qwOpen = function(){
+      if (state.step !== 'done') show(1, true);
+      root.classList.remove('qw-flash');
+      void root.offsetWidth;
+      root.classList.add('qw-flash');
+      setTimeout(function(){ root.classList.remove('qw-flash'); }, 1100);
+      var first = root.querySelector('.qw-pane.on .qw-card') || root.querySelector('.qw-pane.on button:not([disabled])');
+      if (first){ try { first.focus({ preventScroll: true }); } catch (e) {} }
+    };
 
     show(1);
   }
