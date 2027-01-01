@@ -137,7 +137,7 @@
     h +=     '<button type="button" class="qw-edit" data-edit="1">선택 바꾸기</button>';
     h +=   '</div>';
     h +=   '<label class="qw-lb" for="qwTel">휴대폰 번호</label>';
-    h +=   '<input class="qw-tel" data-tel type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">';
+    h +=   '<div class="qw-telbox"><span class="qw-telpre" aria-hidden="true">010 -</span><input class="qw-tel" id="qwTel" data-tel type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="9" placeholder="1234-5678"></div>';
     h +=   '<p class="qw-err" data-err="tel" role="alert">휴대폰 번호를 정확히 입력해 주세요.</p>';
     h +=   '<label class="qw-agree" data-agree><input type="checkbox" data-consent><span>견적 상담을 위한 <b>개인정보 수집·이용에 동의</b>합니다 (필수)</span></label>';
     h +=   '<p class="qw-err" data-err="consent" role="alert">개인정보 수집·이용 동의가 필요합니다.</p>';
@@ -178,6 +178,7 @@
     var prog = [].slice.call(root.querySelectorAll('.qw-prog i'));
     var backBtn = root.querySelector('[data-back]');
     var telEl = root.querySelector('[data-tel]');
+    var telBox = root.querySelector('.qw-telbox');
     var consentEl = root.querySelector('[data-consent]');
     var agreeEl = root.querySelector('[data-agree]');
     var submitBtn = root.querySelector('[data-submit]');
@@ -199,7 +200,7 @@
 
     function errEl(key){ return root.querySelector('.qw-err[data-err="' + key + '"]'); }
     function showErr(key, on){ var e = errEl(key); if (e) e.classList.toggle('on', !!on); }
-    function clearErrs(){ showErr('tel', false); showErr('consent', false); showErr('send', false); telEl.classList.remove('bad'); agreeEl.classList.remove('bad'); }
+    function clearErrs(){ showErr('tel', false); showErr('consent', false); showErr('send', false); telEl.classList.remove('bad'); if (telBox) telBox.classList.remove('bad'); agreeEl.classList.remove('bad'); }
 
     function track(name, params){
       if (window.GSAnalytics && typeof window.GSAnalytics.track === 'function'){
@@ -315,26 +316,19 @@
       });
     }
 
-    /* ---------- 연락처 입력 ---------- */
-    function formatTel(v){
-      var d = String(v || '').replace(/[^0-9]/g, '').slice(0, 11);
+    /* ---------- 연락처 입력 (2027-01-01: '010 -' 고정 + 8자리 4-4 포맷) ---------- */
+    function formatTel8(v){
+      var d = String(v || '').replace(/[^0-9]/g, '');
+      /* 자동완성·붙여넣기로 010 이 앞에 붙어 들어온 경우 앞 010 제거 */
+      if (d.slice(0, 3) === '010' && d.length >= 9 && d.length <= 11) d = d.slice(3);
+      d = d.slice(0, 8);
       if (!d) return '';
-      if (d.length <= 3) return d;
-      if (d.slice(0, 2) === '02'){
-        if (d.length <= 5) return d.slice(0, 2) + '-' + d.slice(2);
-        if (d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4);
-        return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6, 10);
-      }
-      if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
-      if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(d.length - 4);
-      return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
-    }
-    function validTel(digits){
-      return /^01[016789]\d{7,8}$/.test(digits) || /^0[2-9]\d{7,9}$/.test(digits);
+      if (d.length <= 4) return d;
+      return d.slice(0, 4) + '-' + d.slice(4, 8);
     }
     telEl.addEventListener('input', function(){
-      telEl.value = formatTel(telEl.value);
-      telEl.classList.remove('bad'); showErr('tel', false);
+      telEl.value = formatTel8(telEl.value);
+      telEl.classList.remove('bad'); if (telBox) telBox.classList.remove('bad'); showErr('tel', false);
     });
     consentEl.addEventListener('change', function(){
       agreeEl.classList.remove('bad'); showErr('consent', false);
@@ -393,15 +387,15 @@
     function submit(){
       if (state.busy) return;
       clearErrs();
-      var tel = telEl.value.trim();
-      var digits = tel.replace(/[^0-9]/g, '');
+      var digits8 = telEl.value.replace(/[^0-9]/g, '');
       var firstBad = null;
-      if (!digits || !validTel(digits)){ telEl.classList.add('bad'); showErr('tel', true); firstBad = telEl; }
+      if (!/^\d{8}$/.test(digits8)){ telEl.classList.add('bad'); if (telBox) telBox.classList.add('bad'); showErr('tel', true); firstBad = telEl; }
       if (!consentEl.checked){ agreeEl.classList.add('bad'); showErr('consent', true); if (!firstBad) firstBad = consentEl; }
       if (firstBad){ try { firstBad.focus({ preventScroll: true }); } catch (e) { try { firstBad.focus(); } catch (e2) {} } return; }
 
       if (!state.type || !state.from || !state.to){ show(1); return; }
 
+      var tel = '010-' + digits8.slice(0, 4) + '-' + digits8.slice(4, 8);
       var tag = srcTag();
       var payload = {
         name: '[간편견적]',
