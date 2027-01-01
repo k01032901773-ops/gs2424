@@ -3,6 +3,8 @@
    2027-01-01 신설 · 홈(/)과 /quote/ 공용 (2027-01-01 벤치마크: 24번가 30초 간편견적신청 4단계)
    ------------------------------------------------------------
    사용: <section class="qw" data-qw data-qw-source="home_hero" data-qw-path="/"></section>
+   옵션: data-default-tag="[유입: meta_ad / page:/ad/]" — 현재 URL 에 UTM·네이버 광고 파라미터가 없을 때 쓸 기본 유입 꼬리표(메타 광고 전용 /ad/)
+         파라미터가 있으면 analytics.js 의 getSourceTag() 값으로 바뀐다.
    흐름: ① 이사 종류 → ② 이사 날짜(손없는 날 달력 · 날짜 미정) → ③ 출발 지역 → ④ 도착 지역 → ⑤ 연락처
    전송: 기존 Apps Script 웹앱(CALLBACK_URL) 그대로 (name·tel·from·to·date·website)
    측정: analytics.js 의 detail_quote_submit_attempt / success / error (성공 시 네이버 전환·부정클릭 '견적 1건' 표시)
@@ -151,6 +153,7 @@
 
     var source = root.getAttribute('data-qw-source') || 'quote_wizard';
     var path = root.getAttribute('data-qw-path') || '/quote/';
+    var defaultTag = root.getAttribute('data-default-tag') || '';
 
     var panes = [].slice.call(root.querySelectorAll('.qw-pane'));
     var stepNum = root.querySelector('[data-stepnum]');
@@ -185,9 +188,23 @@
         try { window.GSAnalytics.track(name, params || {}); } catch (e) {}
       }
     }
+    /* 유입 꼬리표: data-default-tag 가 있으면(메타 광고 전용 랜딩 등) 현재 URL 에
+       광고 파라미터가 있을 때만 analytics.js 꼬리표를 쓰고, 없으면 기본값을 쓴다. */
+    var CAMPAIGN_KEYS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','n_media','n_keyword','n_ad'];
+    function hasUrlCampaign(){
+      try {
+        var sp = new URLSearchParams(location.search || '');
+        for (var i = 0; i < CAMPAIGN_KEYS.length; i++){
+          if (sp.get(CAMPAIGN_KEYS[i])) return true;
+        }
+      } catch (e) {}
+      return false;
+    }
     function srcTag(){
-      return (window.GSAnalytics && typeof window.GSAnalytics.getSourceTag === 'function')
+      var t = (window.GSAnalytics && typeof window.GSAnalytics.getSourceTag === 'function')
         ? window.GSAnalytics.getSourceTag() : '';
+      if (defaultTag && !hasUrlCampaign()) return defaultTag;
+      return t || defaultTag;
     }
 
     /* ---------- 단계 이동 ---------- */

@@ -22,6 +22,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script src="/analytics.js"></script>
+<link rel="stylesheet" href="/quote-wizard.css?v=20270101">
+<script src="/quote-wizard.js?v=20270101" defer></script>
 <style>
   :root{
     color-scheme: only light;
@@ -76,76 +78,6 @@
   .hero p{margin:10px 0 0;font-size:13px;font-weight:600;color:rgba(255,255,255,.94);line-height:1.55;word-break:keep-all}
   .qwrap{margin-top:-48px;padding:0 14px 22px;position:relative}
   #quote{scroll-margin-top:6px}
-
-  /* ============ 4칸 간편견적 카드 ============ */
-  .qcard{background:#fff;border-radius:22px;padding:17px 15px 14px;box-shadow:0 16px 36px rgba(120,10,60,.20),0 2px 6px rgba(0,0,0,.05)}
-  .f{margin-top:13px}
-  .f:first-child{margin-top:0}
-  .f-lb{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:#2B2F39;letter-spacing:-.02em;margin-bottom:6px;line-height:1.3}
-  .f-lb svg{width:15px;height:15px;flex:0 0 auto;color:var(--pink);display:block}
-  .f-lb small{font-weight:700;color:#8B92A0;font-size:11px;margin-left:1px}
-  .f-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-  .f-top .f-lb{margin-bottom:0}
-  .inp{display:block;width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:16.5px;font-weight:700;color:var(--ink);background:#fff;outline:none;letter-spacing:-.01em;-webkit-appearance:none;appearance:none}
-  .inp::placeholder{color:#9AA1AD;font-weight:600;opacity:1}
-  .inp:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(233,30,115,.13)}
-  .inp.bad{border-color:#DC2626;background:#FFF6F7}
-
-  .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-  .type-btn{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:#fff;color:#3A3F4B;height:48px;border-radius:13px;font-size:14px;font-weight:800;letter-spacing:-.035em;cursor:pointer;padding:0 4px;white-space:nowrap;line-height:1}
-  .type-btn.is-on{border:2px solid var(--pink);background:var(--pink-soft);color:var(--pink-d);font-weight:900;padding:0 3px}
-  .type-btn.is-on::before{content:'✓ ';font-weight:900}
-
-  .und{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:#fff;color:#5F6673;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;cursor:pointer;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
-  .und::before{content:'';width:8px;height:8px;border-radius:50%;background:#C9CED8;flex:0 0 auto}
-  .und.is-on{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-d)}
-  .und.is-on::before{background:var(--pink)}
-
-  .date-wrap{position:relative;display:block}
-  .date-wrap .date{display:block;width:100%;padding-right:8px}
-  .date-ph{display:none;position:absolute;left:14px;top:50%;transform:translateY(-50%);align-items:center;gap:6px;pointer-events:none;font-size:15px;font-weight:700;color:#8B92A0;letter-spacing:-.01em;line-height:1;white-space:nowrap}
-  .date-ph svg{flex:0 0 auto;width:17px;height:17px;display:block}
-  .date-wrap.has-hint .date-ph{display:flex}
-  .date-wrap.bad .date-ph{color:#DC2626}
-  .date.is-empty{color:transparent}
-  .date.is-empty::-webkit-datetime-edit,
-  .date.is-empty::-webkit-datetime-edit-fields-wrapper,
-  .date.is-empty::-webkit-datetime-edit-text,
-  .date.is-empty::-webkit-datetime-edit-month-field,
-  .date.is-empty::-webkit-datetime-edit-day-field,
-  .date.is-empty::-webkit-datetime-edit-year-field{color:transparent}
-  .date:disabled{background:#F4F5F7;color:#8B92A0;-webkit-text-fill-color:#8B92A0;opacity:1}
-  .date:disabled::-webkit-calendar-picker-indicator{opacity:.35}
-
-  .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
-  .quick-lb{font-size:11px;font-weight:700;color:#8B92A0;margin-right:1px}
-  .qchip{border:0;background:#F1F3F6;color:#4B5160;font-size:12px;font-weight:800;padding:7px 10px;border-radius:999px;cursor:pointer;letter-spacing:-.02em;line-height:1.2}
-  .qchip:active{background:var(--pink-soft);color:var(--pink-d)}
-
-  .consent{display:flex;align-items:flex-start;gap:7px;margin:13px 2px 0;font-size:11.5px;font-weight:600;color:#6A707C;line-height:1.4;letter-spacing:-.02em;cursor:pointer}
-  .consent input{width:17px;height:17px;margin:1px 0 0;accent-color:var(--pink);flex:0 0 auto}
-  .consent.bad{color:#DC2626}
-  .err{display:none;margin:8px 2px 0;font-size:12.5px;font-weight:800;color:#DC2626;line-height:1.45;letter-spacing:-.02em}
-  .err.on{display:block}
-
-  .cta{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;min-height:62px;border:0;border-radius:16px;background:linear-gradient(140deg,#FF5A9B 0%,#E91E73 55%,#C4165F 100%);color:#fff;font-weight:900;font-size:19.5px;letter-spacing:-.045em;box-shadow:0 10px 22px rgba(233,30,115,.36),inset 0 1px 0 rgba(255,255,255,.32);cursor:pointer;padding:8px 10px;line-height:1.25}
-  .cta:active{transform:scale(.985)}
-  .cta:disabled{opacity:.72;cursor:default}
-  .spin{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
-  @keyframes sp{to{transform:rotate(360deg)}}
-  .hnote{margin:10px 0 0;text-align:center;font-size:11.5px;font-weight:700;color:#6A707C;line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
-  .hnote b{color:var(--pink-d);font-weight:900}
-  .hnote a{color:var(--ink);font-weight:900;text-decoration:none;border-bottom:1.5px solid #C9CED8;white-space:nowrap}
-  .fail{display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF1F2;color:#B91C1C;font-size:12.5px;font-weight:700;line-height:1.5;text-align:center;letter-spacing:-.02em}
-  .fail.on{display:block}
-  .fail a{color:#B91C1C;font-weight:900}
-
-  .done{display:none;background:#fff;border-radius:22px;padding:28px 18px 24px;text-align:center;box-shadow:0 16px 36px rgba(120,10,60,.20)}
-  .done.on{display:block}
-  .done-ico{width:58px;height:58px;border-radius:50%;margin:0 auto 12px;background:var(--pink);color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(233,30,115,.34)}
-  .done h2{margin:0 0 8px;font-size:22px;font-weight:900;letter-spacing:-.045em;color:var(--ink)}
-  .done p{margin:0 0 16px;font-size:14px;color:#3A3F4B;line-height:1.65;font-weight:500}
-  .done-call{display:inline-flex;align-items:center;gap:6px;background:var(--pink);color:#fff;text-decoration:none;font-weight:900;font-size:16px;padding:14px 22px;border-radius:14px;box-shadow:0 8px 18px rgba(233,30,115,.30)}
 
   /* ============ 공통 섹션 ============ */
   .sec{padding:44px 0 46px}
@@ -229,7 +161,6 @@
     .hero h1{font-size:27px}
     .hd-txt small{font-size:9.5px}
     .hd-call{font-size:12.5px;padding:8px 10px}
-    .cta{font-size:18px}
     .pl-r{font-size:18px}
     .steps b{font-size:10px}
   }
@@ -257,115 +188,17 @@
     </div>
   </header>
 
-  <!-- 2. 히어로 + 4칸 간편견적 카드 -->
+  <!-- 2. 히어로 + 30초 간편견적 5단계 위저드 -->
   <section class="hero" id="quote" aria-labelledby="heroTitle">
     <div class="hero-in">
       <span class="hero-badge">대전·세종·계룡 직영 포장이사</span>
-      <h1 id="heroTitle">이사 견적,<br>4칸이면 <em>충분</em>합니다</h1>
-      <p>이사종류 · 날짜 · 출발지 · 도착지만 적어 주세요.<br>GS이사 직영팀이 확인 후 연락드립니다.</p>
+      <h1 id="heroTitle">이사 견적,<br>30초면 <em>충분</em>합니다</h1>
+      <p>이사종류 · 날짜 · 출발지 · 도착지 · 연락처만 눌러 주세요.<br>GS이사 직영팀이 확인 후 연락드립니다.</p>
     </div>
 
     <div class="qwrap">
-      <form class="qcard" id="adForm" novalidate>
-        <!-- 이사종류 -->
-        <div class="f">
-          <span class="f-lb" id="typeLb">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5V6.5h11.5v10"/><path d="M14 9.5h4.2l3.3 3.5v3.5H14"/><circle cx="7" cy="17.8" r="1.9"/><circle cx="17" cy="17.8" r="1.9"/></svg>
-            이사종류
-          </span>
-          <div class="type-grid" id="typeGrid" role="radiogroup" aria-labelledby="typeLb">
-            <button type="button" class="type-btn is-on" data-type="가정이사·포장이사" aria-pressed="true" role="radio" aria-checked="true">가정이사·포장이사</button>
-            <button type="button" class="type-btn" data-type="원룸·소형이사" aria-pressed="false" role="radio" aria-checked="false">원룸·소형이사</button>
-            <button type="button" class="type-btn" data-type="보관이사" aria-pressed="false" role="radio" aria-checked="false">보관이사</button>
-            <button type="button" class="type-btn" data-type="사무실이사" aria-pressed="false" role="radio" aria-checked="false">사무실이사</button>
-          </div>
-        </div>
-
-        <!-- 이사예정일 -->
-        <div class="f">
-          <div class="f-top">
-            <label class="f-lb" for="adDate">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
-              이사예정일
-            </label>
-            <button type="button" class="und" id="undecidedBtn" aria-pressed="false">미정 가능</button>
-          </div>
-          <div class="date-wrap has-hint" id="dateWrap">
-            <input class="inp date is-empty" id="adDate" type="date" aria-label="이사 예정일 (모르면 미정 가능을 눌러 주세요)">
-            <span class="date-ph" id="datePh" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
-              <span id="datePhTxt">날짜 선택</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- 출발지 -->
-        <div class="f">
-          <label class="f-lb" for="adFrom">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-            출발지 <small>(동·지역)</small>
-          </label>
-          <input class="inp" id="adFrom" type="text" placeholder="예: 대전 관저동" maxlength="40" autocomplete="off" enterkeyhint="next">
-          <div class="quick" aria-label="자주 찾는 출발지">
-            <span class="quick-lb">자주 찾는 곳</span>
-            <button type="button" class="qchip" data-target="adFrom" data-val="대전 관저동">관저동</button>
-            <button type="button" class="qchip" data-target="adFrom" data-val="대전 도안동">도안동</button>
-            <button type="button" class="qchip" data-target="adFrom" data-val="대전 둔산동">둔산동</button>
-            <button type="button" class="qchip" data-target="adFrom" data-val="세종">세종</button>
-          </div>
-        </div>
-
-        <!-- 도착지 -->
-        <div class="f">
-          <label class="f-lb" for="adTo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-            도착지 <small>(동·지역)</small>
-          </label>
-          <input class="inp" id="adTo" type="text" placeholder="예: 세종 아름동" maxlength="40" autocomplete="off" enterkeyhint="next">
-          <div class="quick" aria-label="자주 찾는 도착지">
-            <span class="quick-lb">자주 찾는 곳</span>
-            <button type="button" class="qchip" data-target="adTo" data-val="대전 도안동">도안동</button>
-            <button type="button" class="qchip" data-target="adTo" data-val="대전 관저동">관저동</button>
-            <button type="button" class="qchip" data-target="adTo" data-val="세종 아름동">아름동</button>
-            <button type="button" class="qchip" data-target="adTo" data-val="계룡">계룡</button>
-          </div>
-        </div>
-
-        <!-- 연락처 -->
-        <div class="f">
-          <label class="f-lb" for="adTel">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
-            연락처 <small>(휴대폰 번호)</small>
-          </label>
-          <input class="inp" id="adTel" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-0000-0000">
-        </div>
-
-        <div class="hp" aria-hidden="true">
-          <label>Website<input type="text" id="adWebsite" tabindex="-1" autocomplete="off"></label>
-        </div>
-
-        <label class="consent" id="consentRow">
-          <input type="checkbox" id="adConsent" checked>
-          <span>견적 상담을 위한 개인정보 수집·이용에 동의합니다.</span>
-        </label>
-
-        <p class="err" id="adErr" role="alert"></p>
-
-        <button type="button" class="cta" id="adSubmit">무료 견적·방문상담 신청</button>
-
-        <p class="hnote">신청 후 <b>10분 내</b> 확인 전화 · 단순 시세는 <a href="tel:1899-2488">1899-2488</a></p>
-
-        <div class="fail" id="adFail">
-          전송이 잠시 지연됐습니다. 다시 눌러주시거나 <a href="tel:1899-2488">1899-2488</a>로 바로 전화 주세요.
-        </div>
-      </form>
-
-      <div class="done" id="doneBox" role="status">
-        <div class="done-ico" aria-hidden="true">✓</div>
-        <h2 id="doneTitle">신청이 완료됐습니다!</h2>
-        <p id="doneText"><strong>GS이사 김성준 대표</strong>가 내용 확인 후<br>빠르게 연락드리겠습니다.<br>급하신 경우 바로 전화 주세요.</p>
-        <a class="done-call" href="tel:1899-2488">☎ 1899-2488 바로 전화</a>
-      </div>
+      <!-- 2027-01-01 30초 간편견적: 홈·/quote/ 와 같은 공용 5단계 위저드 (/quote-wizard.js) · 메타 광고 전용 유입 꼬리표 기본값 유지 -->
+      <section class="qw" data-qw data-qw-source="ad_landing" data-qw-path="/ad/" data-default-tag="[유입: meta_ad / page:/ad/]" aria-label="30초 간편견적"></section>
     </div>
   </section>
 
@@ -575,244 +408,5 @@
 
 </div>
 
-<script>
-(function(){
-  'use strict';
-  /* 기존 GS이사 간편견적과 같은 Apps Script 웹앱으로 전송 (구글 시트 기록 → iwinv → 솔라피 문자 알림) */
-  var CALLBACK_URL = 'https://script.google.com/macros/s/AKfycbzk3YaYPuCNVXRUO_xhSJVGfkzA690LeeaGpImWvpIIo1FeIvR1-PPy7up93L8Yuwxf/exec';
-  var TIMEOUT_MS = 20000;
-  var PAGE = '/ad/';
-
-  function $(id){ return document.getElementById(id); }
-
-  var form = $('adForm');
-  var doneBox = $('doneBox');
-  var doneTitle = $('doneTitle');
-  var doneText = $('doneText');
-  var typeBtns = Array.prototype.slice.call(document.querySelectorAll('.type-btn'));
-  var undecidedBtn = $('undecidedBtn');
-  var dateEl = $('adDate');
-  var dateWrap = $('dateWrap');
-  var datePhTxt = $('datePhTxt');
-  var fromEl = $('adFrom');
-  var toEl = $('adTo');
-  var telEl = $('adTel');
-  var consentEl = $('adConsent');
-  var consentRow = $('consentRow');
-  var websiteEl = $('adWebsite');
-  var errEl = $('adErr');
-  var submitBtn = $('adSubmit');
-  var failEl = $('adFail');
-
-  var typeVal = '가정이사·포장이사';
-  var undecided = false;
-  var busy = false;
-
-  function track(name, params){
-    if (window.GSAnalytics && typeof window.GSAnalytics.track === 'function'){
-      try { window.GSAnalytics.track(name, params || {}); } catch (e) {}
-    }
-  }
-
-  /* 유입 꼬리표: UTM/광고 파라미터가 있으면 analytics.js 값을 그대로,
-     없으면(메타 광고에서 바로 들어온 경우) meta_ad 로 기록 */
-  function srcTag(){
-    try {
-      var sp = new URLSearchParams(location.search || '');
-      var keys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','n_media','n_keyword','n_ad'];
-      var has = false;
-      for (var i = 0; i < keys.length; i++){ if (sp.get(keys[i])) { has = true; break; } }
-      if (has && window.GSAnalytics && typeof window.GSAnalytics.getSourceTag === 'function'){
-        var t = window.GSAnalytics.getSourceTag();
-        if (t) return t;
-      }
-    } catch (e) {}
-    return '[유입: meta_ad / page:' + PAGE + ']';
-  }
-
-  /* 전화번호 자동 하이픈 */
-  telEl.addEventListener('input', function(){
-    var d = telEl.value.replace(/[^0-9]/g, '').slice(0, 11);
-    if (d.length > 7) telEl.value = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
-    else if (d.length > 3) telEl.value = d.slice(0, 3) + '-' + d.slice(3);
-    else telEl.value = d;
-    telEl.classList.remove('bad');
-    clearErr();
-  });
-  function isValidTel(v){
-    var d = v.replace(/[^0-9]/g, '');
-    return d.length >= 9 && d.length <= 11;
-  }
-
-  /* 이사종류 선택 */
-  typeBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      typeBtns.forEach(function(x){
-        x.classList.remove('is-on');
-        x.setAttribute('aria-pressed', 'false');
-        x.setAttribute('aria-checked', 'false');
-      });
-      b.classList.add('is-on');
-      b.setAttribute('aria-pressed', 'true');
-      b.setAttribute('aria-checked', 'true');
-      typeVal = b.getAttribute('data-type') || typeVal;
-    });
-  });
-
-  /* 이사예정일: 오늘 이전 선택 불가 + '미정 가능' 토글 + 빈 칸 안내 오버레이(삼성 인터넷 다크모드 대응) */
-  (function(){
-    var now = new Date();
-    var minIso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-    dateEl.setAttribute('min', minIso);
-  })();
-  function syncDate(){
-    var has = !!(dateEl.value) && !undecided;
-    dateEl.classList.toggle('is-empty', !has);
-    dateWrap.classList.toggle('has-hint', !has);
-    datePhTxt.textContent = undecided ? '미정 가능 · 상담 때 조율' : '날짜 선택';
-    dateEl.disabled = undecided;
-  }
-  function onDateInput(){
-    dateEl.classList.remove('bad');
-    dateWrap.classList.remove('bad');
-    if (dateEl.value && undecided){
-      undecided = false;
-      undecidedBtn.classList.remove('is-on');
-      undecidedBtn.setAttribute('aria-pressed', 'false');
-    }
-    syncDate();
-    clearErr();
-  }
-  dateEl.addEventListener('input', onDateInput);
-  dateEl.addEventListener('change', onDateInput);
-  undecidedBtn.addEventListener('click', function(){
-    undecided = !undecided;
-    undecidedBtn.classList.toggle('is-on', undecided);
-    undecidedBtn.setAttribute('aria-pressed', undecided ? 'true' : 'false');
-    if (undecided) dateEl.value = '';
-    syncDate();
-    clearErr();
-  });
-  syncDate();
-
-  /* 자주 찾는 곳 버튼 */
-  Array.prototype.slice.call(document.querySelectorAll('.qchip')).forEach(function(c){
-    c.addEventListener('click', function(){
-      var target = $(c.getAttribute('data-target'));
-      if (!target) return;
-      target.value = c.getAttribute('data-val') || '';
-      target.classList.remove('bad');
-      clearErr();
-    });
-  });
-
-  fromEl.addEventListener('input', function(){ fromEl.classList.remove('bad'); clearErr(); });
-  toEl.addEventListener('input', function(){ toEl.classList.remove('bad'); clearErr(); });
-  consentEl.addEventListener('change', function(){ consentRow.classList.remove('bad'); clearErr(); });
-
-  function clearErr(){
-    errEl.textContent = '';
-    errEl.classList.remove('on');
-    failEl.classList.remove('on');
-  }
-  function showErr(msg, el){
-    errEl.textContent = msg;
-    errEl.classList.add('on');
-    if (el){
-      el.classList.add('bad');
-      try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true }); } catch (e) {}
-    }
-  }
-
-  function prettyDate(v){
-    var d = new Date(v + 'T00:00:00');
-    var wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
-    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + wd + ')';
-  }
-
-  function send(payload){
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch (e) {} }, TIMEOUT_MS) : null;
-    return fetch(CALLBACK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload),
-      signal: ctrl ? ctrl.signal : undefined
-    })
-    .then(function(res){ return res.json(); })
-    .then(function(data){ if (timer) clearTimeout(timer); return data; })
-    .catch(function(err){ if (timer) clearTimeout(timer); throw err; });
-  }
-
-  function showDone(data){
-    if (data && data.duplicate){
-      doneTitle.textContent = '이미 접수되어 있어요!';
-      doneText.innerHTML = '<strong>GS이사 김성준 대표</strong>가 방금 같은 번호로 접수된 내용을 확인하고 연락드리겠습니다.';
-    } else {
-      doneTitle.textContent = '신청이 완료됐습니다!';
-      doneText.innerHTML = '<strong>GS이사 김성준 대표</strong>가 내용 확인 후<br>빠르게 연락드리겠습니다.<br>급하신 경우 바로 전화 주세요.';
-    }
-    form.hidden = true;
-    doneBox.classList.add('on');
-    try { document.getElementById('quote').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { window.scrollTo(0, 0); }
-  }
-
-  submitBtn.addEventListener('click', function(){
-    if (busy) return;
-    clearErr();
-    fromEl.classList.remove('bad');
-    toEl.classList.remove('bad');
-    telEl.classList.remove('bad');
-    consentRow.classList.remove('bad');
-
-    var fromVal = fromEl.value.trim();
-    var toVal = toEl.value.trim();
-    if (!fromVal){ showErr('출발지 동·지역을 입력해 주세요.', fromEl); return; }
-    if (!toVal){ showErr('도착지 동·지역을 입력해 주세요.', toEl); return; }
-    if (!isValidTel(telEl.value)){ showErr('휴대폰 번호를 정확히 입력해 주세요.', telEl); return; }
-    if (!consentEl.checked){
-      consentRow.classList.add('bad');
-      errEl.textContent = '개인정보 수집·이용에 동의해 주세요.';
-      errEl.classList.add('on');
-      return;
-    }
-
-    var moveText = (undecided || !dateEl.value) ? '미정 · 상담 희망' : prettyDate(dateEl.value);
-    var tag = srcTag();
-    var payload = {
-      name: '[광고견적]',
-      tel: telEl.value.trim(),
-      from: '[' + typeVal + '] ' + fromVal,
-      to: toVal,
-      date: '이사 예정일: ' + moveText + ' / 경로: ' + PAGE + (tag ? ' / ' + tag : ''),
-      website: websiteEl ? String(websiteEl.value || '') : ''
-    };
-
-    busy = true;
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<span class="spin"></span>신청 중…';
-    track('quick_callback_submit_attempt', { source: 'ad_landing', type: typeVal });
-
-    send(payload).then(function(data){
-      busy = false;
-      submitBtn.disabled = false;
-      submitBtn.textContent = '무료 견적·방문상담 신청';
-      if (data && data.ok !== false){
-        track('quick_callback_submit_success', { source: 'ad_landing', type: typeVal, duplicate: !!(data && data.duplicate) });
-        showDone(data);
-      } else {
-        track('quick_callback_submit_error', { source: 'ad_landing', type: typeVal, reason: 'not_ok' });
-        failEl.classList.add('on');
-      }
-    }).catch(function(){
-      busy = false;
-      submitBtn.disabled = false;
-      submitBtn.textContent = '무료 견적·방문상담 신청';
-      track('quick_callback_submit_error', { source: 'ad_landing', type: typeVal, reason: 'network' });
-      failEl.classList.add('on');
-    });
-  });
-})();
-</script>
 </body>
 </html>
