@@ -99,7 +99,7 @@
 
     /* 3 · 출발 지역 */
     h += '<div class="qw-pane" data-pane="3">';
-    h +=   '<h3 class="qw-q">어디서 이사하세요?</h3>';
+    h +=   '<h3 class="qw-q">1) 출발지 — 어디서 이사하세요?</h3>';
     h +=   '<p class="qw-sub">출발 지역을 눌러주세요</p>';
     h +=   '<div class="qw-regions" data-regions="from">';
     for (i = 0; i < REGIONS.length; i++) h += '<button type="button" class="qw-region" data-from="' + REGIONS[i] + '">' + REGIONS[i] + '</button>';
@@ -108,7 +108,8 @@
 
     /* 4 · 도착 지역 */
     h += '<div class="qw-pane" data-pane="4">';
-    h +=   '<h3 class="qw-q">어디로 이사하세요?</h3>';
+    h +=   '<div class="qw-fromchip" data-from-chip></div>';
+    h +=   '<h3 class="qw-q">2) 도착지 — 어디로 이사하세요?</h3>';
     h +=   '<p class="qw-sub">도착 지역을 눌러주세요</p>';
     h +=   '<div class="qw-regions" data-regions="to">';
     for (i = 0; i < REGIONS.length; i++) h += '<button type="button" class="qw-region" data-to="' + REGIONS[i] + '">' + REGIONS[i] + '</button>';
@@ -223,6 +224,7 @@
       for (i = 0; i < prog.length; i++) prog[i].className = (isDone || i < step) ? 'on' : '';
       backBtn.hidden = isDone || step === 1;
       if (step === 2) renderCal();
+      if (step === 4) fillFromChip();
       if (step === 5){ fillSummary(); }
       if (isModal()){
         /* 2027-01-01 홈 팝업: 화면 고정 팝업 안에서 그 자리로 넘어간다 — 페이지 스크롤을 움직이지 않는다 */
@@ -271,6 +273,12 @@
       daysEl.innerHTML = html;
       navBtns[0].disabled = view.getTime() <= minView.getTime();
       navBtns[1].disabled = view.getTime() >= maxView.getTime();
+    }
+
+    /* 2027-01-01 4/5(도착) 화면이 3/5(출발)와 같아 보이지 않도록, 방금 고른 출발지를 제목 위에 표시 */
+    function fillFromChip(){
+      var el = root.querySelector('[data-from-chip]');
+      if (el) el.textContent = '출발: ' + (state.from || '-') + ' ✓ → 도착 지역 선택';
     }
 
     function fillSummary(){
@@ -348,7 +356,7 @@
         show(3);
         return;
       }
-      if ((el = closest(e.target, '[data-from]'))){ state.from = el.getAttribute('data-from'); show(4); return; }
+      if ((el = closest(e.target, '[data-from]'))){ state.from = el.getAttribute('data-from'); state.to = ''; fillSummary(); show(4); return; }
       if ((el = closest(e.target, '[data-to]'))){ state.to = el.getAttribute('data-to'); show(5); return; }
       if ((el = closest(e.target, '[data-edit]'))){ show(1); return; }
       if ((el = closest(e.target, '[data-back]'))){

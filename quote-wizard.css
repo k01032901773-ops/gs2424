@@ -74,6 +74,9 @@
 .qw .qw-ghost{display:block;width:100%;min-height:46px;margin-top:8px;border-radius:12px;border:1.5px dashed #F3A6C6;background:#FFF7FA;color:var(--qw-pink-d);font-size:13.5px;font-weight:800;letter-spacing:-.02em;padding:8px 10px;line-height:1.3;word-break:keep-all}
 
 /* 3·4단계 · 지역 버튼 */
+/* 4/5(도착) 화면: 방금 고른 출발지를 제목 위 분홍 칩으로 표시 */
+.qw .qw-fromchip{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:999px;background:#FFE4EF;color:#BE185D;font-size:14px;font-weight:900;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.qw .qw-fromchip:empty{display:none}
 .qw .qw-regions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .qw .qw-region{height:46px;border-radius:12px;border:1.5px solid var(--qw-pink-b);background:#fff;font-family:inherit;font-size:15px;font-weight:800;color:var(--qw-ink);letter-spacing:-.02em;padding:0 4px;white-space:nowrap}
 .qw .qw-region:active{background:#FFF0F6;border-color:var(--qw-pink)}
