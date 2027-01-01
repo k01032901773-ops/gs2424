@@ -19,6 +19,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://gs2424.com/kakao/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gs2424.com/guide/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
