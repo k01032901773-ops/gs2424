@@ -35,6 +35,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=20261209">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261209">
 <script src="/analytics.js"></script>
+<link rel="stylesheet" href="/quote-wizard.css?v=20270101">
+<script src="/quote-wizard.js?v=20270101" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -2262,6 +2264,18 @@ body.qm-lock{overflow:hidden}
   .cta-inner .btn-kakao b{font-size:11.5px}
   .cta-inner .btn-kakao small{font-size:8px}
 }
+
+/* ================= 2027-01-01 첫 화면 30초 간편견적(탭 5단계) + 접힌 상세 폼 ================= */
+.hero-quick .qw{text-align:left}
+.qc-more{margin-top:7px}
+.qc-more > summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 4px;font-size:12.5px;font-weight:800;color:#6B7280;letter-spacing:-.02em;cursor:pointer;user-select:none;text-decoration:underline;text-underline-offset:2px;line-height:1.35}
+.qc-more > summary::-webkit-details-marker{display:none}
+.qc-more > summary::after{content:'▾';font-size:11px;text-decoration:none;transition:transform .15s}
+.qc-more[open] > summary{color:#BE185D;margin-bottom:4px}
+.qc-more[open] > summary::after{transform:rotate(180deg)}
+@media (min-width:900px){
+  .qc-more > summary{font-size:13px}
+}
 </style>
 <noscript><style>.rev{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -2293,7 +2307,11 @@ body.qm-lock{overflow:hidden}
         </a>
 
         <div class="hero-quick" id="quickCall">
-          <!-- 2026-12-31 진성 방문견적 필터: 신청 후 10분 내 확인 전화 · 출발/도착 동 · 이사 날짜(확정/예정) · 평수·톤수 · 방문 가능 시간 -->
+          <!-- 2027-01-01 30초 간편견적: 벤치마크 24번가 '30초 간편견적신청'처럼 한 화면에 질문 하나(탭 5단계) · /quote-wizard.js 공용 -->
+          <section class="qw" data-qw data-qw-source="home_hero" data-qw-path="/" aria-label="30초 간편견적"></section>
+          <!-- 2026-12-31 진성 방문견적 필터(연락처·출발/도착 동·이사 날짜(확정/예정)·평수·톤수·방문 가능 시간)는 아래 '자세히 남기기'에 그대로 유지 -->
+          <details class="qc-more" id="qcMore">
+          <summary>전화번호·동·평수·방문시간까지 한 번에 남기기</summary>
           <form class="hq-card" id="qcForm" novalidate>
             <div class="hq-head">
               <div class="hq-title">무료 방문견적 <span>10초 간편견적</span></div>
@@ -2387,6 +2405,7 @@ body.qm-lock{overflow:hidden}
               </div>
             </div>
           </div>
+          </details>
         </div>
 
         <p class="hero-facts">★ 4.89 리뷰 93건 · 직영 8대 · 당일 추가요금 0원</p>
@@ -3191,7 +3210,7 @@ body.qm-lock{overflow:hidden}
       </span>
       <small>전화 상담 · 24시간</small>
     </a>
-    <a class="btn btn-ghost" href="#quickCall" id="ctaQuick" data-analytics="cta_bar_quote" data-place="bottom_bar">
+    <a class="btn btn-ghost" href="/quote/" id="ctaQuick" data-analytics="cta_bar_quote" data-place="bottom_bar">
       <b>간편견적</b>
     </a>
     <a class="btn btn-kakao" href="https://pf.kakao.com/_xaQeSn" target="_blank" rel="noopener" data-analytics="cta_bar_kakao" data-place="bottom_bar">
@@ -4192,18 +4211,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     });
   }
 
-  /* 모바일 하단 고정 바 '간편견적' → 첫 화면 간편견적 입력으로 부드럽게 이동 + 연락처 칸 포커스 */
-  var barQuote = document.getElementById('ctaQuick');
-  if (barQuote){
-    barQuote.addEventListener('click', function(e){
-      e.preventDefault();
-      if (!form.hidden){
-        try { telEl.focus({preventScroll:true}); } catch (err) { telEl.focus(); }
-      }
-      try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-      catch (err) { box.scrollIntoView(); }
-    });
-  }
+  /* 2027-01-01 모바일 하단 고정 바 '간편견적' → /quote/ 30초 간편견적 화면으로 바로 이동 (기존: 첫 화면 폼으로 스크롤) */
 })();
 </script>
 <script>

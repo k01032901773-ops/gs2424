@@ -18,6 +18,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <script src="/analytics.js" defer></script>
+  <link rel="stylesheet" href="/quote-wizard.css?v=20270101">
+  <script src="/quote-wizard.js?v=20270101" defer></script>
   <style>
     :root {
       --pink: #ec008c;
@@ -502,6 +504,27 @@
       color: #b91c1c;
       font-weight: 800;
     }
+    /* 2027-01-01 30초 간편견적 아래 큰 전화 버튼 */
+    .call-now {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 50px;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--pink);
+      background: #fff;
+      color: var(--pink-dark);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .call-now b { font-weight: 900; }
+    .call-now:active { background: var(--pink-soft); }
     /* 하단 정보 */
     footer {
       margin-top: auto;
@@ -757,11 +780,16 @@
     </section>
 
     <main class="card">
-      <figure class="field-photo">
-        <img src="/field-ladder.jpg" alt="대전 아파트 현장에서 사다리차와 GS이사 탑차로 작업 중인 실제 모습" width="675" height="900" loading="eager" decoding="async">
-      </figure>
-
       <div class="cta-area" id="ctaArea">
+        <!-- 2027-01-01 30초 간편견적: 한 화면에 질문 하나 (탭 5단계) · /quote-wizard.js -->
+        <section class="qw" data-qw data-qw-source="quote_wizard" data-qw-path="/quote/" aria-label="30초 간편견적"></section>
+
+        <a class="call-now" href="tel:1899-2488" data-analytics="quote_call_big">📞 전화가 더 편하시면 <b>1899-2488</b></a>
+
+        <figure class="field-photo" style="margin-top:12px">
+          <img src="/field-ladder.jpg" alt="대전 아파트 현장에서 사다리차와 GS이사 탑차로 작업 중인 실제 모습" width="675" height="900" loading="eager" decoding="async">
+        </figure>
+
         <a class="calc-btn" id="calcBtn" href="/#calc">🧮 30초 이사비용 계산기 열기</a>
 
         <div class="quick-box" id="quickBox">
@@ -923,6 +951,17 @@
     /* 계산기 버튼: 지금 페이지의 UTM·쿼리 문자열을 그대로 붙여 홈페이지 계산기(#calc)로 이동 */
     try {
       calcBtn.setAttribute('href', '/' + (window.location.search || '') + '#calc');
+    } catch (e) {}
+
+    /* 2027-01-01: /quote/#detail 로 들어오면 '상세 조건까지 같이 남기기' 폼을 펼치고 이동 */
+    try {
+      if (window.location.hash === '#detail') {
+        var moreEl = $('moreDetails');
+        if (moreEl) {
+          moreEl.open = true;
+          setTimeout(function(){ try { moreEl.scrollIntoView({ block: 'start' }); } catch (e) {} }, 200);
+        }
+      }
     } catch (e) {}
 
     function getSrcTag(){

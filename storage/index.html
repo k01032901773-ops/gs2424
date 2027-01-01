@@ -550,6 +550,11 @@ body{color:#111827;background-color:#FFFFFF}
 .wh-addr b{display:block;margin-top:3px;font-size:14px;font-weight:800;color:#111827;line-height:1.45}
 .wh-addr small{display:block;margin-top:3px;font-size:11px;font-weight:700;color:#6B7280}
 
+/* 2027-01-01: 보관이사 랜딩에서 /quote/ 30초 간편견적(탭 5단계)으로 바로 이동 */
+.hero-wizard{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;padding:9px 12px;border-radius:13px;background:#FFF0F6;border:1.5px solid #F9A8D4;color:#BE185D;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.35;text-align:center;word-break:keep-all}
+.hero-wizard b{font-weight:900;color:#E91E63}
+.hero-wizard:active{background:#FFE4EF}
+
 </style>
 
 </head>
@@ -611,7 +616,7 @@ body{color:#111827;background-color:#FFFFFF}
         <p class="qc-err" data-err="consent" role="alert">개인정보 수집·이용 동의가 필요합니다.</p>
         <p class="qc-err" data-err="send" role="alert">전송이 안 됐습니다. 잠시 후 다시 눌러주시거나 1899-2488로 전화 주세요.</p>
         <div class="qc-foot">
-          <a class="qc-detail" href="/#quote">상세견적 신청 →</a>
+          <a class="qc-detail" href="/quote/">30초 간편견적 · 상세 신청 →</a>
           <span class="qc-note">전화번호는 상담 용도로만 사용합니다</span>
         </div>
         <input type="hidden" id="qcName" value="[간편콜백]">
@@ -640,6 +645,7 @@ body{color:#111827;background-color:#FFFFFF}
         </div>
       </div>
     </div>
+    <a class="hero-wizard" href="/quote/" data-analytics="storage_hero_wizard">📝 이사 종류·날짜·지역 눌러서 <b>30초 간편견적</b> 신청 →</a>
     <p class="hero-note">24시간 연중무휴 상담 · 무료 방문견적 · 대표번호 <b>1899-2488</b> · 문자 <b>010-3290-1773</b></p>
   </header>
 
