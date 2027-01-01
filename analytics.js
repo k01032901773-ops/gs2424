@@ -1,9 +1,11 @@
 /* ============================================================
    GS이사 홈페이지 공통 방문·문의 분석 스크립트 (2026-12-21)
    ------------------------------------------------------------
-   기록하는 이벤트 (8가지 · 2026-12-21 간편콜백/상세견적 분리 + 성공/실패 확인)
+   기록하는 이벤트 (2027-01-01 quote_step·kakao_click 추가)
      - phone_click                    : 전화(tel:) 버튼 클릭
      - quote_open                     : 상세 간편견적 창 열림
+     - quote_step                     : 30초 간편견적 위저드 단계 이동 (step 1~5 또는 done)
+     - kakao_click                    : 카톡 상담(/kakao/ · pf.kakao.com) 버튼 클릭
      - quick_callback_submit_attempt  : 히어로 '전화번호만 남기기' 콜백 전송 시도
      - quick_callback_submit_success  : 히어로 간편콜백 실제 접수(응답 {ok:true}) 확인
      - quick_callback_submit_error    : 히어로 간편콜백 전송 실패(네트워크·시간초과·HTTP·{ok:false})
@@ -35,6 +37,8 @@
   var ALLOWED = {
     phone_click: 1,
     quote_open: 1,
+    quote_step: 1,
+    kakao_click: 1,
     quick_callback_submit_attempt: 1,
     quick_callback_submit_success: 1,
     quick_callback_submit_error: 1,
@@ -52,20 +56,28 @@
   }
   function detectAttribution(){
     var q = {};
+    var hasNaPm = false;
     try {
       var sp = new URLSearchParams(location.search || '');
       ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','n_keyword','n_ad','n_rank','n_match','n_media'].forEach(function(k){
         var v = sp.get(k);
         if (v) q[k] = String(v).trim().slice(0, 80);
       });
+      /* 2027-01-01 네이버 쇼핑·플레이스 광고 파라미터 NaPm (대소문자 구분) */
+      var napm = sp.get('NaPm') || sp.get('napm') || sp.get('NAPM');
+      if (napm && String(napm).trim()) hasNaPm = true;
     } catch (e) {}
 
-    var hasCampaign = !!(q.utm_source || q.utm_medium || q.utm_campaign || q.utm_term || q.n_keyword || q.n_ad);
+    /* 2027-01-01: n_media 만 있거나 NaPm 만 있어도 네이버 광고클릭(naver / cpc)으로 잡는다 */
+    var isNaverClick = !!(q.n_ad || q.n_keyword || q.n_media || hasNaPm);
+    var hasCampaign = !!(q.utm_source || q.utm_medium || q.utm_campaign || q.utm_term || q.utm_content || isNaverClick);
     var saved = readAttr();
     if (hasCampaign) {
+      /* 2027-01-01: sessionStorage 에 'direct' 등 예전 값이 이미 있어도,
+         UTM·광고 파라미터가 새로 붙은 유입은 항상 새 값으로 덮어쓴다. */
       var fresh = {
-        utm_source: q.utm_source || (q.n_ad || q.n_keyword ? 'naver' : ''),
-        utm_medium: q.utm_medium || (q.n_ad || q.n_keyword ? 'cpc' : ''),
+        utm_source: q.utm_source || (isNaverClick ? 'naver' : ''),
+        utm_medium: q.utm_medium || (isNaverClick ? 'cpc' : ''),
         utm_campaign: q.utm_campaign || '',
         utm_term: q.utm_term || q.n_keyword || '',
         utm_content: q.utm_content || '',
@@ -374,6 +386,22 @@
     if (href.indexOf('tel:') !== 0) return;
     track('phone_click', {
       source: el.getAttribute('data-analytics') || (typeof el.className === 'string' && el.className) || 'tel_link',
+      place: el.getAttribute('data-place') || ''
+    });
+  }, true);
+
+  /* 2027-01-01 카톡 상담(/kakao/ · 카카오톡 채널 pf.kakao.com) 버튼 클릭도 모든 페이지에서 자동 포착 */
+  document.addEventListener('click', function(e){
+    var el = e.target;
+    while (el && el !== document && !(el.tagName === 'A' && el.getAttribute && el.getAttribute('href'))){
+      el = el.parentNode;
+    }
+    if (!el || el === document || el.tagName !== 'A') return;
+    var href = el.getAttribute('href') || '';
+    var isKakao = (href.indexOf('/kakao') === 0 || href.indexOf('https://pf.kakao.com') === 0 || href.indexOf('http://pf.kakao.com') === 0);
+    if (!isKakao) return;
+    track('kakao_click', {
+      source: el.getAttribute('data-analytics') || (typeof el.className === 'string' && el.className) || 'kakao_link',
       place: el.getAttribute('data-place') || ''
     });
   }, true);

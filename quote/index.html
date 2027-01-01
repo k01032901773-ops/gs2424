@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <script src="/analytics.js" defer></script>
-  <link rel="stylesheet" href="/quote-wizard.css?v=20270101g">
-  <script src="/quote-wizard.js?v=20270101g" defer></script>
+  <link rel="stylesheet" href="/quote-wizard.css?v=20270101h">
+  <script src="/quote-wizard.js?v=20270101h" defer></script>
   <style>
     :root {
       --pink: #ec008c;
@@ -50,6 +50,8 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      /* 2027-01-01 하단 고정 바 높이만큼 아래 여유 */
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
     }
     .sr-only {
       position: absolute;
@@ -157,7 +159,7 @@
     }
     /* 현장 사진 */
     .field-photo {
-      margin: 0 0 12px;
+      margin: 14px 0 0;
       border-radius: 12px;
       overflow: hidden;
       background: #e5e7eb;
@@ -178,6 +180,7 @@
       gap: 6px;
       width: 100%;
       height: 52px;
+      margin-top: 12px;
       border-radius: 12px;
       border: 1.5px solid var(--pink);
       background: #fff;
@@ -628,6 +631,65 @@
       text-decoration: underline;
       font-weight: 600;
     }
+    /* 2027-01-01 하단 고정 바: 전화 · 카톡 사진 견적 · 간편견적(맨 위) 모두 1탭 */
+    .qbar {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      z-index: 50;
+      width: 100%;
+      max-width: 480px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 7px;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,.97);
+      border-top: 1px solid #E6E8ED;
+      box-shadow: 0 -6px 18px rgba(17,24,39,.08);
+    }
+    .qb {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      min-width: 0;
+      height: 54px;
+      border-radius: 13px;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      line-height: 1.12;
+    }
+    .qb b {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .qb small {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      opacity: .86;
+    }
+    .qb svg { width: 15px; height: 15px; flex: 0 0 auto; display: block; }
+    .qb-call { background: linear-gradient(140deg,#FF5A9B,#EC008C 55%,#C90077); color: #fff; box-shadow: 0 6px 16px rgba(236,0,140,.28); }
+    .qb-call b { font-size: 15.5px; letter-spacing: -0.01em; }
+    .qb-call small { opacity: .92; }
+    .qb-kakao { background: #FEE500; color: #191600; border: 1.5px solid #E6C200; box-shadow: 0 2px 8px rgba(250,225,0,.28); }
+    .qb-quote { background: #111827; color: #fff; }
+    @media (max-width: 360px) {
+      .qbar { gap: 5px; padding-left: 8px; padding-right: 8px; }
+      .qb b { font-size: 12px; }
+      .qb-call b { font-size: 14.5px; }
+      .qb small { font-size: 8.5px; }
+    }
   </style>
   <script type="application/ld+json">
 {
@@ -853,7 +915,7 @@
   </script>
 </head>
 <body>
-  <div class="wrap">
+  <div class="wrap" id="top">
     <header class="topbar">
       <div class="brand">
         <span class="brand-badge">GS</span>
@@ -874,12 +936,6 @@
         <section class="qw" data-qw data-qw-home="1" data-qw-source="quote_wizard" data-qw-path="/quote/" aria-label="30초 간편견적"></section>
 
         <a class="call-now" href="tel:1899-2488" data-analytics="quote_call_big">📞 전화가 더 편하시면 <b>1899-2488</b></a>
-
-        <figure class="field-photo" style="margin-top:12px">
-          <img src="/field-ladder.jpg" alt="대전 아파트 현장에서 사다리차와 GS이사 탑차로 작업 중인 실제 모습" width="675" height="900" loading="eager" decoding="async">
-        </figure>
-
-        <a class="calc-btn" id="calcBtn" href="/#calc">🧮 30초 이사비용 계산기 열기</a>
 
         <div class="quick-box" id="quickBox">
           <h2 class="quick-title">번호만 남기면 <span>바로 전화드려요</span></h2>
@@ -905,6 +961,11 @@
             <a href="tel:1899-2488">1899-2488</a>로 바로 전화 주세요.
           </div>
         </div>
+
+        <!-- 2027-01-01: 현장 사진은 1칸 콜백 아래로 내려 첫 화면에 위저드·1칸 콜백이 먼저 보이게 -->
+        <figure class="field-photo">
+          <img src="/field-ladder.jpg" alt="대전 아파트 현장에서 사다리차와 GS이사 탑차로 작업 중인 실제 모습" width="675" height="900" loading="eager" decoding="async">
+        </figure>
 
         <details class="more" id="moreDetails">
           <summary>상세 조건까지 같이 남기기<span class="chev" aria-hidden="true">▾</span></summary>
@@ -1003,6 +1064,9 @@
             </div>
           </div>
         </details>
+
+        <!-- 2027-01-01: 첫 화면 이탈을 부르던 계산기 버튼을 콜백·상세 폼 아래로 내림 -->
+        <a class="calc-btn" id="calcBtn" href="/#calc">🧮 30초 이사비용 계산기 열기</a>
       </div>
 
       <div class="done-box" id="doneBox">
@@ -1022,6 +1086,22 @@
       화물자동차 운송사업 허가 제 일반2018-01 호 (2007.01.05. 허가 · 대전광역시 서구청장)<br>
       대전광역시 서구 복수남로 31, 301호 · 상담 1899-2488
     </footer>
+
+    <!-- 2027-01-01 하단 고정 바: 전화 · 카톡 사진 견적 · 간편견적(맨 위) -->
+    <nav class="qbar" aria-label="상담 바로가기">
+      <a class="qb qb-call" href="tel:1899-2488" data-analytics="quote_bar_call" data-place="bottom_bar" aria-label="1899-2488 전화 상담">
+        <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>1899-2488</b>
+        <small>전화 상담 · 24시간</small>
+      </a>
+      <a class="qb qb-kakao" href="/kakao/" data-analytics="quote_bar_kakao" data-place="bottom_bar" aria-label="카톡으로 사진 견적 받기">
+        <b>💬 카톡</b>
+        <small>사진 견적</small>
+      </a>
+      <a class="qb qb-quote" href="#top" data-analytics="quote_bar_quote" data-place="bottom_bar" aria-label="맨 위 간편견적 위저드로 이동">
+        <b>간편견적 쓰기</b>
+        <small>맨 위로 ↑</small>
+      </a>
+    </nav>
   </div>
 
   <script>

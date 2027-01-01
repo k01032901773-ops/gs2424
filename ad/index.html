@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script src="/analytics.js"></script>
-<link rel="stylesheet" href="/quote-wizard.css?v=20270101g">
-<script src="/quote-wizard.js?v=20270101g" defer></script>
+<link rel="stylesheet" href="/quote-wizard.css?v=20270101h">
+<script src="/quote-wizard.js?v=20270101h" defer></script>
 <style>
   :root{
     color-scheme: only light;
@@ -150,11 +150,16 @@
   .ft a{color:#E1E4EA;text-decoration:underline;text-underline-offset:2px}
   .ft .ft-copy{margin:12px 0 0;color:#6F7787;font-size:10.5px}
 
-  /* ============ 모바일 하단 고정 바 ============ */
-  .fixbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:50;width:100%;max-width:480px;display:grid;grid-template-columns:1.15fr .85fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #E6E8ED;box-shadow:0 -6px 18px rgba(26,29,36,.08)}
-  .fb{display:flex;align-items:center;justify-content:center;gap:6px;height:52px;border-radius:14px;text-decoration:none;font-weight:900;letter-spacing:-.035em;font-size:15px;white-space:nowrap}
-  .fb svg{width:18px;height:18px;flex:0 0 auto;display:block}
+  /* ============ 모바일 하단 고정 바 (2027-01-01: 전화 · 카톡 사진 견적 · 간편견적 = 홈과 동일 3버튼) ============ */
+  .fixbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:50;width:100%;max-width:480px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #E6E8ED;box-shadow:0 -6px 18px rgba(26,29,36,.08)}
+  .fb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;height:54px;border-radius:14px;text-decoration:none;font-weight:900;letter-spacing:-.035em;white-space:nowrap;line-height:1.12}
+  .fb b{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:900;letter-spacing:-.03em;line-height:1.15}
+  .fb small{font-size:9px;font-weight:800;letter-spacing:-.02em;line-height:1.15;opacity:.86}
+  .fb svg{width:15px;height:15px;flex:0 0 auto;display:block}
   .fb-call{background:linear-gradient(140deg,#FF5A9B,#E91E73 55%,#C4165F);color:#fff;box-shadow:0 6px 16px rgba(233,30,115,.32)}
+  .fb-call b{font-size:15.5px;letter-spacing:-.01em}
+  .fb-call small{opacity:.92}
+  .fb-kakao{background:#FEE500;color:#191600;border:1.5px solid #E6C200;box-shadow:0 2px 8px rgba(250,225,0,.28)}
   .fb-quote{background:#1A1D24;color:#fff}
 
   @media (max-width:360px){
@@ -163,6 +168,10 @@
     .hd-call{font-size:12.5px;padding:8px 10px}
     .pl-r{font-size:18px}
     .steps b{font-size:10px}
+    .fixbar{gap:5px;padding-left:8px;padding-right:8px}
+    .fb b{font-size:12px}
+    .fb-call b{font-size:14.5px}
+    .fb small{font-size:8.5px}
   }
 </style>
 </head>
@@ -242,7 +251,7 @@
         · 위 금액은 참고 범위이며, 정확한 금액은 무료 방문견적에서 확정합니다.
       </p>
 
-      <a class="mid-cta" href="#quote">무료견적 신청하고 정확한 금액 받기</a>
+      <a class="mid-cta" href="#quote" aria-label="맨 위로 올라가 간편견적 쓰기">맨 위로 견적 쓰기 ↑</a>
     </div>
   </section>
 
@@ -394,15 +403,19 @@
     <p class="ft-copy">© 2027 GS이사. All rights reserved.</p>
   </footer>
 
-  <!-- 모바일 하단 고정 바 -->
+  <!-- 모바일 하단 고정 바 (2027-01-01: 전화 · 카톡 사진 견적 · 간편견적) -->
   <nav class="fixbar" aria-label="상담 바로가기">
-    <a class="fb fb-call" href="tel:1899-2488">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
-      전화 상담 <b>1899-2488</b>
+    <a class="fb fb-call" href="tel:1899-2488" data-analytics="ad_bar_call" data-place="bottom_bar" aria-label="1899-2488 전화 상담">
+      <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>1899-2488</b>
+      <small>전화 상담 · 24시간</small>
     </a>
-    <a class="fb fb-quote" href="#quote">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5 17.5 10.5"/></svg>
-      간편견적 위로
+    <a class="fb fb-kakao" href="/kakao/" data-analytics="ad_bar_kakao" data-place="bottom_bar" aria-label="카톡으로 사진 견적 받기">
+      <b>💬 카톡</b>
+      <small>사진 견적</small>
+    </a>
+    <a class="fb fb-quote" href="#quote" data-analytics="ad_bar_quote" data-place="bottom_bar" aria-label="맨 위로 올라가 간편견적 쓰기">
+      <b>간편견적 쓰기</b>
+      <small>맨 위로 ↑</small>
     </a>
   </nav>
 

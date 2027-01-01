@@ -228,6 +228,7 @@
 
     /* ---------- 단계 이동 ---------- */
     function show(step, noScroll){
+      var prevStep = state.step;
       state.step = step;
       root.setAttribute('data-qw-step', String(step));
       var i;
@@ -241,6 +242,10 @@
       if (step === 2) renderCal();
       if (step === 4) fillFromChip();
       if (step === 5){ fillSummary(); }
+      /* 2027-01-01 단계가 실제로 바뀔 때만 quote_step 이벤트(단계 번호) 전송 */
+      if (String(prevStep) !== String(step)){
+        track('quote_step', { step: isDone ? 'done' : step, total: TOTAL, from_step: String(prevStep), source: source });
+      }
       if (isModal()){
         /* 2027-01-01 홈 팝업: 화면 고정 팝업 안에서 그 자리로 넘어간다 — 페이지 스크롤을 움직이지 않는다 */
         var box = closest(root, '.qwm-box');
@@ -464,15 +469,19 @@
       });
     }
 
-    /* 2027-01-01 외부 버튼(홈 data-quote 등)에서 위저드를 열 때: 1단계로 되돌리고 첫 선택지를 포커스·강조 */
+    /* 2027-01-01 외부 버튼(홈 data-quote 등)에서 위저드를 열 때:
+       이미 2/5~5/5 를 진행 중이면 그 단계를 그대로 둔다(1/5로 되돌리지 않음). 완료 화면도 그대로 둔다. */
     root.qwOpen = function(){
-      if (state.step !== 'done') show(1, true);
+      if (state.step === 1 || !state.step) show(1, true);
       root.classList.remove('qw-flash');
       void root.offsetWidth;
       root.classList.add('qw-flash');
       setTimeout(function(){ root.classList.remove('qw-flash'); }, 1100);
-      var first = root.querySelector('.qw-pane.on .qw-card') || root.querySelector('.qw-pane.on button:not([disabled])');
-      if (first){ try { first.focus({ preventScroll: true }); } catch (e) {} }
+      /* 1/5 에서만 첫 선택지(이사 종류 카드)에 포커스 */
+      if (state.step === 1){
+        var first = root.querySelector('.qw-pane.on .qw-card');
+        if (first){ try { first.focus({ preventScroll: true }); } catch (e) {} }
+      }
     };
 
     /* 2027-01-01 홈 첫 화면 4칸 카드에서 이사종류를 미리 고른 채로 위저드를 열 때(→ 2단계 날짜부터)
