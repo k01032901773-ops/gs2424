@@ -2157,109 +2157,6 @@ input,select,textarea,button{color-scheme:only light}
 @media (min-width:900px){
   .qc-more > summary{font-size:13px}
 }
-
-/* ================= 2027-01-01 홈 첫 화면: 이사몰(2424.net) 모바일 첫 화면 방식 =================
-   상단 로고·전화 → 파란 신뢰 띠 → 제목 '포장이사 가격비교' → 4칸 카드(가정·사무실·원룸·보관, 자체 SVG 아이콘)
-   → 카드 아래 큰 버튼 → 카드·버튼을 누르면 30초 간편견적 5단계 위저드가 화면 맨 위 팝업으로 바로 열림 */
-@media (max-width:899px){
-  .topbar{padding:10px 0 8px}
-  .head-call{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:900;color:#fff;background:linear-gradient(140deg,#FF5E97,#E91E63);padding:8px 12px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 6px 14px rgba(233,30,99,.26)}
-}
-@media (max-width:480px){ .topbar .brand-tag{display:none} }
-.hm-band{display:flex;align-items:center;justify-content:center;gap:7px;background:#144DBE;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;padding:8px 10px;margin:2px -18px 0;white-space:nowrap;overflow:hidden}
-.hm-title{margin:14px 0 0;text-align:center;font-family:'Do Hyeon','Pretendard',sans-serif;font-weight:400;font-size:30px;line-height:1.15;letter-spacing:-.02em;color:#111827}
-.hm-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.hm-card{--hm-ink:#111827;--hm-pk:#E91E63;--hm-pk2:#BE185D;--hm-mut:#6B7280;--hm-tile:#F4F7FF;--hm-bg:#FFFFFF;--hm-bd:#F3C6D8;
-  display:flex;flex-direction:column;padding:0;border:1.5px solid var(--hm-bd);border-radius:14px;background:var(--hm-bg);overflow:hidden;text-align:center;font-family:inherit;color:var(--hm-ink);cursor:pointer;box-shadow:0 4px 12px rgba(17,24,39,.05);transition:transform .08s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color-scheme:only light}
-.hm-card:active{transform:scale(.985)}
-.hm-fig{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:var(--hm-tile);border-bottom:1px solid var(--hm-bd);overflow:hidden}
-.hm-fig svg{display:block;width:66px;height:46px;color:var(--hm-ink)}
-.hm-fig svg .pk{fill:var(--hm-pk);stroke:var(--hm-pk)}
-.hm-fig svg .pks{fill:none;stroke:var(--hm-pk)}
-.hm-fig svg .wh{fill:var(--hm-bg);stroke:var(--hm-ink)}
-.hm-fig svg .pkw{fill:var(--hm-bg);stroke:none}
-.hm-txt{display:block;padding:7px 6px 9px;min-width:0}
-.hm-txt b{display:block;font-size:15px;font-weight:900;letter-spacing:-.035em;color:var(--hm-ink);line-height:1.2;white-space:nowrap}
-.hm-txt small{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:var(--hm-mut);letter-spacing:-.035em;line-height:1.3;word-break:keep-all}
-.hm-txt small.hm-l1{font-size:11.5px;font-weight:800;color:var(--hm-ink)}
-.hm-txt small.hm-l2{font-weight:800;color:var(--hm-pk2)}
-.hm-cta{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:56px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(140deg,#FF4D7E,#E91E63 58%,#C9155A);color:#fff;font-family:inherit;font-size:18px;font-weight:900;letter-spacing:-.02em;box-shadow:0 10px 22px rgba(233,30,99,.32),inset 0 1px 0 rgba(255,255,255,.3);cursor:pointer;transition:transform .08s ease;touch-action:manipulation}
-.hm-cta:active{transform:scale(.99)}
-.hm-note{margin:8px 0 0;text-align:center;font-size:11.5px;font-weight:700;color:#6B7280;letter-spacing:-.02em;line-height:1.45;word-break:keep-all}
-.hm-note b{color:#BE185D;font-weight:800}
-
-/* 30초 간편견적 팝업(홈 전용): 화면 맨 위 중앙에 바로 뜨고, 2→5단계는 페이지 스크롤 없이 그 자리에서 넘어간다 */
-html.qwm-open,body.qwm-open{overflow:hidden}
-#quickCall.qwm{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-start;justify-content:center;padding:10px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-#quickCall.qwm[hidden]{display:none!important}
-#quickCall .qwm-bk{position:fixed;inset:0;background:rgba(17,24,39,.58)}
-#quickCall .qwm-box{position:relative;z-index:1;width:min(440px,100%);margin:0 auto;background:#FFFFFF;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);color-scheme:only light}
-#quickCall .qwm-box .qw{border:0;box-shadow:none;background:#FFFFFF;border-radius:20px;padding:12px 12px 8px;margin:0}
-#quickCall .qwm-box .qc-more{padding:0 6px 6px}
-#quickCall .qwm-box .qc-more > summary{font-size:12px;padding:8px 4px}
-@media (min-width:900px){
-  #quickCall.qwm{align-items:center;padding:16px}
-  #quickCall .qwm-box{width:min(460px,100%)}
-}
-.hero-quick[hidden]{display:none}
-@media (max-width:899px){
-  .hero-copy > .hm-band{order:1}
-  .hero-copy > .hm-title{order:2}
-  .hero-copy > .hm-cards{order:3}
-  .hero-copy > .hm-cta{order:4}
-  .hero-copy > .hm-note{order:5}
-  .hero-copy > #quickCall{order:9}
-  .hero-copy > .kakao-cta{order:8}
-}
-@media (max-width:359px){
-  .hm-title{font-size:26px}
-  .hm-txt b{font-size:14px}
-  .hm-txt small{font-size:10px}
-  .hm-txt small.hm-l1{font-size:11px}
-  .hm-txt{padding:6px 4px 8px}
-  .hm-fig svg{width:58px;height:40px}
-}
-@media (min-width:900px){
-  .hero-left{max-width:880px}
-  .hm-band{margin:0 -26px;font-size:13px;padding:10px 14px}
-  .hm-title{font-size:42px;margin-top:22px}
-  .hm-cards{grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
-  .hm-card{border-radius:18px}
-  .hm-fig{aspect-ratio:16/10}
-  .hm-fig svg{width:82px;height:56px}
-  .hm-txt{padding:10px 8px 13px}
-  .hm-txt b{font-size:18px}
-  .hm-txt small{font-size:12px}
-  .hm-txt small.hm-l1{font-size:13px}
-  .hm-cta{height:62px;font-size:20px;margin-top:18px;border-radius:16px}
-  .hm-note{font-size:13px;margin-top:10px}
-  .hero-copy .kakao-cta{margin-top:14px}
-}
-/* 삼성 인터넷 등 다크모드에서도 카드 글자·아이콘 대비 유지(흰 바탕·진한 선·핑크 포인트 고정) */
-@media (prefers-color-scheme: dark){
-  .hm-card{--hm-ink:#111827;--hm-pk:#E91E63;--hm-pk2:#BE185D;--hm-mut:#6B7280;--hm-tile:#F4F7FF;--hm-bg:#FFFFFF;--hm-bd:#F3C6D8;background:#FFFFFF;color:#111827}
-  .hm-title{color:#111827}
-  .hm-band{background:#144DBE;color:#FFFFFF}
-  .hm-note{color:#6B7280}
-  .hm-note b{color:#BE185D}
-}
-/* 갈라 폴드 커버(344px) 같은 좁은 화면: 계산기 칩·하단바 가로 넘침 제거 */
-@media (max-width:400px){
-  .calc-cols{grid-template-columns:minmax(0,1fr);min-width:0}
-  .calc-controls,.calc-group,.calc-label{min-width:0}
-  .chips.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .chips.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .chip{min-width:0;padding:9px 2px;font-size:10.5px}
-  .chip small{font-size:8px}
-  .cta-inner{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
-  .cta-inner > .btn{min-width:0}
-}
-@media (max-width:370px){
-  .cta-inner .btn-call .call-num{font-size:13px;gap:3px}
-  .cta-inner .btn-call small{font-size:7.5px}
-  .cta-inner .btn-ghost b{font-size:11px}
-  .cta-inner .btn-kakao b{font-size:11px}
-}
 </style>
 <noscript><style>.rev{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -2281,34 +2178,18 @@ html.qwm-open,body.qwm-open{overflow:hidden}
   <header class="hero-grid">
     <div class="hero-left">
       <div class="hero-copy">
-        <!-- ============ 2027-01-01 첫 화면: 이사몰(2424.net)처럼 신뢰 띠 → 제목 → 4칸 카드(가정·사무실·원룸·보관) → 큰 버튼 ============ -->
-        <div class="hm-band">★ 4.89 리뷰 93건 · 직영 8대 · 당일 추가요금 0원</div>
-        <p class="hm-title">포장이사 가격비교</p>
-        <div class="hm-cards" role="group" aria-label="이사 종류를 고르면 간편견적이 열립니다">
-          <button type="button" class="hm-card" data-hm-type="가정·포장이사" data-analytics="hm_card_home">
-            <span class="hm-fig"><svg viewBox="0 0 80 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pks" d="M6 17h10M3 26h11M7 35h8"/><rect x="22" y="11" width="30" height="27" rx="3"/><path d="M52 20h10l9 9v9H52z"/><path class="pk" d="M58 24h4l4 4h-8z"/><circle class="wh" cx="33" cy="42" r="6"/><circle class="wh" cx="62" cy="42" r="6"/><circle class="pk" cx="33" cy="42" r="2.3"/><circle class="pk" cx="62" cy="42" r="2.3"/></svg></span>
-            <span class="hm-txt"><b>가정이사</b><small class="hm-l1">1톤이상</small><small class="hm-l2">1톤이 넘치는 이삿짐</small></span>
-          </button>
-          <button type="button" class="hm-card" data-hm-type="사무실·상가이사" data-analytics="hm_card_office">
-            <span class="hm-fig"><svg viewBox="0 0 80 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="7" width="29" height="42" rx="3"/><path d="M18 15h4v4h-4zM29 15h4v4h-4zM18 24h4v4h-4zM29 24h4v4h-4zM18 33h4v4h-4zM29 33h4v4h-4z" stroke-width="2.2"/><rect class="pk" x="40" y="19" width="29" height="30" rx="3"/><path class="pkw" d="M46 26h4v4h-4zM55 26h4v4h-4zM46 35h4v4h-4zM55 35h4v4h-4z"/><path d="M40 19h29"/></svg></span>
-            <span class="hm-txt"><b>사무실이사</b><small>회사·공장·병원·관공서·상가</small></span>
-          </button>
-          <button type="button" class="hm-card" data-hm-type="원룸·소형이사" data-analytics="hm_card_one">
-            <span class="hm-fig"><svg viewBox="0 0 80 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="4" width="28" height="19" rx="3"/><path class="pk" d="M40 4h4v6h-4z"/><path d="M13 29c8-3 15-4 24-4h9c3.5 0 3.5 5 0 5H36"/><path d="M13 29v16"/><path d="M13 45h12l6-4h10c3.5 0 3.5-5 0-5H33"/><path d="M33 36h8c3.5 0 3.5 5 0 5H33"/></svg></span>
-            <span class="hm-txt"><b>원룸이사</b><small class="hm-l1">1톤이하</small><small class="hm-l2">1인 가구 1톤 이하 이삿짐</small></span>
-          </button>
-          <button type="button" class="hm-card" data-hm-type="보관이사" data-analytics="hm_card_storage">
-            <span class="hm-fig"><svg viewBox="0 0 80 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 25h50l-5 21H20z"/><path d="M15 25l9-11 10 11M65 25l-9-11-10 11"/><path class="pks" d="M40 3v9"/><path class="pk" d="M34 10l6 7 6-7z"/></svg></span>
-            <span class="hm-txt"><b>보관이사</b><small>100평 직영 보관창고</small></span>
-          </button>
-        </div>
-        <button type="button" class="hm-cta" id="hmCta" data-analytics="hm_cta">무료 방문견적 신청하기 →</button>
-        <p class="hm-note">신청 후 <b>10분 내</b> 확인 전화드립니다 · 365일 무료 방문견적</p>
-        <!-- 2027-01-01 30초 간편견적 팝업: 카드·버튼을 누르면 화면 맨 위 중앙에 바로 뜬다(2→5단계는 그 자리에서 넘어감) · /quote-wizard.js 공용 -->
-        <div class="qwm" id="quickCall" hidden>
-          <div class="qwm-bk" data-qwm-close aria-hidden="true"></div>
-          <div class="qwm-box" role="dialog" aria-modal="true" aria-label="30초 간편견적">
-          <section class="qw" id="quote" data-qw data-qw-modal="1" data-qw-source="home_hero" data-qw-path="/" aria-label="30초 간편견적"></section>
+        <!-- ============ 2026-12-31 첫 화면 더 간편하게: 큰 전화 버튼 → 4칸 간편견적 → 신뢰 한 줄 ============ -->
+        <a class="hero-call" href="tel:1899-2488" data-analytics="hero_call" data-place="hero_big">
+          <span class="hero-call-ic" aria-hidden="true">📞</span>
+          <span class="hero-call-txt">
+            <b>1899-2488</b>
+            <small>바로 전화 · 24시간 무료 상담</small>
+          </span>
+        </a>
+
+        <div class="hero-quick" id="quickCall">
+          <!-- 2027-01-01 30초 간편견적: 벤치마크 24번가 '30초 간편견적신청'처럼 한 화면에 질문 하나(탭 5단계) · /quote-wizard.js 공용 -->
+          <section class="qw" id="quote" data-qw data-qw-source="home_hero" data-qw-path="/" aria-label="30초 간편견적"></section>
           <!-- 2026-12-31 진성 방문견적 필터(연락처·출발/도착 동·이사 날짜(확정/예정)·평수·톤수·방문 가능 시간)는 아래 '자세히 남기기'에 그대로 유지 -->
           <details class="qc-more" id="qcMore">
           <summary>전화번호·동·평수·방문시간까지 한 번에 남기기</summary>
@@ -2406,8 +2287,9 @@ html.qwm-open,body.qwm-open{overflow:hidden}
             </div>
           </div>
           </details>
-          </div>
         </div>
+
+        <p class="hero-facts">★ 4.89 리뷰 93건 · 직영 8대 · 당일 추가요금 0원</p>
 
         <!-- 데스크톱에서만 보이는 카톡 버튼 (모바일은 하단 고정 바 '카톡' 버튼) -->
         <a class="kakao-cta" href="https://pf.kakao.com/_xaQeSn" target="_blank" rel="noopener" data-analytics="hero_kakao">
@@ -4281,74 +4163,42 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
 })();
 </script>
 <script>
-/* ================= 2027-01-01 홈 첫 화면 4칸 카드 → 30초 간편견적 팝업(5단계 위저드) =================
-   · 카드(가정·사무실·원룸·보관)를 누르면 그 이사종류가 골라진 채 팝업이 화면 맨 위 중앙에 바로 열림(2단계 날짜부터)
-   · 큰 버튼·data-quote·a[href="#quote"] 는 팝업 1단계(이사종류)부터
-   · 팝업 안에서 2→3→4→5단계가 페이지 스크롤 없이 그 자리에서 넘어간다(닫기 X·배경 누름·Esc 로 닫힘) */
+/* ================= 2027-01-01 간편견적 버튼 → 새 5단계 위저드(30초 간편견적)로 통일 =================
+   옛 '1분 간편견적' 모달(#qm)을 없애고, data-quote / a[href="#quote"] 버튼은 모두
+   첫 화면의 30초 간편견적(.qw, #quote) 1단계로 스크롤·포커스한다. (외부 /#quote 링크 포함) */
 (function(){
   "use strict";
   var root = document.querySelector('#quickCall [data-qw]');
-  var quick = document.getElementById('quickCall');
-  if (!root || !quick) return;
-  var lastFocus = null;
+  if (!root) return;
 
-  function trackOpen(src){
+  function openWizard(src){
     if (window.GSAnalytics && typeof window.GSAnalytics.track === 'function'){
       try { window.GSAnalytics.track('quote_open', { source: src || 'direct' }); } catch (e) {}
     }
-  }
-  function lock(on){
-    document.documentElement.classList.toggle('qwm-open', on);
-    document.body.classList.toggle('qwm-open', on);
-  }
-  function closeModal(){
-    if (quick.hidden) return;
-    quick.hidden = true;
-    lock(false);
-    if (lastFocus && lastFocus.focus){ try { lastFocus.focus({preventScroll:true}); } catch (e) {} }
-  }
-  function openWizard(src, typeVal){
-    lastFocus = document.activeElement;
-    quick.hidden = false;
-    lock(true);
-    trackOpen(src);
     function go(){
       if (root.getAttribute('data-qw-ready') !== '1') return;
-      if (typeVal && typeof root.qwStart === 'function') root.qwStart(typeVal);
-      else if (typeof root.qwOpen === 'function') root.qwOpen();
+      if (typeof root.qwOpen === 'function') root.qwOpen();
+      try { root.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (e) { root.scrollIntoView(); }
     }
     if (root.getAttribute('data-qw-ready') === '1') go();
     else {
+      window.addEventListener('load', go, { once: true });
       var tries = 0;
-      var t = setInterval(function(){ tries++; if (root.getAttribute('data-qw-ready') === '1' || tries > 60){ clearInterval(t); go(); } }, 50);
+      var t = setInterval(function(){ tries++; if (root.getAttribute('data-qw-ready') === '1' || tries > 40){ clearInterval(t); go(); } }, 50);
     }
   }
-  root.qwClose = closeModal;
 
   document.addEventListener('click', function(e){
-    var el = e.target && e.target.closest ? e.target : null;
-    if (!el) return;
-    if (el.closest('[data-qwm-close]')){ closeModal(); return; }
-    var card = el.closest('.hm-card');
-    if (card){
-      var typeVal = card.getAttribute('data-hm-type') || '';
-      openWizard('home_card:' + typeVal, typeVal);
-      return;
-    }
-    if (el.closest('#hmCta')){ openWizard('home_bigbtn', ''); return; }
-    var trigger = el.closest('[data-quote], a[href="#quote"]');
+    var trigger = e.target.closest ? e.target.closest('[data-quote], a[href="#quote"]') : null;
     if (!trigger) return;
     e.preventDefault();
-    openWizard(trigger.getAttribute('data-quote') || 'link', trigger.getAttribute('data-type') || '');
+    openWizard(trigger.getAttribute('data-quote') || 'link');
   });
 
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && !quick.hidden) closeModal();
-  });
-
-  /* 광고·문자 링크(/#quote)로 들어오면 팝업 위저드를 바로 보여준다 */
+  /* 광고·문자 링크(/#quote)로 들어오면 첫 화면 30초 간편견적 위저드를 바로 보여준다 */
   function openFromHash(){
-    if (window.location.hash === '#quote') openWizard('hash', '');
+    if (window.location.hash === '#quote') openWizard('hash');
   }
   window.addEventListener('hashchange', openFromHash);
   if (document.readyState === 'complete') openFromHash();
