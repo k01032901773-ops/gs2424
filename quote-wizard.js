@@ -137,7 +137,7 @@
     h +=     '<button type="button" class="qw-edit" data-edit="1">선택 바꾸기</button>';
     h +=   '</div>';
     h +=   '<label class="qw-lb" for="qwTel">휴대폰 번호</label>';
-    h +=   '<div class="qw-telbox"><span class="qw-telpre" aria-hidden="true">010 -</span><input class="qw-tel" id="qwTel" data-tel type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="9" placeholder="1234-5678"></div>';
+    h +=   '<div class="qw-telbox"><span class="qw-telpre" aria-hidden="true">010 -</span><input class="qw-tel" id="qwTel" data-tel type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="13" placeholder="1234-5678"></div>';
     h +=   '<p class="qw-err" data-err="tel" role="alert">휴대폰 번호를 정확히 입력해 주세요.</p>';
     h +=   '<label class="qw-agree" data-agree><input type="checkbox" data-consent><span>견적 상담을 위한 <b>개인정보 수집·이용에 동의</b>합니다 (필수)</span></label>';
     h +=   '<p class="qw-err" data-err="consent" role="alert">개인정보 수집·이용 동의가 필요합니다.</p>';
