@@ -63,7 +63,10 @@
     h += '<div class="qw-head">';
     h +=   '<div class="qw-headrow">';
     h +=     '<span class="qw-badge">30초 간편견적</span>';
-    h +=     '<span class="qw-step" aria-live="polite"><b data-stepnum>1</b> / ' + TOTAL + '</span>';
+    h +=     '<span class="qw-headr">';
+    h +=       '<span class="qw-step" aria-live="polite"><b data-stepnum>1</b> / ' + TOTAL + '</span>';
+    h +=       '<button type="button" class="qw-x" data-qw-close aria-label="닫기">✕</button>';
+    h +=     '</span>';
     h +=   '</div>';
     h +=   '<div class="qw-prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>';
     h += '</div>';
@@ -221,8 +224,15 @@
       backBtn.hidden = isDone || step === 1;
       if (step === 2) renderCal();
       if (step === 5){ fillSummary(); }
-      if (!noScroll){ try { root.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
+      if (isModal()){
+        /* 2027-01-01 홈 팝업: 화면 고정 팝업 안에서 그 자리로 넘어간다 — 페이지 스크롤을 움직이지 않는다 */
+        var box = closest(root, '.qwm-box');
+        if (box) box.scrollTop = 0;
+      } else if (!noScroll){
+        try { root.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      }
     }
+    function isModal(){ return root.getAttribute('data-qw-modal') === '1'; }
 
     function renderCal(){
       var y = view.getFullYear(), m = view.getMonth() + 1;
@@ -297,6 +307,10 @@
     /* ---------- 클릭 처리 ---------- */
     root.addEventListener('click', function(e){
       var el;
+      if ((el = closest(e.target, '[data-qw-close]'))){
+        if (typeof root.qwClose === 'function') root.qwClose();
+        return;
+      }
       if ((el = closest(e.target, '.qw-card'))){ state.type = el.getAttribute('data-type'); show(2); return; }
       if ((el = closest(e.target, '.qw-nav'))){
         var dir = parseInt(el.getAttribute('data-cal'), 10) || 0;
@@ -431,8 +445,8 @@
       if (first){ try { first.focus({ preventScroll: true }); } catch (e) {} }
     };
 
-    /* 2027-01-01 홈 첫 화면 6칸 카드에서 이사종류를 미리 고른 채로 위저드를 열 때(→ 2단계 날짜부터)
-       TYPES 에 없는 값(해외이사·이사청소 등)이면 1단계부터 연다. */
+    /* 2027-01-01 홈 첫 화면 4칸 카드에서 이사종류를 미리 고른 채로 위저드를 열 때(→ 2단계 날짜부터)
+       TYPES 에 없는 값이면 1단계부터 연다. */
     root.qwStart = function(typeVal){
       var known = false, i;
       for (i = 0; i < TYPES.length; i++){ if (TYPES[i].v === typeVal) known = true; }
