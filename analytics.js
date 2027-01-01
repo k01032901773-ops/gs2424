@@ -13,6 +13,11 @@
      - detail_quote_submit_success    : 상세 간편견적 모달 실제 접수(응답 {ok:true}) 확인
      - detail_quote_submit_error      : 상세 간편견적 모달 전송 실패(네트워크·시간초과·HTTP·{ok:false})
 
+   메타 픽셀 (2027-01-02 추가)
+     - 모든 페이지에서 픽셀 초기화 + PageView 전송 (META_PIXEL_ID)
+     - quick_callback_submit_success / detail_quote_submit_success → fbq('track','Lead')
+       (중복 접수 duplicate:true 는 전환으로 세지 않음. 고객 번호·이름 등 개인정보는 보내지 않음)
+
    동작 방식
      1) window.dataLayer 에 이벤트 객체를 쌓습니다. (GTM·GA4 호환)
      2) localStorage 에 이벤트별 누적 횟수와 최근 50건 기록을 남깁니다.
@@ -29,6 +34,8 @@
   var CLARITY_ID     = 'zwjilfdo0z';     /* Microsoft Clarity 프로젝트 ID */
   /* ▼▼ 2026-12-23 네이버 검색광고 전환추적 공통 인증키 (`gs2424.com`) ▼▼ */
   var NAVER_WA_ID    = 's_b13d4ad09bc';
+  /* ▼▼ 2027-01-02 메타 픽셀 — 데이터 세트 `GS이사 gs2424` (광고 계정 1729800462107560) ▼▼ */
+  var META_PIXEL_ID  = '1590039836294586';
   /* ▲▲ 비어 있으면 외부 호출 없음 ▲▲ */
 
   var STORE_KEY  = 'gs2424_analytics_counts_v1';
@@ -253,6 +260,7 @@
   var gaReady = false;
   var clarityReady = false;
   var naverReady = false;
+  var metaReady = false;
   var naverQueue = [];
 
   if (MEASUREMENT_ID) {
@@ -274,6 +282,21 @@
       if (y && y.parentNode) y.parentNode.insertBefore(t, y);
     })(window, document, 'clarity', 'script', CLARITY_ID);
     clarityReady = true;
+  }
+
+  /* 메타 픽셀 기본 코드 (connect.facebook.net/fbevents.js) */
+  if (META_PIXEL_ID) {
+    (function(f, b, e, v, n, t, s){
+      if (f.fbq) return; n = f.fbq = function(){ n.callMethod ?
+        n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      if (s && s.parentNode) s.parentNode.insertBefore(t, s); else b.head.appendChild(t);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', META_PIXEL_ID);
+    window.fbq('track', 'PageView');
+    metaReady = true;
   }
 
   /* 네이버 검색광고 전환추적 (wcslog.js · 공통 + 전환) */
@@ -358,6 +381,17 @@
     if (clarityReady && typeof window.clarity === 'function') {
       try { window.clarity('set', 'gs_last_event', name); } catch (e) {}
     }
+    /* 메타 픽셀: 간편견적·간편콜백 실제 접수 성공 → Lead (중복 접수는 제외, 개인정보 미전송) */
+    if (metaReady && typeof window.fbq === 'function' && (name === 'quick_callback_submit_success' || name === 'detail_quote_submit_success')) {
+      if (params.duplicate !== true) {
+        try {
+          window.fbq('track', 'Lead', {
+            content_name: (name === 'detail_quote_submit_success') ? '간편견적 신청' : '간편콜백 신청',
+            content_category: String(params.source || '').slice(0, 60)
+          });
+        } catch (e) {}
+      }
+    }
     /* 부정클릭 감시: 견적 접수 성공 → 같은 광고 방문(vid)에 '견적 1건' 표시 */
     if (fraud && (name === 'quick_callback_submit_success' || name === 'detail_quote_submit_success')) {
       fraud.submitted = true; fraud.interacted = true; fraudWrite(fraud);
@@ -419,6 +453,6 @@
     resetCounts: function(){
       try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(RECENT_KEY); } catch (e) {}
     },
-    config: { MEASUREMENT_ID: MEASUREMENT_ID, CLARITY_ID: CLARITY_ID, NAVER_WA_ID: NAVER_WA_ID }
+    config: { MEASUREMENT_ID: MEASUREMENT_ID, CLARITY_ID: CLARITY_ID, NAVER_WA_ID: NAVER_WA_ID, META_PIXEL_ID: META_PIXEL_ID }
   };
 })();
