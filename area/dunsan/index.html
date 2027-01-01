@@ -409,6 +409,12 @@ body{color:#111827;background-color:#FFFFFF}
 .qc-input::placeholder{color:#9CA3AF;font-weight:600}
 .qc-input:focus{border-color:#E91E63;box-shadow:0 0 0 3px rgba(233,30,99,.14)}
 .qc-input.bad{border-color:#DC2626;background:#FFF5F7}
+.qc-telbox{flex:1 1 auto;min-width:0;display:flex;align-items:center;height:48px;border:1.5px solid #E5B8CB;border-radius:13px;background:#FFFFFF;padding:0 13px}
+.qc-telbox:focus-within{border-color:#E91E63;box-shadow:0 0 0 3px rgba(233,30,99,.14)}
+.qc-telbox.bad{border-color:#DC2626;background:#FFF5F7}
+.qc-telpre{flex:0 0 auto;font-size:15px;font-weight:800;color:#111827;letter-spacing:.01em;padding-right:6px;line-height:1;user-select:none;white-space:nowrap}
+.qc-telbox .qc-tel{flex:1 1 auto;min-width:0;width:100%;height:100%;margin:0;border:0;border-radius:0;background:transparent;padding:0;outline:none;box-shadow:none;font-family:inherit;font-size:15px;font-weight:700;color:#111827;letter-spacing:-.01em}
+.qc-telbox .qc-tel::placeholder{color:#9CA3AF;font-weight:600}
 .qc-btn{flex:0 0 auto;height:48px;padding:0 16px;border-radius:13px;border:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;color:#fff;background:linear-gradient(140deg,#FF6FA3,#EE1E6C 55%,#C9155A);box-shadow:0 10px 22px rgba(233,30,99,.32),inset 0 1px 0 rgba(255,255,255,.35);white-space:nowrap}
 .qc-btn:active{transform:scale(.975)}
 .qc-btn:disabled{opacity:.7;cursor:default}
@@ -451,6 +457,8 @@ body{color:#111827;background-color:#FFFFFF}
   .qc-row{flex-direction:column;gap:7px}
   .qc-btn{width:100%}
   .qc-input{height:50px;font-size:16px}
+  .qc-telbox{height:50px}
+  .qc-telpre,.qc-telbox .qc-tel{font-size:16px}
 }
 @media (min-width:720px){
   .hero-quick{margin-top:16px}
@@ -533,10 +541,10 @@ body{color:#111827;background-color:#FFFFFF}
         <p class="qc-safe">GS이사 직영 1곳만 상담 · 제3자 번호 공유 없음 · 정식 허가/적재물 보험</p>
         <div class="qc-row">
           <label class="sr-only" for="qcTel">전화번호</label>
-          <input class="qc-input" id="qcTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="전화번호 (예: 010-0000-0000)" aria-describedby="qcErrTel">
+          <div class="qc-telbox"><span class="qc-telpre" aria-hidden="true">010 -</span><input class="qc-tel" id="qcTel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="13" placeholder="1234-5678" aria-describedby="qcErrTel"></div>
           <button class="qc-btn" type="submit" id="qcSubmit">무료 방문견적 신청</button>
         </div>
-        <p class="qc-err" id="qcErrTel" data-err="tel" role="alert">전화번호를 정확히 입력해 주세요. (예: 010-0000-0000)</p>
+        <p class="qc-err" id="qcErrTel" data-err="tel" role="alert">휴대폰 번호 뒷자리 8자리를 입력해 주세요.</p>
         <label class="qc-check" id="qcConsentRow" for="qcConsent">
           <input type="checkbox" id="qcConsent">
           <span>개인정보 수집·이용에 동의합니다 <b>(필수)</b></span>
@@ -706,6 +714,7 @@ body{color:#111827;background-color:#FFFFFF}
   if (!box || !form) return;
 
   var telEl = document.getElementById('qcTel');
+  var telBox = form.querySelector('.qc-telbox');
   var consentEl = document.getElementById('qcConsent');
   var consentRow = document.getElementById('qcConsentRow');
   var btn = document.getElementById('qcSubmit');
@@ -735,34 +744,26 @@ body{color:#111827;background-color:#FFFFFF}
   function errFor(key, on){
     var p = form.querySelector('.qc-err[data-err="' + key + '"]');
     if (p) p.classList.toggle('on', !!on);
-    if (key === 'tel') telEl.classList.toggle('bad', !!on);
+    if (key === 'tel'){ telEl.classList.toggle('bad', !!on); if (telBox) telBox.classList.toggle('bad', !!on); }
     if (key === 'consent') consentRow.classList.toggle('bad', !!on);
   }
   function clearErrs(){
     ['tel', 'consent', 'send'].forEach(function(k){ errFor(k, false); });
   }
 
-  function formatTel(v){
-    var d = v.replace(/[^0-9]/g, '').slice(0, 11);
+  /* 2027-01-01: '010 -' 고정 + 뒷자리 8자리 4-4 포맷 (3290-1773) */
+  function formatTel8(v){
+    var d = String(v || '').replace(/[^0-9]/g, '');
+    /* 자동완성·붙여넣기로 010 이 앞에 붙어 들어온 경우 앞 010 제거 */
+    if (d.slice(0, 3) === '010' && d.length >= 9 && d.length <= 11) d = d.slice(3);
+    d = d.slice(0, 8);
     if (!d) return '';
-    if (d.length <= 3) return d;
-    if (d.slice(0, 2) === '02'){
-      if (d.length <= 5) return d.slice(0, 2) + '-' + d.slice(2);
-      if (d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4);
-      return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6, 10);
-    }
-    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
-    if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(d.length - 4);
-    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
-  }
-
-  /* 한국 전화번호 형식: 휴대폰(010·011·016·017·018·019) 또는 지역번호(02·031 등) */
-  function validTel(digits){
-    return /^01[016789]\d{7,8}$/.test(digits) || /^0[2-9]\d{7,9}$/.test(digits);
+    if (d.length <= 4) return d;
+    return d.slice(0, 4) + '-' + d.slice(4, 8);
   }
 
   telEl.addEventListener('input', function(){
-    telEl.value = formatTel(telEl.value);
+    telEl.value = formatTel8(telEl.value);
     errFor('tel', false);
   });
   consentEl.addEventListener('change', function(){ errFor('consent', false); });
@@ -801,7 +802,7 @@ body{color:#111827;background-color:#FFFFFF}
     var firstBad = null;
     clearErrs();
 
-    if (!digits || !validTel(digits)){ errFor('tel', true); firstBad = telEl; }
+    if (!/^\d{8}$/.test(digits)){ errFor('tel', true); firstBad = telEl; }
     if (!consentEl.checked){ errFor('consent', true); if (!firstBad) firstBad = consentEl; }
     if (firstBad){
       try { firstBad.focus({preventScroll:true}); } catch (err) {}
@@ -811,7 +812,7 @@ body{color:#111827;background-color:#FFFFFF}
     var srcTag = (window.GSAnalytics && typeof window.GSAnalytics.getSourceTag === 'function') ? window.GSAnalytics.getSourceTag() : '';
     var payload = {
       name: nameEl.value || LABEL.name,
-      tel:  telRaw,
+      tel:  '010-' + digits.slice(0, 4) + '-' + digits.slice(4, 8),
       from: fromEl.value || LABEL.from,
       to:   toEl.value || LABEL.to,
       date: (dateEl.value || LABEL.date) + (srcTag ? ' ' + srcTag : ''),
@@ -823,7 +824,7 @@ body{color:#111827;background-color:#FFFFFF}
     btn.textContent = '남기는 중…';
     if (window.GSAnalytics) window.GSAnalytics.track('quick_callback_submit_attempt', {
       source: 'area_quick',
-      tel_type: /^01/.test(digits) ? 'mobile' : 'landline'
+      tel_type: 'mobile'
     });
 
     function ok(data){

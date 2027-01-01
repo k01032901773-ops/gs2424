@@ -208,15 +208,55 @@
       color: var(--ink);
     }
     .quick-title span { color: var(--pink); }
-    .quick-tel {
-      height: 50px !important;
+    /* 2027-01-01: '010 -' 고정 + 뒷자리 8자리 4-4 포맷 (3290-1773) */
+    .quick-telbox {
+      display: flex;
+      align-items: center;
+      height: 50px;
+      border: 1.5px solid #f3a6c6;
+      border-radius: 12px;
+      background: #fff;
+      padding: 0 14px;
+    }
+    .quick-telbox:focus-within {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(236, 0, 140, 0.14);
+    }
+    .quick-telbox.bad {
+      border-color: var(--err);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+    .quick-telpre {
+      flex: 0 0 auto;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      padding-right: 8px;
+      line-height: 1;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .quick-telbox .quick-tel {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      height: 100% !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      text-align: left;
       font-size: 17px !important;
       font-weight: 800 !important;
-      text-align: center;
       letter-spacing: 0.01em;
-      border-radius: 12px !important;
-      border-color: #f3a6c6 !important;
-      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+    .quick-telbox .quick-tel::placeholder {
+      color: #9ca3af;
+      font-weight: 600;
     }
     .quick-consent {
       margin: 10px 0 10px;
@@ -342,6 +382,55 @@
     .bad {
       border-color: var(--err) !important;
       box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+    }
+    /* 2027-01-01: 상세 폼 연락처도 '010 -' 고정 + 8자리 4-4 포맷 */
+    .telbox {
+      display: flex;
+      align-items: center;
+      height: 46px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      padding: 0 12px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .telbox:focus-within {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(236, 0, 140, 0.12);
+    }
+    .telbox.bad {
+      border-color: var(--err) !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+    }
+    .telpre {
+      flex: 0 0 auto;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      padding-right: 6px;
+      line-height: 1;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .telbox input[type="tel"] {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      height: 100% !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+    }
+    .telbox input[type="tel"]::placeholder {
+      color: #9ca3af;
+      font-weight: 500;
     }
     .opts {
       display: flex;
@@ -796,7 +885,7 @@
           <h2 class="quick-title">번호만 남기면 <span>바로 전화드려요</span></h2>
 
           <label class="sr-only" for="qkTel">휴대폰 번호</label>
-          <input type="tel" id="qkTel" class="quick-tel" placeholder="휴대폰 번호 (010-0000-0000)" inputmode="numeric" maxlength="13" autocomplete="tel">
+          <div class="quick-telbox" id="qkTelBox"><span class="quick-telpre" aria-hidden="true">010 -</span><input type="tel" id="qkTel" class="quick-tel" placeholder="1234-5678" inputmode="numeric" maxlength="13" autocomplete="tel-national"></div>
 
           <div class="hp" aria-hidden="true">
             <label>Website<input type="text" id="qkWebsite" tabindex="-1" autocomplete="off"></label>
@@ -879,7 +968,7 @@
 
             <div class="field-row">
               <label class="field-label" for="qTel">연락처</label>
-              <input type="tel" id="qTel" placeholder="010-0000-0000" inputmode="numeric" maxlength="13" autocomplete="tel">
+              <div class="telbox" id="qTelBox"><span class="telpre" aria-hidden="true">010 -</span><input type="tel" id="qTel" class="tel8" placeholder="1234-5678" inputmode="numeric" maxlength="13" autocomplete="tel-national"></div>
             </div>
 
             <div class="field-row">
@@ -975,19 +1064,20 @@
       }
     }
 
-    /* 전화번호 자동 하이픈 */
+    /* 2027-01-01: '010 -' 고정 + 뒷자리 8자리 4-4 포맷 (3290-1773) */
+    function formatTel8(v){
+      var d = String(v || '').replace(/[^0-9]/g, '');
+      /* 자동완성·붙여넣기로 010 이 앞에 붙어 들어온 경우 앞 010 제거 */
+      if (d.slice(0, 3) === '010' && d.length >= 9 && d.length <= 11) d = d.slice(3);
+      d = d.slice(0, 8);
+      if (!d) return '';
+      if (d.length <= 4) return d;
+      return d.slice(0, 4) + '-' + d.slice(4, 8);
+    }
     function attachTelFormat(el){
       el.addEventListener('input', function(){
-        var d = el.value.replace(/[^0-9]/g, '').slice(0, 11);
-        if (d.length > 7) el.value = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
-        else if (d.length > 3) el.value = d.slice(0, 3) + '-' + d.slice(3);
-        else el.value = d;
+        el.value = formatTel8(el.value);
       });
-    }
-
-    function isValidTel(v){
-      var d = v.replace(/[^0-9]/g, '');
-      return d.length >= 9 && d.length <= 11;
     }
 
     /* 공통 전송: 기존 CALLBACK_URL로 POST 후 JSON 응답 */
@@ -1027,6 +1117,7 @@
 
     /* ================= 1) 번호 1칸 빠른 콜백 ================= */
     var qkTelEl = $('qkTel');
+    var qkTelBox = $('qkTelBox');
     var qkConsentEl = $('qkConsent');
     var qkConsentRow = $('qkConsentRow');
     var qkWebsite = $('qkWebsite');
@@ -1039,6 +1130,7 @@
 
     qkTelEl.addEventListener('input', function(){
       qkTelEl.classList.remove('bad');
+      if (qkTelBox) qkTelBox.classList.remove('bad');
       qkErr.textContent = ''; qkErr.classList.remove('on');
     });
     qkConsentEl.addEventListener('change', function(){
@@ -1049,7 +1141,11 @@
     function quickErr(msg, el){
       qkErr.textContent = msg;
       qkErr.classList.add('on');
-      if (el) { el.classList.add('bad'); try { el.focus(); } catch (e) {} }
+      if (el) {
+        el.classList.add('bad');
+        if (qkTelBox && el === qkTelEl) qkTelBox.classList.add('bad');
+        try { el.focus(); } catch (e) {}
+      }
     }
 
     qkSubmit.addEventListener('click', function(){
@@ -1057,9 +1153,11 @@
       qkErr.textContent = ''; qkErr.classList.remove('on');
       qkFail.classList.remove('on');
       qkTelEl.classList.remove('bad');
+      if (qkTelBox) qkTelBox.classList.remove('bad');
       qkConsentRow.classList.remove('bad');
 
-      if (!isValidTel(qkTelEl.value)) { quickErr('휴대폰 번호를 정확히 입력해 주세요.', qkTelEl); return; }
+      var qkDigits = qkTelEl.value.replace(/[^0-9]/g, '');
+      if (!/^\d{8}$/.test(qkDigits)) { quickErr('휴대폰 번호 뒷자리 8자리를 입력해 주세요.', qkTelEl); return; }
       if (!qkConsentEl.checked) {
         qkConsentRow.classList.add('bad');
         qkErr.textContent = '개인정보 수집·이용에 동의해 주세요.';
@@ -1070,7 +1168,7 @@
       var srcTag = getSrcTag();
       var payload = {
         name: '[간편콜백]',
-        tel: qkTelEl.value.trim(),
+        tel: '010-' + qkDigits.slice(0, 4) + '-' + qkDigits.slice(4, 8),
         from: '[전화번호만 남김 · /quote/]',
         to: '-',
         date: '빠른 전화상담 희망 / 경로: /quote/' + (srcTag ? ' / ' + srcTag : ''),
@@ -1111,6 +1209,7 @@
     var toRegEl = $('qToRegion');
     var toDetEl = $('qToDetail');
     var telEl = $('qTel');
+    var telBox = $('qTelBox');
     var nameEl = $('qName');
     var ladderEl = $('qLadder');
     var storageEl = $('qStorage');
@@ -1141,6 +1240,7 @@
       errMsg.classList.remove('on');
       failBox.classList.remove('on');
       [fromDetEl, toDetEl, telEl].forEach(function(el){ el.classList.remove('bad'); });
+      if (telBox) telBox.classList.remove('bad');
       consentRow.classList.remove('bad');
     }
 
@@ -1149,6 +1249,7 @@
       errMsg.classList.add('on');
       if (el) {
         el.classList.add('bad');
+        if (telBox && el === telEl) telBox.classList.add('bad');
         try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true }); } catch (e) {}
       }
     }
@@ -1169,7 +1270,7 @@
 
       if (!fromDet) { showErr('출발지 동 이름이나 아파트를 입력해 주세요.', fromDetEl); return; }
       if (!toDet) { showErr('도착지 동 이름이나 아파트를 입력해 주세요.', toDetEl); return; }
-      if (telDigits.length < 9 || telDigits.length > 11) { showErr('휴대폰 번호를 정확히 입력해 주세요.', telEl); return; }
+      if (!/^\d{8}$/.test(telDigits)) { showErr('휴대폰 번호 뒷자리 8자리를 입력해 주세요.', telEl); return; }
       if (!consentEl.checked) {
         consentRow.classList.add('bad');
         showErr('개인정보 수집·이용에 동의해 주세요.');
@@ -1187,7 +1288,7 @@
 
       var payload = {
         name: nameVal,
-        tel: telEl.value.trim(),
+        tel: '010-' + telDigits.slice(0, 4) + '-' + telDigits.slice(4, 8),
         from: '[' + typeEl.value + '] ' + fromFull,
         to: toFull,
         date: '이사 예정일: ' + moveText + (extras.length ? ' / 추가: ' + extras.join(', ') : '') + ' / 경로: /quote/' + (srcTag ? ' / ' + srcTag : ''),

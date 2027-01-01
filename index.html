@@ -1796,6 +1796,12 @@ input,select,textarea,button{color-scheme:only light}
 .qc-input::placeholder{color:#9CA3AF;font-weight:600}
 .qc-input:focus{border-color:#E91E63;box-shadow:0 0 0 3px rgba(233,30,99,.14)}
 .qc-input.bad{border-color:#DC2626;background:#FFF5F7}
+.qc-telbox{flex:1 1 auto;min-width:0;display:flex;align-items:center;height:48px;border:1.5px solid #E5B8CB;border-radius:13px;background:#FFFFFF;padding:0 13px}
+.qc-telbox:focus-within{border-color:#E91E63;box-shadow:0 0 0 3px rgba(233,30,99,.14)}
+.qc-telbox.bad{border-color:#DC2626;background:#FFF5F7}
+.qc-telpre{flex:0 0 auto;font-size:15px;font-weight:800;color:#111827;letter-spacing:.01em;padding-right:6px;line-height:1;user-select:none;white-space:nowrap}
+.qc-telbox .qc-tel{flex:1 1 auto;min-width:0;width:100%;height:100%;margin:0;border:0;border-radius:0;background:transparent;padding:0;outline:none;box-shadow:none;font-family:inherit;font-size:15px;font-weight:700;color:#111827;letter-spacing:-.01em}
+.qc-telbox .qc-tel::placeholder{color:#9CA3AF;font-weight:600}
 .qc-btn{flex:0 0 auto;height:48px;padding:0 16px;border-radius:13px;border:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;color:#fff;background:linear-gradient(140deg,#FF6FA3,#EE1E6C 55%,#C9155A);box-shadow:0 10px 22px rgba(233,30,99,.32),inset 0 1px 0 rgba(255,255,255,.35);white-space:nowrap}
 .qc-btn:active{transform:scale(.975)}
 .qc-btn:disabled{opacity:.7;cursor:default}
@@ -1971,6 +1977,8 @@ input,select,textarea,button{color-scheme:only light}
 .cg-form[hidden]{display:none}
 .cg-row{display:flex;gap:8px}
 .cg-row .qc-input{height:50px;font-size:16px}
+.cg-row .qc-telbox{height:50px;font-size:16px}
+.cg-row .qc-telpre{font-size:16px}
 .cg-btn{width:100%;height:52px;margin-top:10px;font-size:15px;border-radius:14px}
 .cg-btn:disabled{opacity:.7;cursor:default}
 .cg-done{margin-top:12px;padding-top:12px;border-top:1px dashed #FBCFE8}
@@ -2033,6 +2041,8 @@ input,select,textarea,button{color-scheme:only light}
 .hq-row{display:flex;align-items:center;gap:8px;min-width:0;margin:0}
 .hq-lb{flex:0 0 64px;font-size:11.5px;font-weight:800;color:#374151;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
 .hq-row .qc-input{flex:1 1 auto;width:100%;min-width:0;height:46px;font-size:16px;border-radius:12px;padding:0 12px}
+.hq-row .qc-telbox{flex:1 1 auto;width:100%;min-width:0;height:46px;border-radius:12px;padding:0 12px}
+.hq-row .qc-telpre{font-size:16px;padding-right:4px}
 .hq-grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}
 .hq-grid2.hq-grid-date{grid-template-columns:.82fr 1.18fr}
 .hq-cell{display:flex;flex-direction:column;gap:3px;min-width:0;margin:0}
@@ -2114,6 +2124,7 @@ input,select,textarea,button{color-scheme:only light}
   .hq-fields{gap:8px}
   .hq-lb{flex-basis:70px;font-size:12.5px}
   .hq-row .qc-input{height:50px}
+  .hq-row .qc-telbox{height:50px}
   .hq-promise{font-size:14px;padding:8px 10px;margin-bottom:10px}
   .hq-grid2{gap:10px}
   .hq-cell .qc-input{height:50px}
@@ -2200,7 +2211,7 @@ input,select,textarea,button{color-scheme:only light}
             <p class="hq-promise"><span aria-hidden="true">📞</span> 신청 후 <b>10분 내</b> 확인 전화드립니다</p>
             <div class="hq-fields">
               <label class="hq-row" for="qcTel"><span class="hq-lb">연락처</span>
-                <input class="qc-input" id="qcTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" aria-describedby="qcErrTel">
+                <span class="qc-telbox"><span class="qc-telpre" aria-hidden="true">010 -</span><input class="qc-tel" id="qcTel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="13" placeholder="1234-5678" aria-describedby="qcErrTel"></span>
               </label>
               <div class="hq-grid2">
                 <label class="hq-cell" for="qcFrom">
@@ -2248,7 +2259,7 @@ input,select,textarea,button{color-scheme:only light}
                 </div>
               </div>
             </div>
-            <p class="qc-err" id="qcErrTel" data-err="tel" role="alert">연락처를 정확히 입력해 주세요. (예: 010-0000-0000)</p>
+            <p class="qc-err" id="qcErrTel" data-err="tel" role="alert">휴대폰 번호 뒷자리 8자리를 입력해 주세요.</p>
             <p class="qc-err" id="qcErrFrom" data-err="from" role="alert">출발 동을 입력해 주세요. (예: 대전 관저동)</p>
             <p class="qc-err" id="qcErrTo" data-err="to" role="alert">도착 동을 입력해 주세요. (예: 세종 아름동)</p>
             <p class="qc-err" id="qcErrDate" data-err="date" role="alert">이사 날짜를 고르시거나 '예정'을 눌러 주세요.</p>
@@ -2464,7 +2475,7 @@ input,select,textarea,button{color-scheme:only light}
             <p class="qc-safe">GS이사 직영 1곳만 상담 · 제3자 번호 공유 없음 · 정식 허가/적재물 보험</p>
             <div class="cg-row">
               <label class="sr-only" for="cgTel">휴대폰 번호 (필수)</label>
-              <input class="qc-input" id="cgTel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="휴대폰 번호 (예: 010-0000-0000)" aria-describedby="cgErrTel">
+              <div class="qc-telbox"><span class="qc-telpre" aria-hidden="true">010 -</span><input class="qc-tel" id="cgTel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="13" placeholder="1234-5678" aria-describedby="cgErrTel"></div>
             </div>
             <label class="qc-check" id="cgConsentRow" for="cgConsent">
               <input type="checkbox" id="cgConsent">
@@ -2474,7 +2485,7 @@ input,select,textarea,button{color-scheme:only light}
               <summary>개인정보 수집·이용 안내 보기</summary>
               <p>수집 항목: 휴대폰 번호, 출발지·도착지, 이사 예정일(선택 입력한 경우) / 수집·이용 목적: 예상 견적 안내 및 무료 방문견적 전화 상담 / 보유 기간: 상담 완료 후 지체 없이 파기 (동의 철회 시 즉시 파기). 동의를 거부할 수 있으나 거부 시 예상 금액 확인과 전화 상담이 어렵습니다.</p>
             </details>
-            <p class="qc-err" id="cgErrTel" data-err="tel" role="alert">휴대폰 번호를 정확히 입력해 주세요. (예: 010-0000-0000)</p>
+            <p class="qc-err" id="cgErrTel" data-err="tel" role="alert">휴대폰 번호 뒷자리 8자리를 입력해 주세요.</p>
             <p class="qc-err" data-err="consent" role="alert">개인정보 수집·이용 동의가 필요합니다.</p>
             <p class="qc-err" data-err="send" role="alert">전송이 안 됐습니다. 잠시 후 다시 눌러주시거나 1899-2488로 전화 주세요.</p>
             <button class="qc-btn cg-btn" type="submit" id="cgSubmit">예상 금액 바로 보기</button>
@@ -3711,6 +3722,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   if (!box || !form) return;
 
   var telEl = document.getElementById('qcTel');
+  var telBox = form.querySelector('.qc-telbox');
   var fromEl = document.getElementById('qcFrom');
   var toEl = document.getElementById('qcTo');
   var dateEl = document.getElementById('qcDate');
@@ -3762,7 +3774,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   function errFor(key, on){
     var p = form.querySelector('.qc-err[data-err="' + key + '"]');
     if (p) p.classList.toggle('on', !!on);
-    if (key === 'tel') telEl.classList.toggle('bad', !!on);
+    if (key === 'tel'){ telEl.classList.toggle('bad', !!on); if (telBox) telBox.classList.toggle('bad', !!on); }
     if (key === 'from' && fromEl) fromEl.classList.toggle('bad', !!on);
     if (key === 'to' && toEl) toEl.classList.toggle('bad', !!on);
     if (key === 'date' && dateEl){ dateEl.classList.toggle('bad', !!on); if (dateWrap) dateWrap.classList.toggle('bad', !!on); }
@@ -3773,23 +3785,15 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     ['tel', 'from', 'to', 'date', 'size', 'consent', 'send'].forEach(function(k){ errFor(k, false); });
   }
 
-  function formatTel(v){
-    var d = v.replace(/[^0-9]/g, '').slice(0, 11);
+  /* 2027-01-01: '010 -' 고정 + 뒷자리 8자리 4-4 포맷 (3290-1773) */
+  function formatTel8(v){
+    var d = String(v || '').replace(/[^0-9]/g, '');
+    /* 자동완성·붙여넣기로 010 이 앞에 붙어 들어온 경우 앞 010 제거 */
+    if (d.slice(0, 3) === '010' && d.length >= 9 && d.length <= 11) d = d.slice(3);
+    d = d.slice(0, 8);
     if (!d) return '';
-    if (d.length <= 3) return d;
-    if (d.slice(0, 2) === '02'){
-      if (d.length <= 5) return d.slice(0, 2) + '-' + d.slice(2);
-      if (d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4);
-      return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6, 10);
-    }
-    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
-    if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(d.length - 4);
-    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
-  }
-
-  /* 한국 전화번호 형식: 휴대폰(010·011·016·017·018·019) 또는 지역번호(02·031 등) */
-  function validTel(digits){
-    return /^01[016789]\d{7,8}$/.test(digits) || /^0[2-9]\d{7,9}$/.test(digits);
+    if (d.length <= 4) return d;
+    return d.slice(0, 4) + '-' + d.slice(4, 8);
   }
 
   function prettyDate(v){
@@ -3800,7 +3804,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   }
 
   telEl.addEventListener('input', function(){
-    telEl.value = formatTel(telEl.value);
+    telEl.value = formatTel8(telEl.value);
     errFor('tel', false);
   });
   if (fromEl) fromEl.addEventListener('input', function(){ errFor('from', false); });
@@ -3880,7 +3884,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     var firstBad = null;
     clearErrs();
 
-    if (!digits || !validTel(digits)){ errFor('tel', true); firstBad = telEl; }
+    if (!/^\d{8}$/.test(digits)){ errFor('tel', true); firstBad = telEl; }
     if (!fromVal){ errFor('from', true); if (!firstBad) firstBad = fromEl; }
     if (!toVal){ errFor('to', true); if (!firstBad) firstBad = toEl; }
     if (dateKind === '확정' && !(dateEl && dateEl.value)){ errFor('date', true); if (!firstBad) firstBad = dateEl; }
@@ -3897,7 +3901,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     else moveText = '예정 · 날짜 조율';
     var payload = {
       name: NAME_LABEL,
-      tel:  telRaw,
+      tel:  '010-' + digits.slice(0, 4) + '-' + digits.slice(4, 8),
       from: fromVal,
       to:   toVal,
       date: '이사 예정일: ' + moveText + ' / 평수·톤수: ' + sizeVal + ' / 방문 가능: ' + visitVal + (srcTag ? ' / ' + srcTag : ''),
@@ -3909,7 +3913,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     btn.textContent = '남기는 중…';
     if (window.GSAnalytics) window.GSAnalytics.track('quick_callback_submit_attempt', {
       source: 'hero_quick',
-      tel_type: /^01/.test(digits) ? 'mobile' : 'landline',
+      tel_type: 'mobile',
       date_kind: dateKind,
       size: sizeVal,
       visit: visitVal
@@ -3996,6 +4000,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   if (!form || !window.GSCalc) return;
 
   var telEl = document.getElementById('cgTel');
+  var telBox = form.querySelector('.qc-telbox');
   var consentEl = document.getElementById('cgConsent');
   var consentRow = document.getElementById('cgConsentRow');
   var btn = document.getElementById('cgSubmit');
@@ -4017,30 +4022,22 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   function errFor(key, on){
     var p = form.querySelector('.qc-err[data-err="' + key + '"]');
     if (p) p.classList.toggle('on', !!on);
-    if (key === 'tel') telEl.classList.toggle('bad', !!on);
+    if (key === 'tel'){ telEl.classList.toggle('bad', !!on); if (telBox) telBox.classList.toggle('bad', !!on); }
     if (key === 'consent') consentRow.classList.toggle('bad', !!on);
   }
   function clearErrs(){
     ['tel', 'consent', 'send'].forEach(function(k){ errFor(k, false); });
   }
 
-  function formatTel(v){
-    var d = v.replace(/[^0-9]/g, '').slice(0, 11);
+  /* 2027-01-01: '010 -' 고정 + 뒷자리 8자리 4-4 포맷 (3290-1773) */
+  function formatTel8(v){
+    var d = String(v || '').replace(/[^0-9]/g, '');
+    /* 자동완성·붙여넣기로 010 이 앞에 붙어 들어온 경우 앞 010 제거 */
+    if (d.slice(0, 3) === '010' && d.length >= 9 && d.length <= 11) d = d.slice(3);
+    d = d.slice(0, 8);
     if (!d) return '';
-    if (d.length <= 3) return d;
-    if (d.slice(0, 2) === '02'){
-      if (d.length <= 5) return d.slice(0, 2) + '-' + d.slice(2);
-      if (d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4);
-      return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6, 10);
-    }
-    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
-    if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(d.length - 4);
-    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
-  }
-
-  /* 휴대폰(010·011·016·017·018·019) 우선, 지역번호도 허용 — 기존 간편콜백과 같은 기준 */
-  function validTel(digits){
-    return /^01[016789]\d{7,8}$/.test(digits) || /^0[2-9]\d{7,9}$/.test(digits);
+    if (d.length <= 4) return d;
+    return d.slice(0, 4) + '-' + d.slice(4, 8);
   }
 
   function prettyDate(v){
@@ -4051,7 +4048,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
   }
 
   telEl.addEventListener('input', function(){
-    telEl.value = formatTel(telEl.value);
+    telEl.value = formatTel8(telEl.value);
     errFor('tel', false);
   });
   consentEl.addEventListener('change', function(){ errFor('consent', false); });
@@ -4073,7 +4070,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     var firstBad = null;
     clearErrs();
 
-    if (!digits || !validTel(digits)){ errFor('tel', true); firstBad = telEl; }
+    if (!/^\d{8}$/.test(digits)){ errFor('tel', true); firstBad = telEl; }
     if (!consentEl.checked){ errFor('consent', true); if (!firstBad) firstBad = consentEl; }
     if (firstBad){
       try { firstBad.focus({preventScroll:true}); } catch (err) { firstBad.focus(); }
@@ -4089,7 +4086,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     var priceSummary = sum.longDistance ? '장거리 이사 · 거리별 별도 안내' : ('예상 ' + sum.min + '~' + sum.max + '만원');
     var payload = {
       name: NAME_LABEL,
-      tel: telRaw,
+      tel: '010-' + digits.slice(0, 4) + '-' + digits.slice(4, 8),
       from: NAME_LABEL + ' ' + (fromTxt || '출발지 미입력'),
       to: toTxt || '-',
       date: NAME_LABEL + ' ' + sum.condText + ' / ' + priceSummary + ' / 출발: ' + (fromTxt || '미입력') + ' / 도착: ' + (toTxt || '미입력') + ' / 이사 예정일: ' + dateTxt + (srcTag ? ' / ' + srcTag : ''),
@@ -4102,7 +4099,7 @@ window.CAL = {"prices": {"small": [[50, 60], [60, 80], [80, 100], [100, 130], [1
     if (window.GSAnalytics) window.GSAnalytics.track('quick_callback_submit_attempt', {
       source: 'calc_gate',
       type: sum.type,
-      tel_type: /^01/.test(digits) ? 'mobile' : 'landline'
+      tel_type: 'mobile'
     });
 
     function ok(data){
